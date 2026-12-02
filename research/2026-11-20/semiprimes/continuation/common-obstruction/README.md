@@ -9,6 +9,8 @@ new necessary theorems, exact conditional bounds, and geometric controls
 that rule out several proposed shortcuts. It contains no unrestricted
 impossibility certificate and no complete tiling of either target.
 
+The [monochromatic lift theorem](../../../../2026-12-02/semiprimes/monochromatic-lifts/README.md) allows at most three occupied ordinary short lifts of a single sign on either board, over all populations and heights. At 3431 at most one can have size 74 or 111. A second bound charges disjoint exterior-free branches to any chosen set of ordinary signed imbalances, including when both signs occur everywhere. The multiplicity bounds have an independent proof without the recurrence.
+
 The [minimum mixed contact theorem](../../../../2026-11-27/semiprimes/contact-area/ORDINARY_CONTOURS.md) forces a 24-owner mixed gate at 3431 to enclose exactly 370 tiles in a 111-tile root and terminal children of 185 and 74 tiles. The balanced child raises the whole-board unmatched floor to **189** in this case. At 5063 the only possible nesting of 42-owner mixed gates is **516 tiles inside 688**. The same proof gives disjoint population and contact reserves across all such gates.
 
 The [ordinary-lift two-gate inequality](../../../../2026-11-27/semiprimes/contact-area/TWO_GATE_POPULATION.md) forces a third active gate at every charged three-block ordinary lift with one unit of signed charge. An exterior-free gate carrying both parity charges encloses at least **370 or 516 tiles** in board order. The [positioned mixed-endpoint theorem](../../../../2026-11-27/semiprimes/contact-area/MIXED_ENDPOINTS.md) then requires at least **175 or 215 actual unmatched owners** on the full board. The additive floors after reserving neutral gates remain 173 and 213.

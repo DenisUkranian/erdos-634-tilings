@@ -1,0 +1,96 @@
+{
+  "3431": {
+    "available_blocks": 91,
+    "branch_cutoff": 48,
+    "cheapest_branch": 5,
+    "initial_maximum": 4,
+    "necessary_blocks": {
+      "1": [
+        24,
+        52
+      ],
+      "2": [
+        48,
+        61,
+        101
+      ],
+      "3": [
+        72,
+        80,
+        113,
+        153
+      ],
+      "4": [
+        96,
+        99,
+        122,
+        162,
+        202
+      ]
+    },
+    "necessary_blocks_minus_occupied_lifts": {
+      "1": [
+        15,
+        31
+      ],
+      "2": [
+        30,
+        37,
+        62
+      ],
+      "3": [
+        45,
+        49,
+        68,
+        93
+      ],
+      "4": [
+        60,
+        61,
+        74,
+        99,
+        124
+      ]
+    }
+  },
+  "5063": {
+    "available_blocks": 116,
+    "branch_cutoff": 48,
+    "cheapest_branch": 7,
+    "initial_maximum": 3,
+    "necessary_blocks": {
+      "1": [
+        38,
+        31
+      ],
+      "2": [
+        76,
+        68,
+        62
+      ],
+      "3": [
+        110,
+        102,
+        94,
+        93
+      ]
+    },
+    "necessary_blocks_minus_occupied_lifts": {
+      "1": [
+        23,
+        18
+      ],
+      "2": [
+        46,
+        41,
+        36
+      ],
+      "3": [
+        69,
+        63,
+        55,
+        54
+      ]
+    }
+  }
+}

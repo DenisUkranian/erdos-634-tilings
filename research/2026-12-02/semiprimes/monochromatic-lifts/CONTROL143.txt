@@ -1,0 +1,2 @@
+known tiles 143 edges 17 native banks 3 ordinary bank divisibilities 10 ordinary sign counts [(49, 56)]
+macro tiles 143 edges 23 native banks 3 ordinary bank divisibilities 11 ordinary sign counts [(42, 49)]
