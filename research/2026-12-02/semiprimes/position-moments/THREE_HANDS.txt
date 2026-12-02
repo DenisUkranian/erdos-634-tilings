@@ -1,0 +1,9 @@
+7 singleton forced uniform / exceptional: 168 12
+7 single label (one / two blocks), best two labels: 70 140 70
+7 free sign totals; one to five singleton blocks [63, 56, 63, 70, 77]
+37 singleton forced uniform / exceptional: 168 12
+37 single label (one / two blocks), best two labels: 2294 4588 2220
+37 free sign totals; one to five singleton blocks [2257, 2146, 2109, 1924, 2109]
+43 singleton forced uniform / exceptional: 168 12
+43 single label (one / two blocks), best two labels: 3182 6364 3010
+43 free sign totals; one to five singleton blocks [3139, 2924, 2709, 3010, 2881]

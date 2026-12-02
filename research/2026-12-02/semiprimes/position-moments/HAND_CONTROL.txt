@@ -1,0 +1,2 @@
+known 143 ordinary banks 10 distinct oriented shapes 6 nonempty endpoint imbalances 0
+macro 143 ordinary banks 11 distinct oriented shapes 6 nonempty endpoint imbalances 0
