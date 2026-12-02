@@ -1,0 +1,2 @@
+37 monochrome gate cap 11 refuted in 5534069 nodes
+43 monochrome gate cap 11 refuted in 5718637 nodes

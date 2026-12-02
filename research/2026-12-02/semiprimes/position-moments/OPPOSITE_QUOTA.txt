@@ -1,0 +1,5 @@
+7 maxima off/on union 1000 -200 price 1200 1000
+37 maxima off/on union 1001 -681 price 1681 1001
+43 maxima off/on union 1001 -709 price 1709 1001
+known ordinary tiles 105 occupied gates 10 largest opposite pair 30
+macro ordinary tiles 91 occupied gates 11 largest opposite pair 28
