@@ -9,6 +9,8 @@ new necessary theorems, exact conditional bounds, and geometric controls
 that rule out several proposed shortcuts. It contains no unrestricted
 impossibility certificate and no complete tiling of either target.
 
+The [joint native gate and disjoint branch theorem](../../../../2026-12-02/semiprimes/position-moments/JOINT_GATES.md) permits at most **one** ordinary lift using both hands with at most three shapes. If the middle lift B is the only charged odd lift and has that triple, its singleton hand must be on the slant gate and B needs **2775 or 3741 tiles**. These minima have exact residue-inventory certificates; the complementary physical regions remain unresolved.
+
 The [mixed-hand three-shape theorem](../../../../2026-12-02/semiprimes/position-moments/THREE_HANDS.md) requires at least **1554 or 2064 tiles** in any ordinary lift using both hands and at most three oriented shapes. The only possible triple exchanges the short axes between an antipodal pair and the singleton hand. If every charged odd lift uses at most two shapes, the native middle lift must now use **at least four**.
 
 The [oriented shape and gate-spacing theorem](../../../../2026-12-02/semiprimes/position-moments/README.md) requires at least **1369 or 1849 tiles** at any charged ordinary lift with at most two oriented shapes. Either a charged odd lift uses at least three shapes, or the native middle lift is balanced with at least three shapes and physically noncancelling banks on both native cuts. In the latter case the sparse odd charges are a single −1 or a nested −2,+1 in standard blocks. The [position moment identities](../../../../2026-12-02/semiprimes/position-moments/MOMENTS.md) also apply with all twelve shapes present.

@@ -1,0 +1,8 @@
+known 143 signed native vector differences verified
+macro 143 signed native vector differences verified
+3431 1 C,T and unreserved tiles 101 148 407
+3431 3 C,T and unreserved tiles 212 148 296
+3431 5 C,T and unreserved tiles 249 0 407
+5063 1 C,T and unreserved tiles 161 172 989
+5063 3 C,T and unreserved tiles 247 172 903
+5063 5 C,T and unreserved tiles 290 0 1032

@@ -1,0 +1,2 @@
+37 grid numerator, rounded lower numerator over 40: 688 448 population floors for 1,2,3 labels: [2257, 2146, 2109]
+43 grid numerator, rounded lower numerator over 40: 840 552 population floors for 1,2,3 labels: [3139, 2924, 2709]
