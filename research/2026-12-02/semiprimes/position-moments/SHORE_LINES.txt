@@ -1,0 +1,13 @@
+7 gate inequalities verified 168
+37 gate inequalities verified 888
+37 incoming by axis 487 97 board floor 3941
+37 j 1 chord 57387/40 needed 851 excluded by chord False
+37 j 3 chord 792561/1480 needed 851 excluded by chord True
+37 j 5 chord 18907/40 needed 851 excluded by chord True
+43 gate inequalities verified 1032
+43 incoming by axis 373 131 board floor 4747
+43 j 1 chord 91805/48 needed 1247 excluded by chord False
+43 j 3 chord 2303665/2064 needed 1247 excluded by chord True
+43 j 5 chord 46397/48 needed 1247 excluded by chord True
+known 143 gates 18 physical B supports with short sides 33 incoming 2 net lower bound 2
+macro 143 gates 24 physical B supports with short sides 33 incoming 2 net lower bound 2
