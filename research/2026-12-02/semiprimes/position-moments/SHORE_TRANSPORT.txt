@@ -1,0 +1,17 @@
+7 price 87/50 max tile numerator / denominator 69930 70000
+37 price 7/2 max tile numerator / denominator 369668 370000
+37 paired blocks -2 local and incoming 2775 487 97 board at least 4811
+37 paired blocks 0 local and incoming 2257 513 87 board at least 4300
+43 price 39/10 max tile numerator / denominator 429660 430000
+43 paired blocks -2 local and incoming 3741 373 131 board at least 5699
+43 paired blocks 0 local and incoming 3139 419 109 board at least 5133
+37 headings (0, 1, 2) exceptional normals [(1, 0), (1, 1), (1, 27), (0, 1)] nonzero minors 630
+37 headings (0, 2, 4) exceptional normals [(1, 0), (1, 1), (1, 11), (1, 27), (0, 1)] nonzero minors 7140
+43 headings (0, 1, 2) exceptional normals [(1, 0), (1, 1), (1, 37), (0, 1)] nonzero minors 861
+43 headings (0, 2, 4) exceptional normals [(1, 0), (1, 1), (1, 7), (1, 37), (0, 1)] nonzero minors 11480
+37 two remote currents excluded for charges through 20
+37 board floors by charge magnitude [4444, 4485, 4546, 4558, 4564, 4458, 4750, 4602, 4640, 4728, 4922, 4880, 3912, 4954, 5070, 4950, 4936, 4972, 5194, 4976]
+43 two remote currents excluded for charges through 30
+43 board floors by charge magnitude [5683, 5470, 5677, 5691, 5683, 5773, 5765, 5901, 5849, 5951, 5149, 6037, 6021, 6159, 6109, 6203, 6199, 6293, 6365, 6201, 6457, 6095, 6543, 6373, 6623, 6637, 6629, 6719, 6711, 6847]
+known 143 selected banks 18 even-to-odd directed cuts 17
+macro 143 selected banks 24 even-to-odd directed cuts 23

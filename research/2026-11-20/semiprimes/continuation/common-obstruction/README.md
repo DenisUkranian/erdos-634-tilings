@@ -9,6 +9,8 @@ new necessary theorems, exact conditional bounds, and geometric controls
 that rule out several proposed shortcuts. It contains no unrestricted
 impossibility certificate and no complete tiling of either target.
 
+The [odd-center contact and population theorem](../../../../2026-12-02/semiprimes/position-moments/SHORE_TRANSPORT.md) excludes all three-shape middle lifts when the middle lift alone carries odd charge, on both boards. A deepest remote charged odd lift with at most three shapes must use an antipodal pair with only one nonzero signed gate and costs at least the absolute block charge times c². The proof charges bank displacement and signed current to the same disjoint physical sectors.
+
 The [occupied gate theorem](../../../../2026-12-02/semiprimes/position-moments/GATE_SUPPORT.md) forces a mixed-sign charged odd lift with at least seven occupied outgoing gates. At most one ordinary lift is monochromatic. A two-gate bound links the population at the middle lift to the difference of its two native corrected even sector charges.
 
 The [physical support and opposite-shore bounds](../../../../2026-12-02/semiprimes/position-moments/SHORE_LINES.md) show that if the middle lift alone carries odd charge, it uses at least four oriented shapes on 3431. On 5063 a three-shape middle lift under the same hypothesis has only one possible heading for the positive paired template, four possible populations, and at least 504 incoming long owners. The single-gate population inequality applies at every lift.
