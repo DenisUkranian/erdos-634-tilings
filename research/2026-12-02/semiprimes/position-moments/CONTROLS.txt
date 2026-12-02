@@ -1,0 +1,8 @@
+known standard native middle currents [-14, 7] middle shapes 6
+known ordinary tiles 105 moment rows 30 positive/negative apex x sums modulo 7 (3, 4)
+known axial tiles 38 moment rows 30 positive/negative apex x sums modulo 7 (3, 0)
+macro standard native middle currents [-14, 7] middle shapes 6
+macro ordinary tiles 91 moment rows 30 positive/negative apex x sums modulo 7 (3, 4)
+macro axial tiles 52 moment rows 30 positive/negative apex x sums modulo 7 (2, 1)
+3431 local balanced patch; distinct residues per orientation [37, 37]
+5063 local balanced patch; distinct residues per orientation [43, 43]

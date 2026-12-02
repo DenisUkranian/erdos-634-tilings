@@ -1,0 +1,3 @@
+7 {'different axes': 48, 'swapped': 12, 'antipodal': 6} equality sign counts (21, 28)
+37 {'different axes': 48, 'swapped': 12, 'antipodal': 6} equality sign counts (666, 703)
+43 {'different axes': 48, 'swapped': 12, 'antipodal': 6} equality sign counts (903, 946)
