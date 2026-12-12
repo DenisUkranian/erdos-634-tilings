@@ -4,6 +4,14 @@
 
 [Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
 
+## All thirteen families
+
+[**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
+
+The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
+
+## Earlier results and individual counts
+
 **An off-path charged lift needs at least 149 or 171 unmatched tiles** on the 3431 and 5063 boards, respectively. At equality only two positioned boundary paths survive on either board. Each fixes the number of tiles remaining outside the middle lift. In the minimum odd-population regimes of 111 and 215 tiles, the respective unmatched floors are 175 and 217. [Minimum-layer proof](research/2026-11-26/semiprimes/charge-variation/MINIMUM_ODD_BANKS.md). Both numbers remain open. [Three-cut proof and exact boundary replay](research/2026-11-26/semiprimes/charge-variation/CHARGED_SEAM.md).
 
 **Odd charge variation is at most 45 at 3431 and 63 at 5063.** Each nonzero gate outside the odd charge subtree requires at least two extra blocks of tiles. [Branch reserve and replay](research/2026-11-26/semiprimes/charge-variation/OFF_HULL.md). These bounds count charged lifted cells and the actual even tiles reaching their long-side gates. Every ordinary 86-tile cell at 5063 must have exactly 43 tiles of each sign. At 3431 at most three ordinary monochromatic lifts of size 74 or 111 can occur on the whole board. Both original counts remain open. [Proof and exact replay on two complete 143 tilings](research/2026-11-26/semiprimes/charge-variation/README.md).

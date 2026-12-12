@@ -1,5 +1,9 @@
 # Claim ledger and verification scope
 
+**13 December 2026 · [Global reduction](research/2026-12-13/global/README.md).** Manuscript arguments cover all F2 and F3 scales from three, a fixed-square-class exception bound, threshold reductions and an exact local criterion with a theoretical separator bound. The checks cover arithmetic, sample layouts, small pairing expansions, a 322-tile disk and a finite census. The general proofs have no Lean verification. External proofs are cited with their scope. The classification by parameter ranges remains open, including 3431 and 5063.
+
+## Earlier snapshots
+
 **Research snapshot v0.3.0 + 21 November 2026 continuation**
 
 Current results supersede historical entries that describe4830 or135 as unresolved. The new positive4830 construction and independently checked135 exclusion are complete.

@@ -1,0 +1,83 @@
+# Reducing the classification of triangle counts
+
+**Denis Paliy · AI-assisted research · 13 December 2026**
+
+For which positive integers $N$ can some triangle be dissected into $N$ congruent triangles? Both the tile and the target may vary. Reflections and T-junctions are allowed.
+
+**Status.** The classification by explicit parameter ranges remains open. These are manuscript proofs with reproducible integer checks. They have not been peer reviewed or formalized in Lean. The classification, rationality and geometric inputs are identified separately. No priority is claimed.
+
+## Main results
+
+* [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
+* [Fixed square classes](FIXED.md) give a sharper result for $N=dm^2$ with **fixed squarefree $d$**. Only finitely many F2 and F3 records escape the constructions. Across all thirteen rows an explicit divisor test disagrees with existence at most $O_{d,\varepsilon}(X^\varepsilon)$ times for $m\le X$, for each $\varepsilon>0$. The proof gives no effective last exception.
+* [Group 1](GROUP1.md) gives unit extension for alpha, a split-prime bound for W and beta, and an exact criterion covering an infinite sector of integers. [Thresholds and external inputs](EXTERNAL.md) leave at most one scale per W tile and one threshold per coefficient for the union of theta and double-angle.
+* [Local test](LOCAL.md) gives an exact arithmetic decision procedure for any instance. It has a theoretical bound of $2^{O(\sqrt N\log(N+1))}$ times a polynomial in input bit length, with $N$ measured by value. [An equivalent coefficient formula](POLYNOMIAL.md) uses only finite arithmetic operations. Decidability for individual counts was already known. Neither method gives practical small-scale thresholds.
+
+## The reduction for every count
+
+The [classification and side formulas](../../uniform-reduction/PROOF.md) give the following finite test. First accept a sum of two squares, allowing zero, or three or six times a square. Otherwise enumerate **all** rows $N=Dh^2$ with positive integral scale $h$. The [generator](../../uniform-reduction/candidates.py) uses divisors and square tests to recover the actual tile and target in each row.
+
+For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-e^2$. For the remaining seven use coprime $a,b>0$ and integral $c$ with $c^2=a^2+ab+b^2$, except for E60 where $c^2=a^2-ab+b^2$. Put $p=a+2b$, $q=2a+b$. Keep both leg orders where they give distinct instances.
+
+| Row | Coefficient $D$ | What can remain after the constructions |
+| --- | --- | --- |
+| W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
+| Beta | $P$ | $(2h-1)e\ge f$, $2\le h<f$, outside the construction window |
+| Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
+| Double-angle | $b$, $f<2e$ | Included in the preceding threshold |
+| Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
+| Other scalene | $QP$ | [All scales constructed](../../../docs/two-piece-construction.md) |
+| E60 | $ab$ | Small scales |
+| E120 | $ab$ | Small scales |
+| F1 | $b(a+b)$ | Small scales |
+| I120 | $bp$ | Small scales |
+| F2 | $pq$ | Part of $h=1$ and one progression at $h=2$ |
+| F3 | $3p(a+b)$ | Same bounds, with ordered legs |
+| F4 | $q(a+b)$ | Small scales with $a\ge b$ |
+
+Here “small” means below the sufficient bound $3(\lfloor\max(a,b)/\min(a,b)\rfloor+2)$ from the [norm-row constructions](../../../docs/square-class-tails.md). The bound can depend on the tile. The scale-one exclusions for W and beta use [Beeson–Roșu and the earlier reduction](../../2026-11-19/continuation/RESULTS.md). The [source notes](EXTERNAL.md) separate Bonfioli's results, the Harries and Zhang inputs and the deductions made here.
+
+**Two remaining questions for a structural classification.** After the explicit positives and exclusions, determine whether any remaining Group 1 realization works, or whether any remaining norm-row realization works. These are alternatives for the *same integer*. A positive answer needs a single witness. A negative answer requires disposing of every surviving representation in both groups. One can bypass a difficult fixed-tile decision by constructing a different tiling at the same count. The exact local test can be used on either group, at high cost.
+
+For an example where no search remains, take $N\equiv14\pmod{16}$ with $\gcd(N,15)=1$, and write $N=dM^2$ with $d$ squarefree. If any of $17,47,113$ divides $d$, then [the exact criterion](GROUP1.md#an-exact-all-branch-sector-with-one-prescribed-split-prime) is
+
+$$
+N\text{ occurs}\quad\Longleftrightarrow\quad
+M>1\ \text{and no prime }q\equiv3,5\pmod8\text{ divides }d.
+$$
+
+Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $5063$ still have a scale-one F2 candidate each.
+
+## Measuring the remaining cases
+
+[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions and Bonfioli's beta band. It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
+
+| End of cumulative test | Constructed | Excluded | Undecided by this test |
+| --- | ---: | ---: | ---: |
+| Baseline | 230,387 | 538,664 | 230,949 |
+| Boundary and construction window | 256,586 | 687,957 | 55,457 |
+| Earlier unit constructions | 256,823 | 687,957 | 55,220 |
+| F2/F3 extensions | 256,928 | 687,957 | 55,115 |
+| Beta band | 256,928 | 688,927 | 54,145 |
+
+The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
+
+**Most useful next question.** Among the 54,145 residual counts, 19,868 have only beta left. For 12,568 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+
+## Reproduce
+
+Use Python 3.10 or later with assertions enabled. Run from this directory.
+
+```sh
+python3 -B criterion.py 11662
+python3 -B criterion.py 3431
+python3 -B criterion.py --check
+python3 -B group1_check.py
+python3 -B f2_check.py
+python3 -B cycles.py
+python3 -B census.py | diff -u census.txt -
+```
+
+[criterion.py](criterion.py) reports a positive witness, an exclusion or a list of residual instances. The optional `--expand` flag uses the exhaustive pairing rule on the residual instances. Even tiny instances can exhaust practical resources. Interrupted expansions have no verdict. [cycles.py](cycles.py) tests direct expansion, a 322-face disk and an invalid rewiring. It does not implement the separator speedup or symbolic polynomial expansion.
+
+The parameter checkers test the explicit arithmetic and sample layouts. [census.py](census.py) cross-checks two enumeration directions through 4,096 and compares decisions with older finite datasets. These checks cannot certify the general mathematical arguments. The external Lean developments were not rebuilt for this note.
