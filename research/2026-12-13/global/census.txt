@@ -24,6 +24,8 @@ F2                         30        29
 F3                         24        19
 F4                        204       147
 Beta only, exclusively scale 2: 12568, including 9247 with one pair
+Beta at scale 2: 12590, theta or double: 30083, both: 0
+Union: 42673, outside both: 11472
 First residuals: 15 21 33 56 60 70 92 105 120 132 135 154
 SHA-256 of increasing residuals, decimal with LF per entry: 23545a4b1599e5957cedcf6f34fbceefdaf552e36f657a8d61cc581c8abcd4b3
 Forward rows match divisor inversion through 4096

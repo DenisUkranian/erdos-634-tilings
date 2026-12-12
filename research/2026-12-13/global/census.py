@@ -278,6 +278,19 @@ def main():
             pure_two += 1
             single += len(rows) == 1
     print(f"Beta only, exclusively scale 2: {pure_two}, including {single} with one pair")
+    # Reconstruct the two sets in NORM_COUNTS.md, Section 4.
+    difference = {n for n in residual if last[n] & (BIT["theta"] | BIT["double"])}
+    beta_two = set()
+    for f in range(3, isqrt(args.limit//8)+1):
+        for e in range((f+2)//3, f):
+            n = 4*(3*f*f-e*e)
+            if n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"] and not last[n] & YES:
+                beta_two.add(n)
+    if pure_two > len(beta_two):
+        raise ValueError("scale-two count mismatch")
+    print(f"Beta at scale 2: {len(beta_two)}, theta or double: {len(difference)}, "
+          f"both: {len(beta_two & difference)}")
+    print(f"Union: {len(beta_two | difference)}, outside both: {len(residual)-len(beta_two | difference)}")
     print("First residuals:", *residual[:12])
     digest = sha256("".join(f"{n}\n" for n in residual).encode("ascii")).hexdigest()
     print("SHA-256 of increasing residuals, decimal with LF per entry:", digest)

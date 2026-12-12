@@ -8,6 +8,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
+* [Across all square classes](NORM_COUNTS.md), at most $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ residual integers up to $X$ lie **outside two cases**. These are beta at scale two and the combined theta/double-angle test. The proof uses all representations of a real quadratic norm at the same count. It gives no exclusion for the exceptional integers.
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
 * [Fixed square classes](FIXED.md) give a sharper result for $N=dm^2$ with **fixed squarefree $d$**. Only finitely many F2 and F3 records escape the constructions. Across all thirteen rows an explicit divisor test disagrees with existence at most $O_{d,\varepsilon}(X^\varepsilon)$ times for $m\le X$, for each $\varepsilon>0$. The proof gives no effective last exception.
 * [Group 1](GROUP1.md) gives unit extension for alpha, a split-prime bound for W and beta, and an exact criterion covering an infinite sector of integers. [Thresholds and external inputs](EXTERNAL.md) leave at most one scale per W tile and one threshold per coefficient for the union of theta and double-angle.
@@ -61,6 +62,8 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Beta band | 256,928 | 688,927 | 54,145 |
 
 The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
+
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 42,673 of these residual integers. There are 12,590 with a beta representation at scale two and 30,083 with theta or double-angle. The sets are disjoint in this computation. The other 11,472 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
 **Most useful next question.** Among the 54,145 residual counts, 19,868 have only beta left. For 12,568 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 

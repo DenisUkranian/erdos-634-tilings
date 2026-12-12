@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 16079,
-      "sha256": "4f8bf3252d42805ed868eb1854dc59b0b7779a33567b7b0bdf3f6ccdbfcfb417"
+      "bytes": 16315,
+      "sha256": "d2ea063593f181756f62ef6510c103cf5b11fbfa976ccccddd19d4925b7648d6"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 1091,
-      "sha256": "25a94d74a7b5772d515d7b843ac5563212c02f2a1c1c4dbfa93bc7c3b89676cd"
+      "bytes": 1179,
+      "sha256": "02c8257bc409b5b29fcf2e8d86e88ec1132b5efc036ced95a9b2b1184b86e5dc"
     },
     "research/2026-12-13/global/EXTERNAL.md": {
       "bytes": 9535,
@@ -6662,21 +6662,25 @@
       "bytes": 10215,
       "sha256": "4a1f9be25dfbc3a3b4d9b6cf437b9f110b18e025ea2cb6defddf470dccabb41a"
     },
+    "research/2026-12-13/global/NORM_COUNTS.md": {
+      "bytes": 8319,
+      "sha256": "e0d2698b9f1f6dbc5577f12ccc29d497138b3fff2d594cb7d8282d3a2eb88aa9"
+    },
     "research/2026-12-13/global/POLYNOMIAL.md": {
       "bytes": 4856,
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 7892,
-      "sha256": "e15f8536723e1c30e8b82b3fe1670572eb6042047c8c1020611ead0beb1c2c90"
+      "bytes": 8633,
+      "sha256": "de5a4f20f15c8b86d306e91ba0e2c5d35a17f9e640158754d02ebe2caeba727b"
     },
     "research/2026-12-13/global/census.py": {
-      "bytes": 10791,
-      "sha256": "d08f1d2a338e71d87fd810fe014e436305303e6dd6f172132ef09fa07c3bd975"
+      "bytes": 11528,
+      "sha256": "c12a21cff7a86fe5dde4cefecffe6243a720b7f112c8d3d0cbf3c0933b5daaed"
     },
     "research/2026-12-13/global/census.txt": {
-      "bytes": 1613,
-      "sha256": "593b42818d7a835f313fa578ebfe30488c44a58d5c90b67beba10f8438e50f2b"
+      "bytes": 1703,
+      "sha256": "a8562d35df8157da4a2379269aa66f2425beae7c3b5c923e46915ca4b2f937e5"
     },
     "research/2026-12-13/global/criterion.py": {
       "bytes": 3442,

@@ -8,6 +8,8 @@
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
 
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 42,673 of the 54,145 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 
 ## Earlier results and individual counts
