@@ -7,8 +7,8 @@
       "sha256": "d0f55e5c1ad211d6b3afedab5c688c4a0c7d78b6be550510b1faaf6bf29bef9e"
     },
     ".github/workflows/verify.yml": {
-      "bytes": 1508,
-      "sha256": "7442039bab4e7d91b51e38ec0b0ea36ee5feb70402be72edc93e131bf91a201f"
+      "bytes": 1858,
+      "sha256": "e1eefa14e070e61b270d82d4dc6d56560d56000032b1b18b41210b1adb5009c3"
     },
     ".gitignore": {
       "bytes": 168,
@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 12404,
-      "sha256": "75f04a3df29c57bb49e617e518efc320292c3feecde7c0f24e153f8eda0ffb5f"
+      "bytes": 16079,
+      "sha256": "4f8bf3252d42805ed868eb1854dc59b0b7779a33567b7b0bdf3f6ccdbfcfb417"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -51,8 +51,8 @@
       "sha256": "61466a5b25ebaf101ccb0dce2b0ab7a2f1890f07a0f63dce8de0b7d51040b738"
     },
     "STATUS.md": {
-      "bytes": 67957,
-      "sha256": "b9c66ca06de83d5d41b4337008848b0f045788b11a7118e0aaadfd621a800669"
+      "bytes": 68522,
+      "sha256": "72ddfe893cdad46b39cdf61601c6d489dbd06d5277118e97ace3cbcfbb16caca"
     },
     "data/alpha-21-refutation.json": {
       "bytes": 89002,
@@ -1004,7 +1004,7 @@
     },
     "research/2026-11-20/SHA256SUMS.txt": {
       "bytes": 61479,
-      "sha256": "62ba25f2e49868a933cfa664f0a8a50e565bee491934985142a1cab7c3089e4b"
+      "sha256": "56f59efecd836d2423d8d8b9795c721a9c1b88a41ed0b6b47fb7420c21e4afcc"
     },
     "research/2026-11-20/semiprimes/EXTRACTION.md": {
       "bytes": 2846,
@@ -1151,8 +1151,8 @@
       "sha256": "720c31dda6e826b0173b236060401cfdb4b069ed1bc548d9500e3c389527cff8"
     },
     "research/2026-11-20/semiprimes/continuation/common-obstruction/README.md": {
-      "bytes": 10384,
-      "sha256": "89f97b1151045e0a62df9880092e3a7d3f6f9cfe3bedc4fb1766a255e6e96afa"
+      "bytes": 23583,
+      "sha256": "abff9ad43870573756a1970df427af8167fc880983c8e04a26e62ef6d25c9ab4"
     },
     "research/2026-11-20/semiprimes/continuation/common-obstruction/REPLAY.json": {
       "bytes": 10359,
@@ -5513,6 +5513,1186 @@
     "research/2026-11-21/semiprimes/through-contact-closure/whole-edges/whole_edge_search.py": {
       "bytes": 11921,
       "sha256": "5cd6d378c39c2b4aaeef6b825de35723d64455994d1ccfe2346996e1a78cd6ac"
+    },
+    "research/2026-11-26/SHA256SUMS.txt": {
+      "bytes": 17425,
+      "sha256": "ccae7c8887c4e1cf76def318d9b1dba4f8e8a274d632d0893312402a632a9269"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/README.md": {
+      "bytes": 16955,
+      "sha256": "ab92893d9a9c8b41d8b454330454857f186fbeb7d8e5f8fcaa5542dfeb4b0450"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/SEAM_BUDGET.json": {
+      "bytes": 559,
+      "sha256": "1b7fc85013d348bcae6b52eeb78204576e38712b1eb27bcc1b20ced74543f3d5"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/SHORT_TREE.json": {
+      "bytes": 648,
+      "sha256": "b3c1eb370c2fbea6b5df56060d91c595fc4f6061f268d720882932dc19dc8226"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/STATUS.json": {
+      "bytes": 4535,
+      "sha256": "6505297bddb68607d9c566044df53cb012638d714f088d124ee5c7d02db25d44"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/control143.py": {
+      "bytes": 3391,
+      "sha256": "2787e9306cefa24958f6116011b17e5e8c9e82e2c810240ec16f6e32ba55fb44"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/duals.json": {
+      "bytes": 5278,
+      "sha256": "761d6fbe1b926b3713ac7426019972540bdd14a58900bdc29d8f98f56ebb4f9c"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/reserve.py": {
+      "bytes": 6449,
+      "sha256": "b5f546f341501456d274e90019714bacdec99abeb63a99c4aec1571259879f1a"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/seam-tables.json.gz": {
+      "bytes": 735907,
+      "sha256": "fe9ee55768776284bde6f46fe9f2bff8da0942fb4a436430c3e97e79751d878f"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/seam_population.py": {
+      "bytes": 2638,
+      "sha256": "51c7d3f98c8a3243e7505a8965351d1f2e4fdf4439ef85bc96e9af5220de63db"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/second-wall-tables.json.gz": {
+      "bytes": 28190,
+      "sha256": "48847302e10f5a38223310eb1e86d6919e9a38d282077ef060d1f9ddee24e4c4"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/short-tree-duals.json": {
+      "bytes": 15381,
+      "sha256": "e3eb248ee03f126d6141c6a0607f0ee59461f9af7f801be0f6ae42a1006b734e"
+    },
+    "research/2026-11-26/semiprimes/axial-reserve/short_tree.py": {
+      "bytes": 5939,
+      "sha256": "77715d3eabd6ccfa3afafbc0f253f4ea6728c328ecb98a845d5d5f3efad4dec3"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/INVENTORIES.json": {
+      "bytes": 5168,
+      "sha256": "bbc82c4ad2e9eb95afde0dcf93c21bdf130447f9d58b2468bfd30e034cc5dfce"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/README.md": {
+      "bytes": 9168,
+      "sha256": "8f125e09e096d79e3daf0bef35c8fd2fe1784df26d686b90f8e3a754362c28f7"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/RECTANGLES.md": {
+      "bytes": 5984,
+      "sha256": "d5f963b32931403b94d57529d6ffb1455c2dcc34928bb040e5742dbca13a4d31"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/SPECTRA.json": {
+      "bytes": 1676,
+      "sha256": "b2505be08f9ca97b980edbba717967613f6bead30b4e5ac63bfd687633c7d900"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/STATUS.json": {
+      "bytes": 1110,
+      "sha256": "f1e3fb8d8c574d7eaa5568a328e5112b0c406c7e9c90f02992def73c2b282f16"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/WORDS.md": {
+      "bytes": 5576,
+      "sha256": "292b62192fb025b45c5caa958a565ac1536957d14f63b2cd1c8031f189c96487"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/audit.py": {
+      "bytes": 2506,
+      "sha256": "9beb06e9a67a3ccd7d2a83cb92fa7cbbcbfd1717c94b36e02ea9b8c25017c0df"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/capacity.py": {
+      "bytes": 722,
+      "sha256": "86cfd153ef881e7c66773281bb4c5ae9e329330574a9cd0c26e4c9b1a5a07b32"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/control.py": {
+      "bytes": 5735,
+      "sha256": "56b77fc8804483b3d7cc0006892dc3702a9bbfbf297b18b59eddf59a652fd548"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/inventory.py": {
+      "bytes": 3639,
+      "sha256": "d1f79dacb238812d12a6b845c0aa5ae1b55fd2a3c49d3050660d85448c5c1742"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/nested.py": {
+      "bytes": 1420,
+      "sha256": "007bba9def67ee9c77e8fa02579325223d8c36625d6f7991425c08eac7e4a5b6"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/rectangle.py": {
+      "bytes": 3806,
+      "sha256": "791ce57e6536ecbf4466726c61fe9e98fc1dc30a856772c7669ba589d467a8da"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/remote.py": {
+      "bytes": 2157,
+      "sha256": "f139715687cb6643b4dfbd60fd9ffcddac2aaf5e03ba93bb27072745d2939ca5"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/replay.py": {
+      "bytes": 546,
+      "sha256": "45d27e977cd6cee95eaf228e2175448109351500b49f70f8db87297f43e6ab57"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/spectrum.py": {
+      "bytes": 2744,
+      "sha256": "4cdfb8c93acc84ab28da80c90c0ba4ebe2b5a3ae5c7f53b6c9236556e84622ff"
+    },
+    "research/2026-11-26/semiprimes/boundary-word/strip_review.py": {
+      "bytes": 1539,
+      "sha256": "0fa50e159b0115972e3ea0d2be5bcf812bbb64b2ad9f08217f0a1fdacc34652e"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/AREA_RESIDUE.json": {
+      "bytes": 401,
+      "sha256": "b7aaf441f7bb5e606b15c05c8fc5ac0810ceb812dd822ad1795a480bfb12fdfd"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/AREA_RESIDUE.md": {
+      "bytes": 4429,
+      "sha256": "47dd2b131d582ca3127a7d94c399ff31f59a0c7967931ea84e6f3dad82ebdc2d"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/BRANCH_STATUS.json": {
+      "bytes": 353,
+      "sha256": "da8f464365cfd101f2faa1bad9cb975c083df046f23d2b33f6e9b6f1a0710797"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/CANONICAL_SEAM.md": {
+      "bytes": 10313,
+      "sha256": "ff6255a24ff1175f0db521b3c49d2ec9f37c74c1b9a552251e5c0ff282ba372b"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/CHARGED_SEAM.md": {
+      "bytes": 12555,
+      "sha256": "8eab3cc64eb57cd1f043f152f61ab279c83348964af4b74c53e02df0e7b7dc7e"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/EVEN_VARIATION.json": {
+      "bytes": 3212,
+      "sha256": "c7851f5804ea8ceb31e2c598bd255735b5be0c6009e9fed4a8135cb54caf3491"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/EVEN_VARIATION.md": {
+      "bytes": 10013,
+      "sha256": "23b121019a164cced336692543914ceceff1b180bdfd12c7edd6a2e81e92257c"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/EXTERIOR_RESERVE.json": {
+      "bytes": 1144,
+      "sha256": "f3fdff46b7889971361969f94715d9e52ee553543c3e0dd69785bcfd184780cb"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/EXTERIOR_RESERVE.md": {
+      "bytes": 8102,
+      "sha256": "43696d864acceeb7b849a10a92d99083820bb8eddbf5556a2d699bc371dbff0e"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/MINIMUM_ODD_BANKS.md": {
+      "bytes": 4770,
+      "sha256": "0cda81bb5f3b965ea8732f8b0e105c46574ed2a1cdcbea9ffe9ac990739813c8"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/MINIMUM_ODD_STATUS.json": {
+      "bytes": 217,
+      "sha256": "25212866e46dc9df313def0139f773095268e30010e121c139294700f987b8ff"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/OFF_HULL.md": {
+      "bytes": 7827,
+      "sha256": "81524f2fcf50afe61909c0e28dbc5be57ce45911214fe45ea0871642f92c6839"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/README.md": {
+      "bytes": 10921,
+      "sha256": "46565649f9c545b73cc81e53085ee70174d45644616bf502d00d67a755fccee2"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/ROOTED.json": {
+      "bytes": 2500,
+      "sha256": "363736da718b0c81315eff13bb065c24cb8ef48026c0bbba091167d2d5b7cd0f"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/ROOTED.md": {
+      "bytes": 11278,
+      "sha256": "b0e312fcf930404ce22aef66518ad6c254bbf27158c0de163d5e67231514872c"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/SEAM_CANCELLATION.json": {
+      "bytes": 950,
+      "sha256": "f06de933be68de730cdde9a27db3d260fde30bd3a32781511dd6a15563ee86f3"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/SEAM_STATUS.json": {
+      "bytes": 1211,
+      "sha256": "c9a219d7207e1fca5f69acc77a2887d069091cfce2c1dd46a2087a5ea1a5598d"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/STATUS.json": {
+      "bytes": 1177,
+      "sha256": "bfd02a5570d81c3d8b807decccd200c7acb2eec575d8f8db8d8de6ae03216e8d"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/area_residue.py": {
+      "bytes": 3389,
+      "sha256": "2f95b600a3d9a9a8751bc8de8ce09710b5868726f03488b7daf9179b4ea53532"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/branch_reserve.py": {
+      "bytes": 4517,
+      "sha256": "e75fec748c6ea7105107f9425e22685863b8c349364c70ffbc4d714391dce6b9"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/charged_cut.py": {
+      "bytes": 3223,
+      "sha256": "03db907ffa1a251f7393c88e6e8353949236e5f2c2c32ce03a0745112b18bf98"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/even_variation.py": {
+      "bytes": 8612,
+      "sha256": "fd21342cd49aef2a6057624c48015483a33622fc80fc38e737c0b4e0fce835d9"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/exterior_reserve.py": {
+      "bytes": 6003,
+      "sha256": "949b6b3ad74e2ac14b1840ecb19986b89a299df9f92c2871b28d5bbb6392ce98"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/forest_replay.py": {
+      "bytes": 7392,
+      "sha256": "7e3eec6f4c70fc2faa1b041eceb45ff9bdafdcae936fa541bb8b690c55ad4b6f"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/forest_review.py": {
+      "bytes": 2655,
+      "sha256": "40250bfe05c38b3cb78b65197943895f78824554b8a5de80c4f2dcb2b56f80b2"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/hull.py": {
+      "bytes": 3639,
+      "sha256": "45f7674ea4aadb28e41187a0f47148fc2b22e0b77fbba9378077e415be5b6a71"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/layers.py": {
+      "bytes": 1636,
+      "sha256": "6fd4bd702bf103b67fbff3f45d11eb9c3b2d97f540050d62ae5b0e29f80b1208"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/minimum_odd.py": {
+      "bytes": 2743,
+      "sha256": "8c2ede22bef238d6f63e9059575cc0f3ddbd7c81fdb3a522d3421daa1072b715"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/remote_sectors.py": {
+      "bytes": 2343,
+      "sha256": "c3d9cfe91a908954f79e6ca43a5ddc7c0166fd34e6bee7d436c682be37495955"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/rooted.py": {
+      "bytes": 3579,
+      "sha256": "2ad85385773097f1b921ea5a65e6f1417712b02f5971bf98390629b1bc5eaf11"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/seam.cpp": {
+      "bytes": 6611,
+      "sha256": "37cd634bc144d10b3d4f464ef577b7b5eca780ba396bde79e69e3e714eea5502"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/seam_cancellation.py": {
+      "bytes": 5303,
+      "sha256": "fe95d35eb90f17bda344b2a89a0960e2cf650a6fc9326b9bce6752cce4565b39"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/seam_replay.py": {
+      "bytes": 2695,
+      "sha256": "146d0bf5aa0e7007d15a97dda64985a69720385592fac69b5e96dbdc5cabeb51"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/strip_starts.py": {
+      "bytes": 4244,
+      "sha256": "a39fa8067711b9260848ecc4ca981cf35e92ce976f801440f4c6240c368baa77"
+    },
+    "research/2026-11-26/semiprimes/charge-variation/verify.py": {
+      "bytes": 7902,
+      "sha256": "0bfb9b390c3d97f369381987b22630e70a25fb6dd79e77201403c5dbed493089"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/README.md": {
+      "bytes": 12208,
+      "sha256": "e5b23ce5621a64c2299f73b8b87e1b83384517fc9876b063c678879ecf0e1846"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/STATUS.json": {
+      "bytes": 11021,
+      "sha256": "57955399d6c52efea5c4370faf68a4783c27479fc3209e382bbd14c70541e934"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/area.cpp": {
+      "bytes": 3505,
+      "sha256": "cd7b738bc775738461c586eef6308aa5fe4bad5535511abbb5d42e1e7e73365f"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/area.py": {
+      "bytes": 1845,
+      "sha256": "8654132efed30a461a22f1dab8c1d221ccc5eb1f450c5ffd238f6428fcee24f8"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/certificates.json.gz": {
+      "bytes": 704518,
+      "sha256": "26522237bc9eb534134344c7299a79c334ca3b9f017628e592334c9ec9e3503d"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/currents.py": {
+      "bytes": 3564,
+      "sha256": "af9a3a0d29443af06a7b827520ad45da99fcda435a946ffa15dbcf58d5528852"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/geometry.py": {
+      "bytes": 5712,
+      "sha256": "e0ba6fd26922db477b4d5d4baeb4fca8c36c6374c016f3498d3be00a51a567c9"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/grammar.py": {
+      "bytes": 3880,
+      "sha256": "ee63cb833d400630bec3d5acf95de30d1781070c67309d2f60990039f4457df0"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/replay.py": {
+      "bytes": 4166,
+      "sha256": "7d27ae6acae0b5d26a3dfcfa3c0d35ae59e345c2efd50cbe7d860b67b5868e8f"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/review.py": {
+      "bytes": 6965,
+      "sha256": "c0102cc06e4da34ac32d9c22c812490b845d32662f1b1223ae1454a5d5d5179e"
+    },
+    "research/2026-11-26/semiprimes/charged-contour/standard_origin_certificates.json.gz": {
+      "bytes": 24698,
+      "sha256": "78b6971ca4a6a148a696d173ba137af09f17622747abcccafc71845dc90f0f44"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/K6.json": {
+      "bytes": 436,
+      "sha256": "d490d9406a6e0992053392b4ac69c39ac63d0c4127e53795c5ec00179a35adc5"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/K8.json": {
+      "bytes": 962,
+      "sha256": "1100830f1b4d9c8cefeeeb97b071033ff1cdd43592d9beb2452e70648a34bab2"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/README.md": {
+      "bytes": 17167,
+      "sha256": "bcb553f2b9856bd1f1887385c7bb825db446bf9f4e881a356e1db4ad60a476c6"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/REPLAY.json": {
+      "bytes": 1459,
+      "sha256": "1dc29361a26f8e1ea533dec9e7df3e6f228dd095a04109a499a26202a8b4f156"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/CONTROL.json": {
+      "bytes": 207,
+      "sha256": "78169fba8063c064ce81492a1a983ae8c6b82c16869eb8aba212c11e95faf790"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/LEAF.json": {
+      "bytes": 907,
+      "sha256": "591716d780e7b90546b76cb849c4b5b5e3bab57725f69d29175a341c35be3831"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/README.md": {
+      "bytes": 14754,
+      "sha256": "64c9d71c0f27b6f265439bce51b07b0f80fd2bddec5fbc44baf6af67c190706d"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/TRANSFERS.json": {
+      "bytes": 560,
+      "sha256": "13b511e3ad4c6b5c115d9de5d7b468dfd69aba9bfb200dd6121edc4f2e67a357"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/control143.py": {
+      "bytes": 1895,
+      "sha256": "6dbdebc0d4ec961545062f2ca32006f04e875f292eddc37b27784cfda65562b9"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/degree_duals.json.gz": {
+      "bytes": 10430,
+      "sha256": "b99cae5e2349c643d36c6153e1c79ab47b3023f274a97cb2d7ec9ff4cbf44494"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/leaf.py": {
+      "bytes": 4800,
+      "sha256": "acd78325475c6d94a264567e035bb761586f65df4ab0aa49d2b2f64896e9ca71"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/outside.json": {
+      "bytes": 1095,
+      "sha256": "c4f8e160abeee775f6bb55cb95e84409327542b86bb1eaa2631f529cf5bb953a"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/outside_positioned.json": {
+      "bytes": 1241,
+      "sha256": "649a1686250bb6e98883a5bf8b316295acae35aa2d0397fa8c8ce1899a5a6ac2"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/outside_same.json": {
+      "bytes": 1167,
+      "sha256": "c251c444d9d90715acfa3b9062403bf2bc1cef9d95cfaf21ea25996513e60801"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/outside_same_positioned.json": {
+      "bytes": 1320,
+      "sha256": "5bbb2f625056bc044c0408e95ce862b4054c657d5218d3227e5fac0911664530"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/projected_histogram.json": {
+      "bytes": 445,
+      "sha256": "264e3a19ee3ca13ce42f422705b1f7aeb130f3a9a903434097c28f9c9d1c423b"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/same_hand.json.gz": {
+      "bytes": 109414,
+      "sha256": "fb068b8a58fc955a003085b3abafbbfb1d50264b37cb42466781fd72b2f8e619"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/transfer_duals.json.gz": {
+      "bytes": 16172,
+      "sha256": "639dd6bb7bcd287eb8391614e1bb7e1d29ee2587100a424d1669cb8d9084be96"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/balanced-transfers/transfers.py": {
+      "bytes": 3856,
+      "sha256": "64dd11b0ec0f8b285fc5867e27624a11f087edb5ba9e497318ddda2061b902a7"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/central_5063.json": {
+      "bytes": 8074,
+      "sha256": "ac8d06a285d26bc3da7579f23d9146c1c9e0a5a01f41fe13381d85077c3d01ca"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/eight_blocks.py": {
+      "bytes": 3215,
+      "sha256": "71b61a952ac6777e73353fe7fec79c2133dd3c9e063e534c734d681d040bece6"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/k6_duals.json.gz": {
+      "bytes": 20737,
+      "sha256": "c734b8da0f6b7303b700562402a6d4b270db669238c05e7242592c8117800619"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/k8_duals.json.gz": {
+      "bytes": 55842,
+      "sha256": "b115a470d4ac50bc91490c0294aef6ae520224868dc11981e0b01b9e429e967f"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/replay.py": {
+      "bytes": 5560,
+      "sha256": "285f24b96a8f8db017da54a08b1919d7a8b835d71a51b35252bca0f8c75f989b"
+    },
+    "research/2026-11-26/semiprimes/gate-displacement/six_blocks.py": {
+      "bytes": 2449,
+      "sha256": "b6e38f2d069e610c99c43f4e0fade898cf456e16ef5fc281e6f5491c547976af"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/BRANCHING.md": {
+      "bytes": 4043,
+      "sha256": "b29ced581249df4cf740b2f0beec5b36d7e4aea0cb1736c6a0461b1a38b75dc1"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/FIVE_BLOCKS.md": {
+      "bytes": 7799,
+      "sha256": "3d78e34c97d054b4156394793f97f1681782dff9b2b5ecace8884c7d84b91c5a"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/MOMENTS.md": {
+      "bytes": 5115,
+      "sha256": "bce12f6b9d844ab5592f9edf67f4a39fcbeae342df5af67f71903410455afcd2"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/README.md": {
+      "bytes": 3529,
+      "sha256": "792eacf54c0ed12062b026e489b5c200bbad24813c5ab152631d4a78b72c90c3"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/REPLAY.json": {
+      "bytes": 2179,
+      "sha256": "541937b224b65ae96cef14209c5a69170a6c7d15a73d7c0e0899caebf39c6fbe"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/STATUS.json": {
+      "bytes": 1259,
+      "sha256": "9005da5f53ddcecdfb7c0337822fcbe2d74780917a6472857d5515e848a6e0d2"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/TREE.md": {
+      "bytes": 11746,
+      "sha256": "93b7090fa74fcf5b58034c669cf2d1f994f42cbc399b5521685b984a03b61742"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/controls.py": {
+      "bytes": 5689,
+      "sha256": "09ec4208d6c304c2982c98d6dccbd8deaa96f182ae67b61d832069fc8ff45202"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/moments.py": {
+      "bytes": 2673,
+      "sha256": "46faf79fb1a01e39567671f1a6d5dbfc146a45a018c991e618718cec55033351"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/replay.py": {
+      "bytes": 2265,
+      "sha256": "55d46a2cfc84f9260eba6a9214d7cb9ba84efcf1864d98dac2b863f89c362e88"
+    },
+    "research/2026-11-26/semiprimes/joint-cell-tree/sections.py": {
+      "bytes": 1333,
+      "sha256": "64be50f69a9e9baf8e2b7e70a15de1519a8467cede16929067d467be3d80729f"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/README.md": {
+      "bytes": 12376,
+      "sha256": "e381c6bb41c851157a24176fbf7d19c59379821f8452271583949ac4ee55a53d"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/STATUS.json": {
+      "bytes": 1583,
+      "sha256": "7394860296ae452ff5d544334e05dc558e93cc1412983b1eb970c7c23034b4e6"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/check_coordinates.py": {
+      "bytes": 3601,
+      "sha256": "b3f08d34ac438ccee92306711e012e568d55c4a7c306734da2e2559c49581149"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/duals.py": {
+      "bytes": 6406,
+      "sha256": "99c2219ece6203695400d2844ce57e3a395aebb376a984a1713dfbdccb816c9b"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/hull.py": {
+      "bytes": 4462,
+      "sha256": "772b438a8791e4b34f28fd75ac6b2035b49939ff5acf47c3debd8de5201c0250"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/potentials.json.gz": {
+      "bytes": 160000,
+      "sha256": "2a630eb44f536a2fb48fe2552f594d0e622181a25a61b905c5e6ce46cf543f92"
+    },
+    "research/2026-11-26/semiprimes/slant-flux/replay.py": {
+      "bytes": 5181,
+      "sha256": "f7447fa12debceddf774025f5ca2f0d7895689f0d1c6cb83f6d637aadbcc110a"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/JUNCTIONS.md": {
+      "bytes": 10891,
+      "sha256": "aea17af3780c5865f91442a979f743a9fea8ed3925fc0fc6f11e3ddb63eaa6c2"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/README.md": {
+      "bytes": 3018,
+      "sha256": "e89d9aca574583861b9daf957474baf3dc32cd43891fbc1da5a7d936abef244b"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/REMOTE_BOUNDARY.json": {
+      "bytes": 1946,
+      "sha256": "15b92c0a5d9c0fa7b9974e61b56e8fa486a3c10c97f01191826e003e48da6132"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/REMOTE_BOUNDARY.md": {
+      "bytes": 10965,
+      "sha256": "434de7b1d6ca8fc6033d704e67e12ba03a328783e7479f9ac14dc4e13eae1c5c"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/REPLAY.txt": {
+      "bytes": 1264,
+      "sha256": "b94847ade4dd0e3ee68677481aa5a6dfe88aa8f6881736966e017852b8dc7f21"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/STATUS.json": {
+      "bytes": 806,
+      "sha256": "c6f0786ea77e9967576ebc1e6317ca5ea410f9926285a271f160a3d8fa0846fd"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/TERMINAL.md": {
+      "bytes": 14824,
+      "sha256": "61b4eff38fa02e84c79091d47da1c63a39ec475c9ec892ae9c20ac047cb7861e"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/TWO_OWNER.json": {
+      "bytes": 1236,
+      "sha256": "97db367a4850a23eb23b7f585206763ca9581ead8a53a372fce6edee8c2c06f1"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/TWO_OWNER.md": {
+      "bytes": 14449,
+      "sha256": "888c69a39601331418de8abae6f45643889a8af6dbc7fa42845d7b53459c4fd1"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/area_review.cpp": {
+      "bytes": 2174,
+      "sha256": "118eba720b862aecaeff7afc52bdce67808ee4b538ae320eb2f969a0eb501156"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/CONTROL.json": {
+      "bytes": 67,
+      "sha256": "5926cf7a70ff1104874174bc71600d9359415305fd662917932474ffaed2a76d"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/NEAR.json": {
+      "bytes": 3065,
+      "sha256": "ea6ecda4c44a336fabe78d2dd726703cc58b9d05f8fbd83956a82b4b953c0123"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/README.md": {
+      "bytes": 11073,
+      "sha256": "3b3a71c51e9784ac261a0dad1128b640857b1bdef9cef03f8148139863349a8a"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/SECTIONS.json": {
+      "bytes": 2968,
+      "sha256": "5a6c7fe52f13b509fc2f9de228820919cd6747fa7c87bfb07da9510c14babe9e"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/SECTION_CONTROL.json": {
+      "bytes": 245,
+      "sha256": "75cb86f3acea84ef29c4c521f521f694ba3605b47635f54bb827c4414c0b5d60"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/UNBOUNDED.json": {
+      "bytes": 1951,
+      "sha256": "8d3ec3955eef0003e0b65afaa39fe4f76ab497bd3f931c61da7ed749772d0fdf"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/control.py": {
+      "bytes": 2296,
+      "sha256": "a4664c90de4cbe5952edc1d258cd18a5cd8d7f40610b3645f3dce2c32ec14658"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/native_owners.py": {
+      "bytes": 1984,
+      "sha256": "34b48db886b8f33aa7a5ff158b56b3a73043b87d082f3a4928d3da4d6fc531e0"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/near.py": {
+      "bytes": 3880,
+      "sha256": "454f1828c3081c7412033add1d6d4af399ed4ca9531d3a2bffcdf1e2a6cd020c"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/section_control.py": {
+      "bytes": 2493,
+      "sha256": "ef3a503233af65fa950d615cc6ea40cbfcbef0b115769a6ecfb953b54a7c8b23"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/sections.py": {
+      "bytes": 7632,
+      "sha256": "00835214dc5eccb963e68d82cf8536028518ff5ce88a48c4e13f072ee46ddff4"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/attached/unbounded.py": {
+      "bytes": 5852,
+      "sha256": "1ff25e15bf19a52496728ab77aa08411657dcaad6363ea32443bf033edc7c13f"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/control143.py": {
+      "bytes": 3178,
+      "sha256": "1c246976a592cb2c0b41f6d969889ea86917913f01bea8ccb7da4e4db637543a"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/junction.py": {
+      "bytes": 7210,
+      "sha256": "205bfffc14879deb93f02412d27200b5b02748af5559aa4d3809defaa14b6e60"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/middle_pairs.py": {
+      "bytes": 1626,
+      "sha256": "9bf1300519c4837469eeafd3bc4f0377c4a5253a792c7a3b02d0712cea3aea74"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/native.py": {
+      "bytes": 1123,
+      "sha256": "c2b8bd49f208d9334e08943695e39bacd00cf7a33f98f4534fd2c5406e610e5d"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/native_positions.py": {
+      "bytes": 2828,
+      "sha256": "c9a4abf4c9546ebcbe89796a633bd0d7a83194461ea2d24139dd8d75e17f9b6a"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/nested_contacts.py": {
+      "bytes": 4193,
+      "sha256": "a9f002963a4e9524ee1b9a10716e9954c6d23a09f34aa228604c0bafc7b97047"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/patch5063.json": {
+      "bytes": 2405,
+      "sha256": "aeff5fcd0659c01193e8b61e5af8218c4d3963fcf3db7c8352bff41c94c57b7b"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/patch5063.py": {
+      "bytes": 4689,
+      "sha256": "0be62d65a6a93071ca447c90dda55134d6153f99de12fb7bd61475d613a07d3d"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/rare_core.py": {
+      "bytes": 5112,
+      "sha256": "f8e3b0b016bd995579a5a74e10760a91c83e7d01534c4a3c8206e1dc6b34f760"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/remote_boundary.py": {
+      "bytes": 2949,
+      "sha256": "a1f9a34bbc80e3936749b4f5cebb56416bbd2166b174824ac84d1a96f8975b61"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/replay.py": {
+      "bytes": 1219,
+      "sha256": "15b93a989b2e9bf17379b9f39428e3cc171e332c32278169c3e7414dbe7fe6e9"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/review_junction.py": {
+      "bytes": 3473,
+      "sha256": "2c85ca1e83755f307302b320fb04e40fedc21d5b18c321f4c35e5247ade0b9d3"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/review_terminal.py": {
+      "bytes": 2017,
+      "sha256": "661fd323fcdc85ee5ce4d2748e9396de88728f6964479901416433760e25812f"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/terminal.py": {
+      "bytes": 2621,
+      "sha256": "f414b017621e5dd82e58a34fa6ec5fd4a7ca5245e0f77ee59b04ad416befd479"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/two_bank_words.py": {
+      "bytes": 3581,
+      "sha256": "762120e8bb824f7ba713cdbf40c611d0e2f8904ecce932cab4745c82f5a9ba9c"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/two_gate_potentials.json": {
+      "bytes": 2685,
+      "sha256": "b3ca447e8b45fc9483075b7fdb08c5e8b89d022beda31a5c885d64fc3eadc12d"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/two_native.py": {
+      "bytes": 3078,
+      "sha256": "19447bb61ec4dca43107fc76900945e466b56be27ec842769df69e7c6653e44c"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/two_owner_replay.py": {
+      "bytes": 2955,
+      "sha256": "ea19bdbccf683312920ab7e353b1f424e8023396d266393a6b75714a4bb31740"
+    },
+    "research/2026-11-26/semiprimes/terminal-contact/word_join.cpp": {
+      "bytes": 3804,
+      "sha256": "169cf7001a80f8cf6154ec89d7be09e935bce469b2b14a33adf5c572a7bbff9b"
+    },
+    "research/2026-11-27/SHA256SUMS.txt": {
+      "bytes": 7832,
+      "sha256": "ad1b22df8d6d7a2563e6c8140520b6173541a07ce7b2a12f34b3ae0171192cbc"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ALL_CUTS.md": {
+      "bytes": 6550,
+      "sha256": "305644497869e45ce934548fa62489c1c63ce7e6acff71a6f4651aad54bf9992"
+    },
+    "research/2026-11-27/semiprimes/contact-area/BANK_CANCELLATION.json": {
+      "bytes": 483,
+      "sha256": "b61dc433f81643015e3100d8fce5944a8e117bd65c2694f0ca21caee319516e5"
+    },
+    "research/2026-11-27/semiprimes/contact-area/BRANCH_BLOCKS.json": {
+      "bytes": 543,
+      "sha256": "e88d29234554e914205c1b71ff06c4f5160f9c9f5d0c5c8a1a208b489e3d996f"
+    },
+    "research/2026-11-27/semiprimes/contact-area/BRIDGE.json": {
+      "bytes": 3508,
+      "sha256": "a4e47f0a089145bf581563170cda4551fd6727d0b133e4fb8313fc932d3583c3"
+    },
+    "research/2026-11-27/semiprimes/contact-area/BRIDGE.md": {
+      "bytes": 9050,
+      "sha256": "a35dbeffdb56d2f97dd401ec57f749a680145a986cdc6c5720af009be0eb7961"
+    },
+    "research/2026-11-27/semiprimes/contact-area/CHARGED.json": {
+      "bytes": 943,
+      "sha256": "d13230856872500a8c778441695c105bbd7ea92bdba152f10505b8c3082b8124"
+    },
+    "research/2026-11-27/semiprimes/contact-area/CHECK.json": {
+      "bytes": 1251,
+      "sha256": "538f961cd2ba7971e03733b5ff511a3df39497b0066ef40b88050950b836d99d"
+    },
+    "research/2026-11-27/semiprimes/contact-area/CUTS.json": {
+      "bytes": 983,
+      "sha256": "5369de229097390437a0d94043c4d38da383e4f5c8c58e5cd7c536d6366b584f"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ENCLOSURE.md": {
+      "bytes": 6253,
+      "sha256": "486040e6fc3f2df2e1f548bc8b61fa46653c7ab2e104d8d51ec3315379009fd9"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ENDPOINT_CONTROL.json": {
+      "bytes": 276,
+      "sha256": "8d16e47df5dbd9db4382dc9009f579c258a4864535ccb7fb15e035936e373a4f"
+    },
+    "research/2026-11-27/semiprimes/contact-area/FOUR_GATES.json": {
+      "bytes": 1045,
+      "sha256": "0de795596e75b28abedfeff7a850fd82a33501a9db5c1b98ba0e3ffb10661f9c"
+    },
+    "research/2026-11-27/semiprimes/contact-area/FOUR_GATES.md": {
+      "bytes": 6299,
+      "sha256": "948f06b196e2bef6d35442a4c2157fe7e02f05efc6dd25d03f2d9be1cdc5cbcc"
+    },
+    "research/2026-11-27/semiprimes/contact-area/MIXED.json": {
+      "bytes": 11451,
+      "sha256": "d4de3dd5b5afb86048baabdf1ac850c3ffb320875fde61f8496461164ed6607e"
+    },
+    "research/2026-11-27/semiprimes/contact-area/MIXED_CONTROL.json": {
+      "bytes": 119,
+      "sha256": "28353516917ed6b80d53d48234500f60d82386afb6237ad8d16b154dff1cd73f"
+    },
+    "research/2026-11-27/semiprimes/contact-area/MIXED_ENDPOINTS.md": {
+      "bytes": 7515,
+      "sha256": "560ea6153649dcee9367659606eef9c9e221652a7d1a3a0357d3bff53d4e9b48"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ONE_DEFECT.json": {
+      "bytes": 20140,
+      "sha256": "baa361944fa40abd52426d68e3d92f8fedca31857baf50f4aa0a8af0b8a19dfa"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ONE_DEFECT.md": {
+      "bytes": 5798,
+      "sha256": "afdc39df07c5b80cc600b3381daeacb5dec6f147dcc74ddd03984f609482c609"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ORDINARY_CONTOURS.json": {
+      "bytes": 7066,
+      "sha256": "3dfc5bc524e43490e704399764c22c8e8bdf1fde58b4a1aabf01c9030bf1671d"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ORDINARY_CONTOURS.md": {
+      "bytes": 10616,
+      "sha256": "5722ddb53a579e9d33edeec439f0b2d7fa92974b8381b31df183a1bdad3ce781"
+    },
+    "research/2026-11-27/semiprimes/contact-area/POSITIONED_MIXED.json": {
+      "bytes": 1779,
+      "sha256": "b63e8c1886275100ff2f082638a6b37d1fc1a3453f4dbd31ca5f62ef28ff4c4a"
+    },
+    "research/2026-11-27/semiprimes/contact-area/README.md": {
+      "bytes": 10188,
+      "sha256": "31afcc27ec31a921a0362ef0dcddd514c0413d6ec94c6ba827831b75f78d1110"
+    },
+    "research/2026-11-27/semiprimes/contact-area/RESERVE.json": {
+      "bytes": 3145,
+      "sha256": "678cf17569da4e5a0288c693ea8eb35ddbac90da5b840dd41517c68248d29a69"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SATURATION.json": {
+      "bytes": 2881,
+      "sha256": "72ec0a5e50b72d0d38cdd0b62312283c7e9f94dd9fb849de08d5d4143f54f390"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SATURATION.md": {
+      "bytes": 9096,
+      "sha256": "b6a30d267ed79919147a710071a9cff182d1ff4be30e68a7a402587a7a02355a"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SHELL.duals": {
+      "bytes": 8263,
+      "sha256": "d1550090b7e4249cdf99f266be8e43d4f7c12555e9af59194e22e93941d69e38"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SHELL.json": {
+      "bytes": 215,
+      "sha256": "c61f810d6ddf11bfeb525068aaeb4b825cab1f67f11e91570e93d48b20242452"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SHORT_MIXED.json": {
+      "bytes": 2977,
+      "sha256": "ccafe6b3b5353667e3b28ad78cdfb2da94aba4945de8ea35798e854cca27d28a"
+    },
+    "research/2026-11-27/semiprimes/contact-area/SHORT_MIXED.md": {
+      "bytes": 7860,
+      "sha256": "9ba7d243e026fa94e404de8769e9b15d1a11957e2eb6cf786faebbfaae6d655b"
+    },
+    "research/2026-11-27/semiprimes/contact-area/TRIANGLE.json": {
+      "bytes": 861,
+      "sha256": "b8031e0307986be52ce12decc49b5c87f0a8b8401b908deec0656ee46772732c"
+    },
+    "research/2026-11-27/semiprimes/contact-area/TWO_CURRENT.duals": {
+      "bytes": 30638,
+      "sha256": "fb512f657a688942b9fd54b71a1a5473add54ce63d738c885593f2492d65cc95"
+    },
+    "research/2026-11-27/semiprimes/contact-area/TWO_GATE_POPULATION.md": {
+      "bytes": 7463,
+      "sha256": "288ba7b6132a53ae2d4cff8dcfc594ff56e1de22b5cadb2bdadc0d1b419aeb83"
+    },
+    "research/2026-11-27/semiprimes/contact-area/WORDS.json": {
+      "bytes": 1157,
+      "sha256": "911a0221fd12c9622f68ae578363c4a6d3b91dab288bb84ad8af8df66a73097e"
+    },
+    "research/2026-11-27/semiprimes/contact-area/affine.cpp": {
+      "bytes": 4527,
+      "sha256": "aabc3f088a7400408ab5a82e9e30f9d7b51a166f65c86568c9d9807964104a53"
+    },
+    "research/2026-11-27/semiprimes/contact-area/bank_cancellation.py": {
+      "bytes": 1730,
+      "sha256": "6655883e5d133197423f0fac0dc6fd4edfdb2842fecc8fa75534657c9b1f57cc"
+    },
+    "research/2026-11-27/semiprimes/contact-area/branch_blocks.py": {
+      "bytes": 1743,
+      "sha256": "5d547d7b05f990301efc5be68200f36422a6691a0dd1fab6ded20e06495ef9ec"
+    },
+    "research/2026-11-27/semiprimes/contact-area/bridge.cpp": {
+      "bytes": 3513,
+      "sha256": "bc8729159ed3df9537f14cd04143161119f552aac79b251693a5fcd83e45d341"
+    },
+    "research/2026-11-27/semiprimes/contact-area/bridge.py": {
+      "bytes": 5184,
+      "sha256": "6da6ea1a388e9d0b159c8b5d58dc7020e5621ad96ba51606e3322e8c495933be"
+    },
+    "research/2026-11-27/semiprimes/contact-area/charged.py": {
+      "bytes": 3696,
+      "sha256": "ce66e9f79a2ddabf72f34ac27a9e7f30112489f27bcfc8a2f12b154fdf3e9135"
+    },
+    "research/2026-11-27/semiprimes/contact-area/check.py": {
+      "bytes": 4348,
+      "sha256": "90a2bf280eb6b72f0a69d16e95328928c94586ea88626df08aa8930df0d11103"
+    },
+    "research/2026-11-27/semiprimes/contact-area/cuts.py": {
+      "bytes": 1883,
+      "sha256": "017549ff7300c47306c4173f8ae063ad80df10544439fdc07bd3e7f6a4cef9f5"
+    },
+    "research/2026-11-27/semiprimes/contact-area/endpoint_control.py": {
+      "bytes": 3017,
+      "sha256": "f914849cde786ff4e9dd560aebfde8a1c8225e615fe02197eb1aed6c8364ce65"
+    },
+    "research/2026-11-27/semiprimes/contact-area/four_gates.py": {
+      "bytes": 4130,
+      "sha256": "7a0da45d731cbbb3640312405cbed2ce6cb17313d71108ef1fe47fd317802fcb"
+    },
+    "research/2026-11-27/semiprimes/contact-area/inventory.cpp": {
+      "bytes": 2465,
+      "sha256": "d85d44b0a6f909264ca0c5450b82cc55843c76834a51eb6ed365c276a9f3b7ef"
+    },
+    "research/2026-11-27/semiprimes/contact-area/mixed_control.py": {
+      "bytes": 2866,
+      "sha256": "672b0fd00a108a3117c7de0cd9b5c51c1faf801ce6eb70f555c346494064799a"
+    },
+    "research/2026-11-27/semiprimes/contact-area/mixed_enclosure.py": {
+      "bytes": 5216,
+      "sha256": "aa130791298e8fd12b1fddf8061203d902f6051769d6af6bd71f2cc16bf772eb"
+    },
+    "research/2026-11-27/semiprimes/contact-area/mixed_shell.py": {
+      "bytes": 2377,
+      "sha256": "a5bb3deea47bdf6ce197ed118a98b52f410defab662221a41551348d1a039169"
+    },
+    "research/2026-11-27/semiprimes/contact-area/mixed_word_area.py": {
+      "bytes": 3800,
+      "sha256": "448858e8be97562bba064dc5d3e27dbfe907902bfa73f2b8d94433eb016ea846"
+    },
+    "research/2026-11-27/semiprimes/contact-area/one_defect.py": {
+      "bytes": 3065,
+      "sha256": "0545dab1f2af382cd52a237f98c0ccf2656f17dce23c722c981eb9e2b9a24d93"
+    },
+    "research/2026-11-27/semiprimes/contact-area/ordinary_contours.py": {
+      "bytes": 5266,
+      "sha256": "9810fdf5c302c3f9794c97fc9bb172a2730b658f3ea02e44fd292ddbf798e793"
+    },
+    "research/2026-11-27/semiprimes/contact-area/positioned_mixed.py": {
+      "bytes": 5520,
+      "sha256": "657c650db3d67c52e2c85131f78d80eed09cb2ec1a769c8009704bdbe7b993e3"
+    },
+    "research/2026-11-27/semiprimes/contact-area/reserve.py": {
+      "bytes": 3544,
+      "sha256": "0307deb78f7cea52757f072d46b7213aa80fbc564f8465bd61ab39404021a873"
+    },
+    "research/2026-11-27/semiprimes/contact-area/saturation.py": {
+      "bytes": 4502,
+      "sha256": "a8d65a5dc89e599bfb1c0e50f907bf237ddde72ffd2ce367d91a844594f0b583"
+    },
+    "research/2026-11-27/semiprimes/contact-area/short_mixed.py": {
+      "bytes": 4996,
+      "sha256": "f881b68af8541e3247c935abf18a3c06bedb2392cb5b46ac10fab16d76ad1941"
+    },
+    "research/2026-11-27/semiprimes/contact-area/triangle.py": {
+      "bytes": 3922,
+      "sha256": "ae7d6b8ad0a6b5ce17f716352255613bc566db6a5c0c559da3e946e5be7c2b09"
+    },
+    "research/2026-11-27/semiprimes/contact-area/two_current.py": {
+      "bytes": 2712,
+      "sha256": "eca5390fdc8be1f066d41c65dc60d7350e99e2dcac86f61b95670d0232d76676"
+    },
+    "research/2026-11-27/semiprimes/contact-area/word_area.cpp": {
+      "bytes": 2716,
+      "sha256": "6368bb5c61df4f93b55a72f33cf6530de3aff97cf9f9baec51c12e2e9dd455e5"
+    },
+    "research/2026-11-27/semiprimes/contact-area/words.py": {
+      "bytes": 3013,
+      "sha256": "6f4e2c2e07f7c875273fa2191806d97ef145ac1ebb727c595b4217521cbadbf9"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/CHARGED_EQUALITY.json": {
+      "bytes": 4217,
+      "sha256": "938f01610f8cbcd625fa2abae94c7ae461f168f1cc704704f96d35576a4a15fc"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/CHARGED_EQUALITY.md": {
+      "bytes": 7483,
+      "sha256": "0e2387c3f32dba8788445c66a5d7270ff7ff7ab85e4fa97d871cd6def94704e9"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/README.md": {
+      "bytes": 10435,
+      "sha256": "2cbe22f82f1237bb2e28f2eedd481744d0a72cd802810ba89022b1d7c15a5403"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/RESULT.json": {
+      "bytes": 44573,
+      "sha256": "0024d41932730e0a282a155f1db51810ccab0ee5000e13cd6f2ca613289d5228"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/THREE_LIFTS.json": {
+      "bytes": 4310,
+      "sha256": "88b09118ed9636102b33851f000d61e9b5ac5f46e896874a7530d2892d7b8067"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/THREE_LIFTS.md": {
+      "bytes": 6882,
+      "sha256": "12ca6beab856be69f9759298eb897841aff422057848411f71e2cc4d965b35f3"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/charged_equality.py": {
+      "bytes": 6189,
+      "sha256": "3132f3fe5bfab7a083284a0a9ec15b6107d12974e3c9c6b67739430834e1e9b8"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/charged_sections.cpp": {
+      "bytes": 5537,
+      "sha256": "6a4848e86daa943e11c938eb5f6c12d0ce2d092799fe0e89b3dcd77ce4673c43"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/contours.py": {
+      "bytes": 3402,
+      "sha256": "8d5215627687e6219b3b52f0948e289b44154be3e0248482537eddc95fedadc2"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/controls_marked.py": {
+      "bytes": 2954,
+      "sha256": "18531cd505fdb431ba4821537c9abf44e8332be0f0b0c5048ff5af92450b3aa5"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/marked.cpp": {
+      "bytes": 2914,
+      "sha256": "d7aaa4b4785c33f38d3154e79cacc97f70b6dbe1d49264cfa1bcb154e610ca3a"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/marked_geometry.hpp": {
+      "bytes": 8074,
+      "sha256": "3fcb6f4bcf35a5c3be7dc917afde55bc4a6a53c108290dd9b0ca5334a5e7530d"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/replay.py": {
+      "bytes": 3628,
+      "sha256": "95d8f1383b1c281a41e5d40e655a27671ace36360a35fe88184541cf344f748a"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/review.py": {
+      "bytes": 2857,
+      "sha256": "efa0b9d6d9725be6c46cbc24fe5ca678ad287c1ad289bd1d76366510c880cb8d"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/section_geometry.hpp": {
+      "bytes": 2959,
+      "sha256": "9f187d175a18992ebb579eba4c873de76c86908f09a1fa0e40cd358ffe16ca58"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/slices.cpp": {
+      "bytes": 6130,
+      "sha256": "1d5f1abbb5c8ce1e7b27cfd1ba5d04eef81f4b42ce9f64ae5243c3ef6982f9bf"
+    },
+    "research/2026-11-27/semiprimes/remote-sections/three_lifts.py": {
+      "bytes": 3453,
+      "sha256": "dc22f5aa8218a164d5c46898b0c0a4efdfc406eb968937886194206f1cd6f63c"
+    },
+    "research/2026-12-02/SHA256SUMS.txt": {
+      "bytes": 5137,
+      "sha256": "681c125459bdfd16522a38735f0cdaed40b16b2211f271a46dc2008f493df046"
+    },
+    "research/2026-12-02/semiprimes/monochromatic-lifts/CONTROL143.txt": {
+      "bytes": 208,
+      "sha256": "3d980515ef1aee77dd9c04264e1287a5bfb72a1b640a8d8c69aa28f48882180e"
+    },
+    "research/2026-12-02/semiprimes/monochromatic-lifts/README.md": {
+      "bytes": 13288,
+      "sha256": "a04fd2596fde24f7c2cb27297125d6f926d28554eac3b71ed7443a9e597d08d3"
+    },
+    "research/2026-12-02/semiprimes/monochromatic-lifts/REPLAY.json": {
+      "bytes": 1271,
+      "sha256": "b299fa499155d30b7cf41a9166972385951ff74dd70d606a071d658e39cfdf3d"
+    },
+    "research/2026-12-02/semiprimes/monochromatic-lifts/control143.py": {
+      "bytes": 2972,
+      "sha256": "1e9e8c8bc40b81fa33ab93281a3c0f1452f945f7a15189170b0dde08a62b7004"
+    },
+    "research/2026-12-02/semiprimes/monochromatic-lifts/replay.py": {
+      "bytes": 5742,
+      "sha256": "1de87a6af4c86a7fc4a46cb3b658b2775bf14f3fc4f10c9e3825c5081a4215ec"
+    },
+    "research/2026-12-02/semiprimes/position-moments/CONTROLS.txt": {
+      "bytes": 601,
+      "sha256": "de2ecfcc0996351ab28c068f7b99fc6ffc58b59179c18938f456110a8d94976a"
+    },
+    "research/2026-12-02/semiprimes/position-moments/GATE_CENSUS.txt": {
+      "bytes": 140,
+      "sha256": "0b72602a7b0d6ebbb1ca921d0023871bf3b3f879f732857608ba4d032211c39e"
+    },
+    "research/2026-12-02/semiprimes/position-moments/GATE_SUPPORT.md": {
+      "bytes": 10794,
+      "sha256": "43ec7f9c0d405b4fb7cfdb6b49818640f333eb9c6c422262c7272e16757b94d0"
+    },
+    "research/2026-12-02/semiprimes/position-moments/HAND_CONTROL.txt": {
+      "bytes": 172,
+      "sha256": "66c13f5cfc39a436cac1c41824de9da22d3b6b67a0276191f878f71df4b3bb70"
+    },
+    "research/2026-12-02/semiprimes/position-moments/JOINT_GATES.md": {
+      "bytes": 8898,
+      "sha256": "2a4512c5c31eda147ff13ff3e25673ff84d889e08598f04e79ef99ccadd3a07f"
+    },
+    "research/2026-12-02/semiprimes/position-moments/JOINT_PRICE.txt": {
+      "bytes": 147,
+      "sha256": "c0c58f8df3f505662911a9e251417753c03d2e88e251f32d355befe4cbdbb291"
+    },
+    "research/2026-12-02/semiprimes/position-moments/MOMENTS.md": {
+      "bytes": 6899,
+      "sha256": "96ff588a2edd5e0d367e6a7f4d46ead449e26c6fdbe17bc7106d83e0f604ab96"
+    },
+    "research/2026-12-02/semiprimes/position-moments/MONOCHROME_GATES.txt": {
+      "bytes": 102,
+      "sha256": "2f9a60514d4026114123ceb9bf64e75b388ecd7ed5f2d890d445b8934483e3e0"
+    },
+    "research/2026-12-02/semiprimes/position-moments/NATIVE_VECTORS.txt": {
+      "bytes": 365,
+      "sha256": "e3329a709d5c79523408ddf434daa565d0c08f6115a8be6d9e1f14c34f699a28"
+    },
+    "research/2026-12-02/semiprimes/position-moments/ONE_HAND_CURRENTS.md": {
+      "bytes": 8862,
+      "sha256": "115cb754a9325a5c175c4d1b281841a789fd10ac5ab0bda5f5fbf7e0fb015922"
+    },
+    "research/2026-12-02/semiprimes/position-moments/OPPOSITE_QUOTA.txt": {
+      "bytes": 281,
+      "sha256": "2b0e1fd2c5c6959d56162e45c28d9a5d0ad6f407d579ead852cec44f82ed02f7"
+    },
+    "research/2026-12-02/semiprimes/position-moments/ORIENTATIONS.txt": {
+      "bytes": 264,
+      "sha256": "b52b05763822a635a534d77446eb95ce6494d3c7fb037db636941fc528d51418"
+    },
+    "research/2026-12-02/semiprimes/position-moments/README.md": {
+      "bytes": 15841,
+      "sha256": "bd8ad4002410bc05b68fec401b81d44f7e834e57e862efef2861253f8f00e49a"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SHORE_LINES.md": {
+      "bytes": 8617,
+      "sha256": "cb7880f7c713bbec56fee8d84ee2f5207a4e2ecd89beea775b785b034185dfdd"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SHORE_LINES.txt": {
+      "bytes": 715,
+      "sha256": "9c6eaef12f1d195e1ae0c33bad7c6b56ce0033c0dc55b4783629cda69fa14da2"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SHORE_TRANSPORT.md": {
+      "bytes": 8115,
+      "sha256": "a4bfbefba757438c450e7c625ef6efe87da4ecbd432aecfba26dea5a8995bb31"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SHORE_TRANSPORT.txt": {
+      "bytes": 1463,
+      "sha256": "b9a5d5ac23c3003fca0141d570e84bbdc20c013e06a630a6396aff60d2eed56c"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SINGLETON_RESERVE.txt": {
+      "bytes": 686,
+      "sha256": "dde932e3bc15ce013d068b0033c8c12383958fe6f079bd65fbfad0f40548b02d"
+    },
+    "research/2026-12-02/semiprimes/position-moments/SINGLETON_SUPPORT.txt": {
+      "bytes": 230,
+      "sha256": "6de28195f5ba00f62b48f2378dd86dbd56525f309981ea775e71d8db9cbc5434"
+    },
+    "research/2026-12-02/semiprimes/position-moments/THREE_HANDS.md": {
+      "bytes": 9428,
+      "sha256": "da8385508795b8a766f637225c2974cff087f760c60761d9bf6447fb8c6e3ffc"
+    },
+    "research/2026-12-02/semiprimes/position-moments/THREE_HANDS.txt": {
+      "bytes": 579,
+      "sha256": "c970c31bb3515a2beb256a406c1b25840a02f99aa8c056c3203561a63d9143d2"
+    },
+    "research/2026-12-02/semiprimes/position-moments/control.py": {
+      "bytes": 5406,
+      "sha256": "23e1fc01efd3e69ed813c93df859a42108ec1a14746d1c338159c93e31484450"
+    },
+    "research/2026-12-02/semiprimes/position-moments/empty_fibers.py": {
+      "bytes": 1364,
+      "sha256": "efcc5c1952cc80fe84e528d34f2bf8f457160d61c3a1765f0ea1b522416c9ae0"
+    },
+    "research/2026-12-02/semiprimes/position-moments/gate_census.py": {
+      "bytes": 3676,
+      "sha256": "e1a561b82cc57a722a5e95f19aabf6cacda23b23d4fd6428777e65d4e01c2b35"
+    },
+    "research/2026-12-02/semiprimes/position-moments/gate_census_control.py": {
+      "bytes": 2072,
+      "sha256": "8ea5e066690019fb91dae54b5c07128efd0faaf27de51648f4a0cb9295f40159"
+    },
+    "research/2026-12-02/semiprimes/position-moments/hand_control.py": {
+      "bytes": 1394,
+      "sha256": "ba516a31b98fc6bde342cf11338ede071322e6aad2f134f7ac9c4cfb7b2becd5"
+    },
+    "research/2026-12-02/semiprimes/position-moments/joint_price.py": {
+      "bytes": 2623,
+      "sha256": "69810634c664b5931e80f9345e6bd7310d1fe12fd467bb81c3a96e342cdcf166"
+    },
+    "research/2026-12-02/semiprimes/position-moments/monochrome_gates.cpp": {
+      "bytes": 3477,
+      "sha256": "70dc82103c8c79e3d09d26d24fe7be7460ec2820008971879519bcc73d12823e"
+    },
+    "research/2026-12-02/semiprimes/position-moments/native_vectors.py": {
+      "bytes": 1747,
+      "sha256": "f52dc243106348f5817e69fdda060c94fe0f5451a2546ed4fc4a39ce67de63b7"
+    },
+    "research/2026-12-02/semiprimes/position-moments/opposite_quota.py": {
+      "bytes": 1159,
+      "sha256": "24bc5e9ce4fc3441e5afd1fd33894ad9240de964d31b463419cc21adb540c48a"
+    },
+    "research/2026-12-02/semiprimes/position-moments/opposite_weights.json": {
+      "bytes": 6375,
+      "sha256": "63dbddd522f5cd1a7f86efbc1bbc1237a8e0a42ec52e630c56b5307b0a31baf7"
+    },
+    "research/2026-12-02/semiprimes/position-moments/orientation_check.py": {
+      "bytes": 3911,
+      "sha256": "177db64661297284e5b61f51cec9a89244b1c1e1ff1d59369b9feb013129eabc"
+    },
+    "research/2026-12-02/semiprimes/position-moments/shore_control.py": {
+      "bytes": 3059,
+      "sha256": "043b0f46f09e9943308b09ce73cf9c12263ae9adbda167c49979c566e038163f"
+    },
+    "research/2026-12-02/semiprimes/position-moments/shore_lines.py": {
+      "bytes": 2794,
+      "sha256": "ac48d3448ce9133a0ed6cfcb0b5d943c2bb8e8bc2816fd36550bd2dcb7b4fc2d"
+    },
+    "research/2026-12-02/semiprimes/position-moments/shore_moment_weights.json": {
+      "bytes": 8212,
+      "sha256": "4bdc25d2dcf2ff30611bf44187a21d94ad59f99005b728635283323863a7a605"
+    },
+    "research/2026-12-02/semiprimes/position-moments/shore_transport.py": {
+      "bytes": 2065,
+      "sha256": "de75f7a4ec6f3b6b709fa733ce42ba46a4850101a1df36414addc052a4df3bf8"
+    },
+    "research/2026-12-02/semiprimes/position-moments/shore_transport_control.py": {
+      "bytes": 3305,
+      "sha256": "8464882129462f6afbbee5101b9de1a773f187347e3554de4925dc519cc81472"
+    },
+    "research/2026-12-02/semiprimes/position-moments/single_hand_profiles.py": {
+      "bytes": 3183,
+      "sha256": "b040334edfcd4f61ca6165d1943c75eb58a0fdcb4d7ba92918cbb6d93de5d118"
+    },
+    "research/2026-12-02/semiprimes/position-moments/singleton_reserve.py": {
+      "bytes": 1614,
+      "sha256": "239896bb8e0fd1348a4e52c45215f72bbbe276a1095fb8a28df9d406b8eccb75"
+    },
+    "research/2026-12-02/semiprimes/position-moments/singleton_support.py": {
+      "bytes": 1688,
+      "sha256": "dc28ec9c3f94b0a3f6f969a0e6924a91890346bf8bdd823bd31f45e120d13db8"
+    },
+    "research/2026-12-02/semiprimes/position-moments/three_hands.py": {
+      "bytes": 4511,
+      "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
+    },
+    "research/2026-12-13/SHA256SUMS.txt": {
+      "bytes": 1091,
+      "sha256": "25a94d74a7b5772d515d7b843ac5563212c02f2a1c1c4dbfa93bc7c3b89676cd"
+    },
+    "research/2026-12-13/global/EXTERNAL.md": {
+      "bytes": 9535,
+      "sha256": "3ecf0d03be95ccad10735227b06fa463c3c986a78e0f2adc3a2efa9974f54cb0"
+    },
+    "research/2026-12-13/global/F2.md": {
+      "bytes": 10866,
+      "sha256": "61e89fd409927cf1bd5618daf59f429fda31ed717c23dc06c27bcacc04953588"
+    },
+    "research/2026-12-13/global/FIXED.md": {
+      "bytes": 9623,
+      "sha256": "8b16a27bba01604d22c63a63feacdf359a226d1aa73461f660af6f86831f740c"
+    },
+    "research/2026-12-13/global/GROUP1.md": {
+      "bytes": 10140,
+      "sha256": "194e8c0aa8ca842b7ab370e6e57ceff0526bedb0a4c27aab0faf9627da6af6aa"
+    },
+    "research/2026-12-13/global/LOCAL.md": {
+      "bytes": 10215,
+      "sha256": "4a1f9be25dfbc3a3b4d9b6cf437b9f110b18e025ea2cb6defddf470dccabb41a"
+    },
+    "research/2026-12-13/global/POLYNOMIAL.md": {
+      "bytes": 4856,
+      "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
+    },
+    "research/2026-12-13/global/README.md": {
+      "bytes": 7892,
+      "sha256": "e15f8536723e1c30e8b82b3fe1670572eb6042047c8c1020611ead0beb1c2c90"
+    },
+    "research/2026-12-13/global/census.py": {
+      "bytes": 10791,
+      "sha256": "d08f1d2a338e71d87fd810fe014e436305303e6dd6f172132ef09fa07c3bd975"
+    },
+    "research/2026-12-13/global/census.txt": {
+      "bytes": 1613,
+      "sha256": "593b42818d7a835f313fa578ebfe30488c44a58d5c90b67beba10f8438e50f2b"
+    },
+    "research/2026-12-13/global/criterion.py": {
+      "bytes": 3442,
+      "sha256": "16f4052dfc12c2463f65decbb8c72f218528436845864460f8602b7ea96fd4c7"
+    },
+    "research/2026-12-13/global/cycles.py": {
+      "bytes": 8106,
+      "sha256": "9273557ebf9b7e4c68b3db9d95ea1ce368e0e3d4ae82801cb8c9aa7410718acf"
+    },
+    "research/2026-12-13/global/f2_check.py": {
+      "bytes": 4516,
+      "sha256": "9468de752b5d39480337aff884e87a8633ff4baef48f3826696c6917f9645907"
+    },
+    "research/2026-12-13/global/group1_check.py": {
+      "bytes": 1924,
+      "sha256": "fafb9d022be06c14695fe469e1da19e392a9ad73fbb32912e6a67cef8bf85dcf"
     },
     "research/arithmetic-continuation/F3_SPLIT_PART_AUDIT.md": {
       "bytes": 3067,
