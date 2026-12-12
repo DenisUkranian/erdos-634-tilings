@@ -30,6 +30,15 @@ jobs:
           python3 -B f2_check.py
           python3 -B cycles.py
           python3 -B census.py | diff -u census.txt -
+      - name: Check scale-two beta geometry and the count comparison
+        working-directory: research/2026-12-13/beta2
+        run: |
+          set -euo pipefail
+          python3 -B d_one.py
+          python3 -B corners.py
+          python3 -B row_cut.py
+          python3 -B components.py
+          python3 -B impact.py | diff -u impact.txt -
       - name: Verify Oct 9-10 source snapshots
         run: |
           python3 scripts/verify_oct10_archive.py

@@ -7,8 +7,8 @@
       "sha256": "d0f55e5c1ad211d6b3afedab5c688c4a0c7d78b6be550510b1faaf6bf29bef9e"
     },
     ".github/workflows/verify.yml": {
-      "bytes": 1858,
-      "sha256": "e1eefa14e070e61b270d82d4dc6d56560d56000032b1b18b41210b1adb5009c3"
+      "bytes": 2206,
+      "sha256": "7b76685ebaf77e7027d6ce7058be8fb76efdb9d062b90b87119b3e8a6803cd98"
     },
     ".gitignore": {
       "bytes": 168,
@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 16315,
-      "sha256": "d2ea063593f181756f62ef6510c103cf5b11fbfa976ccccddd19d4925b7648d6"
+      "bytes": 16806,
+      "sha256": "3b0de66df84402a321f29733139b933072b6e4fdc2710a757a30a4b507d27808"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,88 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 1179,
-      "sha256": "02c8257bc409b5b29fcf2e8d86e88ec1132b5efc036ced95a9b2b1184b86e5dc"
+      "bytes": 2835,
+      "sha256": "9bdd8d027ade6ac78454b7e04ce91fb4add0d3e1389eab1bb66f7a4740b3e91c"
+    },
+    "research/2026-12-13/beta2/APEX.md": {
+      "bytes": 14370,
+      "sha256": "4cbcd31fd6751b1ff8d1eadb2aef219518f6352d71bbdc6477557425adf1dc2a"
+    },
+    "research/2026-12-13/beta2/CORNER.md": {
+      "bytes": 16197,
+      "sha256": "ef812c20f06f6a4664724637fd7b3674383b11833353a44e345ce1da2099ffdf"
+    },
+    "research/2026-12-13/beta2/CORNER_BLOCK.md": {
+      "bytes": 6659,
+      "sha256": "b9495d3c774df7802b830eafdb8a9770d1a7423c947ed7fda8111fd045348c47"
+    },
+    "research/2026-12-13/beta2/DEFORMATION.md": {
+      "bytes": 11574,
+      "sha256": "4e940852ecc839969158a4b7a7901bd2076988bfbb960aa3584fe9ea1996852f"
+    },
+    "research/2026-12-13/beta2/DIRECTED_WALKS.md": {
+      "bytes": 4283,
+      "sha256": "8d19f29fc9ec73d3a205bd6d49e01f755008de0fa28e72e66cbe81a832843516"
+    },
+    "research/2026-12-13/beta2/D_ONE.md": {
+      "bytes": 10465,
+      "sha256": "dcf882917473d15c9156ec859201e15d30dd41cc989a8c68093e11efcdb0fc62"
+    },
+    "research/2026-12-13/beta2/FIBERS.md": {
+      "bytes": 9046,
+      "sha256": "402ed95d9c2db42bdc73dcb9a5a9ba36feec9eed7b105b721858d94122c8e602"
+    },
+    "research/2026-12-13/beta2/KZERO.md": {
+      "bytes": 3811,
+      "sha256": "202b1c947b7fec7311a4a43bd94770977eb796f3cbeb7dd2421c10020bdb638a"
+    },
+    "research/2026-12-13/beta2/MIRROR.md": {
+      "bytes": 3020,
+      "sha256": "7bdb944529206e39cafa7536836e4705f293fd89deb0c30acd5f0a8d668909f2"
+    },
+    "research/2026-12-13/beta2/RANK.md": {
+      "bytes": 5637,
+      "sha256": "c35991361044b3dfa6679508794f77ba11ce8aa4d109b70a7cf438a81e3549fc"
+    },
+    "research/2026-12-13/beta2/README.md": {
+      "bytes": 5370,
+      "sha256": "5cf2e92ebd07eb88c9611e3dce3e921bb530810dd217af19745b58ac3fa13ee8"
+    },
+    "research/2026-12-13/beta2/ROW_CUT.md": {
+      "bytes": 15698,
+      "sha256": "d9a469362d7908980ff920e16a53620abb8386d7a8893be084aabc3314d72caa"
+    },
+    "research/2026-12-13/beta2/SEAM.md": {
+      "bytes": 1846,
+      "sha256": "af1b4bf77e201517425fcca9840effde18b9bb53a2be80dbe6365e123c915df9"
+    },
+    "research/2026-12-13/beta2/TREE.md": {
+      "bytes": 5476,
+      "sha256": "9708d18b18294ebf4c80c8a04204908a4db9de8e35da91fdffd86111b928ead6"
+    },
+    "research/2026-12-13/beta2/components.py": {
+      "bytes": 5698,
+      "sha256": "c2ab44e669226661bc4281f3e0ae2fb61863d736d1cea3afb11aec1d3925a825"
+    },
+    "research/2026-12-13/beta2/corners.py": {
+      "bytes": 2944,
+      "sha256": "2efe288614562283680f1fce13edd968d13f5b7649313f1bd89618278c9458af"
+    },
+    "research/2026-12-13/beta2/d_one.py": {
+      "bytes": 2140,
+      "sha256": "579b4452f39c25d0c3a0c1d0d2fc0a93a8ea960eeaa6acaaecd3fc10e1476c36"
+    },
+    "research/2026-12-13/beta2/impact.py": {
+      "bytes": 1882,
+      "sha256": "57cb65ca5035c10a1870df8d8ba1346fd6f74634592a35160c8cf982b91356ed"
+    },
+    "research/2026-12-13/beta2/impact.txt": {
+      "bytes": 1713,
+      "sha256": "03a726f8777311e7cb6ef143e1afbbe0faee761bdb0be9354a4f54372114f561"
+    },
+    "research/2026-12-13/beta2/row_cut.py": {
+      "bytes": 6921,
+      "sha256": "304a664526b6805e4240dedda6daccafaa0680ce9ee0a59b00238b7d5bc2fbca"
     },
     "research/2026-12-13/global/EXTERNAL.md": {
       "bytes": 9535,

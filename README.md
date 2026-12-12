@@ -4,6 +4,12 @@
 
 [Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
 
+## Scale-two beta triangles
+
+[**The consecutive case and the forced corner**](research/2026-12-13/beta2/README.md) · [Proof](research/2026-12-13/beta2/D_ONE.md) · [Count checks](research/2026-12-13/beta2/impact.txt)
+
+For $e=f-1$ the manuscript excludes every scale-two beta target with $f\ge4$. The remaining small cases give exactly one positive pair on that line, $(1,2)$. Across the full remaining band a tiling must contain a triangular grid of $f^2$ tiles. The general case is open.
+
 ## All thirteen families
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
