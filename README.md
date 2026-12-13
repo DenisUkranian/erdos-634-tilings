@@ -4,17 +4,17 @@
 
 [Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
 
-## Scale-two beta triangles
+## Beta triangles at every scale
 
-[**The consecutive case and the forced corner**](research/2026-12-13/beta2/README.md) · [Proof](research/2026-12-13/beta2/D_ONE.md) · [Count checks](research/2026-12-13/beta2/impact.txt)
+[**Results**](research/2026-12-13/beta2/README.md) · [Apex proof](research/2026-12-13/beta2/BAND.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md) · [Count comparison](research/2026-12-13/beta2/band.txt)
 
-For $e=f-1$ the manuscript excludes every scale-two beta target with $f\ge4$. The remaining small cases give exactly one positive pair on that line, $(1,2)$. Across the full remaining band a tiling must contain a triangular grid of $f^2$ tiles. The general case is open.
+The manuscript proves the necessary inequality $M(f^2-e^2)\ge f(e+1)$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible beta scale. At scale two it excludes every ratio $e/f>(\sqrt{17}-1)/4$. The full classification remains open. The general proof has no Lean verification.
 
 ## All thirteen families
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 42,673 of the 54,145 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 38,834 of the 48,409 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 

@@ -8,26 +8,27 @@ Earlier units          256823    687957     55220
 F2/F3 t >= 3           256890    687957     55153
 F2/F3 small            256928    687957     55115
 Beta band              256928    688927     54145
+Beta apex              256928    694663     48409
 Final residual by family. Present counts can overlap.
 Family                Present      Sole
-W                        2488      2113
-beta                    20452     19868
+W                        2488      2172
+beta                    14617     14132
 theta                   18338      2298
-double                  27735     11031
-alpha                     435       383
+double                  27735     11059
+alpha                     435       384
 Paliy                       0         0
 equilateral60             881         0
 equilateral120            754       309
 F1                        881         0
-iso120                    751       531
+iso120                    751       537
 F2                         30        29
 F3                         24        19
-F4                        204       147
-Beta only, exclusively scale 2: 12568, including 9247 with one pair
-Beta at scale 2: 12590, theta or double: 30083, both: 0
-Union: 42673, outside both: 11472
+F4                        204       148
+Beta only, exclusively scale 2: 8735, including 7260 with one pair
+Beta at scale 2: 8751, theta or double: 30083, both: 0
+Union: 38834, outside both: 9575
 First residuals: 15 21 33 56 60 70 92 105 120 132 135 154
-SHA-256 of increasing residuals, decimal with LF per entry: 23545a4b1599e5957cedcf6f34fbceefdaf552e36f657a8d61cc581c8abcd4b3
+SHA-256 of increasing residuals, decimal with LF per entry: e08336081c066eed7e74b0d734c94dfd545793671d819473423b57070898522b
 Forward rows match divisor inversion through 4096
-Small census controls: 279 compared, 261 decided, no conflicts
+Small census controls: 279 compared, 263 decided, no conflicts
 Semiprime controls: 210010 compared, 210007 decided, 25 unlabelled, no conflicts

@@ -137,9 +137,16 @@ def beta_band(row):
         return "reject"
 
 
+def beta_apex(row):
+    """Necessary scale from ../beta2/BAND.md, with strict integer rejection."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale*(f*f-e*e) < f*(e+1):
+        return "reject"
+
+
 # Each stage adds a row test. Return 'yes', 'reject' or None. The first
 # decisive answer on one row persists. Different rows for N are alternatives.
-STAGES = (
+BASE_STAGES = (
     ("Base", None),
     ("Boundary", boundary),
     ("Earlier units", unit),
@@ -147,6 +154,7 @@ STAGES = (
     ("F2/F3 small", small),
     ("Beta band", beta_band),
 )
+STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
 
 
 def census(X, norm_rows, decision):
@@ -271,7 +279,7 @@ def main():
     for n in only:
         rows = [r for r in decision.residual_shapes(n, decision.factors(n))
                 if r[0] == "beta" and not decision.realizes(r)
-                and boundary(r) is None and beta_band(r) is None]
+                and boundary(r) is None and beta_band(r) is None and beta_apex(r) is None]
         if not rows:
             raise ValueError(("no beta survivor", n))
         if all(r[-1] == 2 for r in rows):
@@ -284,7 +292,8 @@ def main():
     for f in range(3, isqrt(args.limit//8)+1):
         for e in range((f+2)//3, f):
             n = 4*(3*f*f-e*e)
-            if n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"] and not last[n] & YES:
+            if (n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"]
+                    and not last[n] & YES and beta_apex(("beta", e, f, 0, 2)) is None):
                 beta_two.add(n)
     if pure_two > len(beta_two):
         raise ValueError("scale-two count mismatch")

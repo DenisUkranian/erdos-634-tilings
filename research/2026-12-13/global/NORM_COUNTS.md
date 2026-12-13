@@ -102,7 +102,7 @@ The [nine product rows](../../../docs/quantitative-density.md#5-the-nine-sparse-
 
 Consequently, after removing classical counts and explicit constructions, **all but $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ of the remaining arithmetic candidates** up to $X$ lie in the union of just two tests.
 
-1. Beta at scale two, with the necessary [band](EXTERNAL.md#a-necessary-band-for-beta).
+1. Beta at scale two, with the necessary [lower band](EXTERNAL.md#a-necessary-band-for-beta) and [upper exclusion](../beta2/BAND.md).
 2. Theta or double-angle at a shared coefficient, with the [combined threshold](EXTERNAL.md#a-single-threshold-for-two-different-tile-families).
 
 Here the candidate set uses the scale and boundary exclusions above. This conclusion bounds the size of the complement of the two tests in the residual set. It does not bound the residual set itself by that error term. The exceptional counts, including possible unit-scale product rows, still matter for a complete classification.

@@ -39,6 +39,7 @@ jobs:
           python3 -B row_cut.py
           python3 -B components.py
           python3 -B impact.py | diff -u impact.txt -
+          python3 -B band.py | diff -u band.txt -
       - name: Verify Oct 9-10 source snapshots
         run: |
           python3 scripts/verify_oct10_archive.py

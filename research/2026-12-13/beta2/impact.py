@@ -8,7 +8,7 @@ from check_rows import norm_rows
 
 
 def old_rule(row):
-    for name, rule in census.STAGES:
+    for name, rule in census.BASE_STAGES:
         action = rule(row) if rule else ("yes" if decision.realizes(row) else None)
         if action:
             return action

@@ -23,7 +23,7 @@ For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-
 | Row | Coefficient $D$ | What can remain after the constructions |
 | --- | --- | --- |
 | W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
-| Beta | $P$ | $(2h-1)e\ge f$, $2\le h<f$, outside the construction window |
+| Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f(e+1)$](../beta2/BAND.md), $2\le h<f$, outside the construction window |
 | Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
 | Double-angle | $b$, $f<2e$ | Included in the preceding threshold |
 | Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
@@ -51,7 +51,7 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 
 ## Measuring the remaining cases
 
-[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions and Bonfioli's beta band. It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
+[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md). It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
 
 | End of cumulative test | Constructed | Excluded | Undecided by this test |
 | --- | ---: | ---: | ---: |
@@ -60,12 +60,13 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Earlier unit constructions | 256,823 | 687,957 | 55,220 |
 | F2/F3 extensions | 256,928 | 687,957 | 55,115 |
 | Beta band | 256,928 | 688,927 | 54,145 |
+| Beta apex | 256,928 | 694,663 | 48,409 |
 
-The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
+The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 42,673 of these residual integers. There are 12,590 with a beta representation at scale two and 30,083 with theta or double-angle. The sets are disjoint in this computation. The other 11,472 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 38,834 of these residual integers. There are 8,751 with a beta representation at scale two and 30,083 with theta or double-angle. The sets are disjoint in this computation. The other 9,575 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
-**Most useful next question.** Among the 54,145 residual counts, 19,868 have only beta left. For 12,568 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+**Most useful next question.** Among the 48,409 residual counts, 14,132 have only beta left. For 8,735 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$ and $2(f^2-e^2)\ge f(e+1)$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
