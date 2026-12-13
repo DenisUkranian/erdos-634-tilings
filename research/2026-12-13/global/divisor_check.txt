@@ -1,7 +1,7 @@
 Through 1000000, all 85248 passing factor pairs agree.
 The only extra primitive pair below scale five gives 48 at scale four.
-Divisor set 41993, residual 36159, intersection 19584
-Divisor set only 22409, residual only 16575
+Divisor set 41993, residual 36150, intersection 19584
+Divisor set only 22409, residual only 16566
 Residual integers by scale. A count can occur at more than one scale.
    T    at T    only T    some t>T    all t>T
    5    3028      2439       17145      16556

@@ -1,4 +1,4 @@
-"""Check the single-divisor interval against the census through the theta frame.
+"""Check the single-divisor interval against the census through the beta split.
 
 Counts are of distinct integers. Passing the interval gives no geometric verdict.
 Run with Python 3.10+ and assertions enabled.
@@ -80,8 +80,7 @@ def main():
     print("The only extra primitive pair below scale five gives 48 at scale four.")
 
     views, _, _ = census.census(limit, norm_rows, decision)
-    frame = [name for name, _ in census.STAGES].index("Theta frame")
-    table = views[frame]
+    table = views[-1]
     residual = {n for n, mask in enumerate(table) if census.status(mask) == "residual"}
     iso = census.BIT["theta"] | census.BIT["double"]
     common = residual.intersection(hits)

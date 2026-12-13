@@ -195,6 +195,13 @@ def beta_margin(row):
         return "reject"
 
 
+def beta_split(row):
+    """Separate contributions from all prefix components. See ../beta2/SPLIT.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and 5000*e+1219 >= 3353*f:
+        return "reject"
+
+
 def beta_walk(row):
     """Refined walk in the upper beta sector. See ../beta2/LONG_RUN.md."""
     family, e, f, _, scale = row
@@ -217,7 +224,8 @@ EXCLUSION_STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", doubl
                         ("Double 5", double_five), ("Beta walk", beta_walk),
                         ("Beta height", beta_height), ("Beta border", beta_border),
                         ("Beta descent", beta_descent), ("Beta margin", beta_margin))
-STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),)
+STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),
+                             ("Beta split", beta_split))
 
 
 def census(X, norm_rows, decision):

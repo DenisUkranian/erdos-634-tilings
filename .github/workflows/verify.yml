@@ -45,6 +45,7 @@ jobs:
           python3 -B height_check.py
           python3 -B descent_check.py
           python3 -B one_run_check.py
+          python3 -B split_check.py
           python3 -B corners.py
           python3 -B row_cut.py
           python3 -B components.py

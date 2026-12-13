@@ -1,6 +1,6 @@
 # Three terms for actual tile counts congruent to 2 modulo 4
 
-Count **distinct** positive integers $N\le X$ admitting a dissection of some triangle into $N$ congruent triangles. Allow arbitrary T-junctions and reflections. Write $S(X)$ for this count, $S_2(X)$ for its restriction to $N\equiv2\bmod4$, and $Y(X)$ for the number accepted by [the census](census.py) through its theta band stage. The proofs use the geometric classification and the results listed in [the global reduction](README.md), including the external inputs. They are manuscript arguments.
+Count **distinct** positive integers $N\le X$ admitting a dissection of some triangle into $N$ congruent triangles. Allow arbitrary T-junctions and reflections. Write $S(X)$ for this count, $S_2(X)$ for its restriction to $N\equiv2\bmod4$, and $Y(X)$ for the number accepted by [the census](census.py) through its beta split stage. The proofs use the geometric classification and the results listed in [the global reduction](README.md), including the external inputs. They are manuscript arguments.
 
 ## Statements
 
@@ -135,7 +135,7 @@ $$
 
 Every member of $\mathcal D$ passes one of the two isosceles tests. Its deletion by a positive test costs $O(X/L)$ in total by (4) and the bounds on the sparse rows and theta constructions. Indeed $m\ge5$ here, so every positive W or beta count here belongs to $\mathcal C$.
 
-For $\mathcal J_0$, the balanced norm theorem gives a coprime pair $1/3\le e/f\le1/2$ except for $O_\varepsilon(E)$ integers. It passes every beta exclusion at scale two in [the stated census](census.py). Indeed $3e\ge f$, $2(f^2-e^2)\ge3f^2/2\ge f(f+1)$, and $50000e+11250<33547f$ for $f\ge2$. The only possible acceptances cost $O(\sqrt X\log(2X))$ by Section 3. Conversely, a residual outside the two sets either has a sparse representation or is in the exceptional part of $\mathcal C$, by the same list of necessary cases. Finally the two sets are disjoint by the square scale. Counting $\mathcal J_0$ from the $B$ and $AB$ rows at $X/4$ proves (3). $\square$
+For $\mathcal J_0$, the balanced norm theorem gives a coprime pair $1/3\le e/f\le1/2$ except for $O_\varepsilon(E)$ integers. It passes every beta exclusion at scale two in [the stated census](census.py). Indeed $3e\ge f$, $2(f^2-e^2)\ge3f^2/2\ge f(f+1)$, and $5000e+1219\le2500f+1219<3353f$ as well as $50000e+11250<33547f$ for $f\ge2$. The only possible acceptances cost $O(\sqrt X\log(2X))$ by Section 3. Conversely, a residual outside the two sets either has a sparse representation or is in the exceptional part of $\mathcal C$, by the same list of necessary cases. Finally the two sets are disjoint by the square scale. Counting $\mathcal J_0$ from the $B$ and $AB$ rows at $X/4$ proves (3). $\square$
 
 ## Numerical checks
 
