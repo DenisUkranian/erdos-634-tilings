@@ -202,6 +202,13 @@ def beta_split(row):
         return "reject"
 
 
+def beta_two_thirds(row):
+    """Opposite axial signs require more than the available area. See TWO_THIRDS.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and 3*e >= 2*f:
+        return "reject"
+
+
 def beta_walk(row):
     """Refined walk in the upper beta sector. See ../beta2/LONG_RUN.md."""
     family, e, f, _, scale = row
@@ -225,7 +232,8 @@ EXCLUSION_STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", doubl
                         ("Beta height", beta_height), ("Beta border", beta_border),
                         ("Beta descent", beta_descent), ("Beta margin", beta_margin))
 STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),
-                             ("Beta split", beta_split))
+                             ("Beta split", beta_split),
+                             ("Beta two thirds", beta_two_thirds))
 
 
 def census(X, norm_rows, decision):

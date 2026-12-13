@@ -10,7 +10,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 * [Three-term spectrum](SPECTRUM.md) gives an asymptotic for the actual tile counts $N\equiv2\pmod4$, and for the counts accepted by the census over all integers. For the full spectrum it separates two unknown terms with an error $O_\varepsilon(X/(\log X)^{1-\varepsilon})$. The [constant check](spectrum_check.py) independently recovers the prime tests on 18,242 squarefree integers.
 * [The divisor test](DIVISOR.md) gives matching bounds for the number of integers left by these filters, uniformly in the scale through $X^{1/5}$. At scale five the [comparison](divisor_check.txt) finds 3,028 residual integers through one million, including 495 with an odd squarefree coefficient, both rows at one pair and no other surviving family.
-* [The first beta ray](../beta2/ONE_RUN.md) has at most two runs of $b$ through the $f$-th such edge for $e/f>(\sqrt5-1)/2$. Above $2/3$ it has just one. The [componentwise descent](../beta2/SPLIT.md) forces $5000e+1219<3353f$. The [first turn](../beta2/WINDOW.md) lies in one of two short intervals.
+* [Beta scale two requires $3e<2f$](../beta2/TWO_THIRDS.md). The proof separates two components along the apex walk and uses the [three-index lemma](../beta2/THREE_INDICES.md). The [first inner ray](../beta2/ONE_RUN.md) has at most two runs of $b$ through the $f$-th such edge for $e/f>(\sqrt5-1)/2$.
 * [An exact test for the notched region](BRICKS.md) allows parallelogram arrays in arbitrary orientations as well as the original triangles. [The complete parallelogram](CHART.md) always tiles in this frame when reflected triangles are also available. Removing the required corner is a separate question. [An exterior leaf estimate](THETA_LEAF.md) constrains theta tilings independently of the frame.
 
 * [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. At [scale five](DOUBLE_FIVE_BAND.md) a tiling requires $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md) and its [explicit margin](../beta2/MARGIN.md), remove another 2,241 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
@@ -33,7 +33,7 @@ For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-
 | Row | Coefficient $D$ | What can remain after the constructions |
 | --- | --- | --- |
 | W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
-| Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f^2$](../beta2/HEIGHT_BOUND.md), $2\le h<f$, outside the construction window |
+| Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f^2$](../beta2/HEIGHT_BOUND.md), $2\le h<f$, outside the construction window, $3e<2f$ at $h=2$ |
 | Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
 | Double-angle | $b$, $f<2e$ | $h\ge5$, $5f\ge7e$ for $h=5$ |
 | Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
@@ -81,16 +81,17 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Beta margin | 256,928 | 705,456 | 37,616 |
 | Theta and alpha construction | 258,385 | 705,456 | 36,159 |
 | Beta split | 258,385 | 705,465 | 36,150 |
+| Beta two thirds | 258,385 | 705,512 | 36,103 |
 
-The beta split eliminates the last representation at 188828, 197256, 445772, 471756, 525932, 846332, 900104, 955532 and 993404. Each of 205868, 498476 and 881996 loses one representation and retains another.
+The beta split eliminates the last representation at 188828, 197256, 445772, 471756, 525932, 846332, 900104, 955532 and 993404. Each of 205868, 498476 and 881996 loses one representation and retains another. The final stage removes another 55 representations. Of their counts, 47 lose their last option and eight still have a different pair.
 
 The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-From the beta apex stage to the final row, the unresolved list falls by 12,259 out of 48,409. This change is relative to the rules in the table.
+From the beta apex stage to the final row, the unresolved list falls by 12,306 out of 48,409. This change is relative to the rules in the table.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 26,338 of these residual integers. There are 6,754 with a beta representation at scale two and 19,584 with theta or double-angle. The sets are disjoint in this computation. The other 9,812 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 26,291 of these residual integers. There are 6,707 with a beta representation at scale two and 19,584 with theta or double-angle. The sets are disjoint in this computation. The other 9,812 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
-**Most useful next question.** Among the 36,150 residual counts, 12,058 have only beta left. For 6,739 of those, every surviving pair has $h=2$. Of those counts, 5,963 have a single surviving pair. Both counts use all the row filters, including the border, descent, margin and split tests. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [direction estimates](../beta2/SPLIT.md) further restrict this question to $5000e+1219<3353f$. Above $2/3$ there is [one possible initial pattern](../beta2/ONE_RUN.md). The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+**Most useful next question.** Among the 36,103 residual counts, 12,011 have only beta left. For 6,692 of those, every surviving pair has $h=2$. Of those counts, 5,924 have a single surviving pair. Both counts use all the row filters, including the exclusion at two thirds. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [two-axis proof](../beta2/TWO_THIRDS.md) further restricts this question to $3e<2f$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
