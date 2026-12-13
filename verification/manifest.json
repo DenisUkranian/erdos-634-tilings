@@ -503,8 +503,8 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 358,
-      "sha256": "0124243fa6bf57f1a9e18c43bb70119c8c848989b239ee4a36d9a5ee81f40c57"
+      "bytes": 390,
+      "sha256": "2109e09260bd9309db0100496ffec6be60cb067b140fa1d7c76dc4c5d70b4ce3"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
@@ -526,6 +526,10 @@
       "bytes": 3934,
       "sha256": "eaf1c8787c779b8e6b490e5c085e2e1f103d52c64db4fc8db908fbf39fc2cfd5"
     },
+    "formal/Erdos634Formal/PortEuler.lean": {
+      "bytes": 1331,
+      "sha256": "2a60aa7b87750884b5711ccf3f1e3c668582e141fbc739581b8a2772cfaca378"
+    },
     "formal/Erdos634Formal/PrimitiveBases.lean": {
       "bytes": 3017,
       "sha256": "c95e57749a0e26b7e0e6a6bc72f964e84148ba35cbf1dacd3bed639d974539f9"
@@ -543,8 +547,8 @@
       "sha256": "9b9da67a930f4f441ce8a9f37b21771a622b38905237887f8f2b71b16e989134"
     },
     "formal/README.md": {
-      "bytes": 4521,
-      "sha256": "fbeb8c2e8cc160c79ef6d5fd1d4a0fdfcdd1a0107023b9526c9c0ff6b8abbabd"
+      "bytes": 4736,
+      "sha256": "60e3dee66f3ef1567bf802ca598d64e997afe0021e308ba5f9b7bb908c7ef1c3"
     },
     "formal/lakefile.toml": {
       "bytes": 193,
