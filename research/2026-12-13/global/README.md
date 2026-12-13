@@ -11,6 +11,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 * [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. At [scale five](DOUBLE_FIVE_BAND.md) a tiling requires $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md) and its [explicit margin](../beta2/MARGIN.md), remove another 2,241 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
 
 * The [first scale in Bonfioli’s theta band construction](THETA_FRAME.md) is given by a closed formula. For $f>e^2$ at most one theta scale is undecided for each coprime pair. The test also applies to alpha and adds 1,457 positive counts to the census.
+* [Counting alpha triples](ALPHA_COUNTS.md) gives a three-term asymptotic for the parameter records missed by the notch and band constructions together. At scales $g\ge2$ there is a closed description of this exceptional range. [The checker](alpha_counts.py) tests the formula through $10^{12}$.
 * Every tiling in the [first six families](DIRECTIONS.md) has edge exponent span at most $3(\lfloor N/(2b)\rfloor+E)$, with $E\le2$ determined by the exterior. At beta scale two the span is at most 33. In the [seven norm families](NORM_DIRECTIONS.md) a single cell can escape the minimum cost of $2c$ tiles. The full height span is at most $2+\lfloor N/(2c)\rfloor+\lfloor N/c^2\rfloor$. These bounds restrict possible tilings. The census below does not count extra exclusions for them.
 * [Across all square classes](NORM_COUNTS.md), at most $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ residual integers up to $X$ lie **outside two cases**. These are beta at scale two and the combined theta/double-angle test. The proof uses all representations of a real quadratic norm at the same count. It gives no exclusion for the exceptional integers.
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
@@ -89,6 +90,7 @@ Use Python 3.10 or later with assertions enabled. Run from this directory.
 
 ```sh
 python3 -B theta_frame.py
+python3 -B alpha_counts.py
 python3 -B criterion.py 6720
 python3 -B criterion.py 11662
 python3 -B criterion.py 3431

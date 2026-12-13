@@ -22,6 +22,8 @@ These results are manuscript proofs with reproducible arithmetic checks. Their g
 
 [The first scale in Bonfioli’s band construction](research/2026-12-13/global/THETA_FRAME.md) has a closed formula. For coprime $1\le e<f$ with $f>e^2$, at most one scale remains undecided for the theta tile. The construction also applies to alpha. It adds 1,457 positive integers to the filters through one million, including previously published examples.
 
+[Counting the remaining alpha parameters](research/2026-12-13/global/ALPHA_COUNTS.md) gives a three-term asymptotic with powers $5/11$, $3/7$ and $2/5$. At every scale $g\ge2$ and gap $d=f-e\ge2$ the two constructions cover every pair with $e\le2(g-1)d^2$. The count measures the limits of two constructions. Other tilings may exist.
+
 ## All thirteen families
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)

@@ -7,8 +7,8 @@
       "sha256": "d0f55e5c1ad211d6b3afedab5c688c4a0c7d78b6be550510b1faaf6bf29bef9e"
     },
     ".github/workflows/verify.yml": {
-      "bytes": 2509,
-      "sha256": "515103ad5ecbdb9988d51da00cc53dd4e963b88d433eb35506a0d9f721747fbe"
+      "bytes": 2546,
+      "sha256": "b2e377e9b6bfdd372cc25938fa7b6e2efa1a3dcba84a9e25c10c38d426c5eb5d"
     },
     ".gitignore": {
       "bytes": 168,
@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 18856,
-      "sha256": "25b539e8092dae999e9a7322a25a2b75fc031d7c0fbe5d581027250e8a004b2a"
+      "bytes": 19191,
+      "sha256": "64bd8c427df12fb95de079e3fbdbf44705b17b19a0be8806db965d6e514b9e3d"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 6919,
-      "sha256": "e5dc2075199f61c15173c16381bdfe68d529cb76b8ebb584cba8fbbc7933f317"
+      "bytes": 7097,
+      "sha256": "66e86387a32144c4193699b1d4f3b99aeec1b6a7fb5dae5960a542e4919f19ed"
     },
     "research/2026-12-13/beta2/APEX.md": {
       "bytes": 14370,
@@ -6838,6 +6838,10 @@
       "bytes": 6921,
       "sha256": "304a664526b6805e4240dedda6daccafaa0680ce9ee0a59b00238b7d5bc2fbca"
     },
+    "research/2026-12-13/global/ALPHA_COUNTS.md": {
+      "bytes": 8179,
+      "sha256": "cad26f9040701a476cb1888e9c069bd2d5bc4b01a666e16b215016bb24720dfb"
+    },
     "research/2026-12-13/global/DIRECTIONS.md": {
       "bytes": 11773,
       "sha256": "a2e702ad4f29516e6f5796009a9be7391c01413485b9c660252e6576d1e08ca5"
@@ -6915,12 +6919,16 @@
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 12339,
-      "sha256": "d0de8585e8c6607cb6a0056a04b486cd52bb780dd82ba7f3937ffb5191db589f"
+      "bytes": 12662,
+      "sha256": "6d206c2faa79c2ca8f6316b3c425cbd12190f972134fff5af0bdddec3c958f0f"
     },
     "research/2026-12-13/global/THETA_FRAME.md": {
       "bytes": 4686,
       "sha256": "d5734522b1e2c059b9ac57f5fdf0886de0b527e004a560908cb6f00afe26ce98"
+    },
+    "research/2026-12-13/global/alpha_counts.py": {
+      "bytes": 1859,
+      "sha256": "55acf30c198e667d680c28825bf932b87ca52201f72d182b82575c959970e329"
     },
     "research/2026-12-13/global/census.py": {
       "bytes": 14475,
