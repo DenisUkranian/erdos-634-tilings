@@ -109,9 +109,9 @@ theorem binary_polynomials_product_coeff_le
     (p * q).coeff n ≤ n + 1 := by
   rw [Polynomial.coeff_mul]
   calc
-    (∑ ij ∈ Finset.Nat.antidiagonal n,
+    (∑ ij ∈ Finset.antidiagonal n,
         p.coeff ij.1 * q.coeff ij.2)
-      ≤ ∑ _ij ∈ Finset.Nat.antidiagonal n, (1 : ℕ) := by
+      ≤ ∑ _ij ∈ Finset.antidiagonal n, (1 : ℕ) := by
           apply Finset.sum_le_sum
           intro ij hij
           exact (Nat.mul_le_mul (hp ij.1) (hq ij.2)).trans_eq (by norm_num)
