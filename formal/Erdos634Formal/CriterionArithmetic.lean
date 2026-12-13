@@ -44,7 +44,7 @@ def coefficientBase (N : ℕ) : ℕ := coefficientIndex N + 1
 
 theorem coefficientIndex_formula (N : ℕ) :
     coefficientIndex N = 96 ^ (6 * (N + 1)) := by
-  unfold coefficientIndex numPorts numDarts
+  unfold coefficientIndex
   congr 1
   unfold numPorts numDarts
   ring
