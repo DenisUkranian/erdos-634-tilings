@@ -1,4 +1,4 @@
-import Mathlib
+import Erdos634Formal.ScaleWindows
 
 /-!
 # Erdős 634: arithmetic of the quadratic progressions

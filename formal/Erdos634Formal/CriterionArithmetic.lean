@@ -39,12 +39,14 @@ theorem letterCode_injective_on_valid
 /-- The manuscript's number of ports, positions and digit coordinates. -/
 def numDarts (N : ℕ) : ℕ := 3 * (N + 1)
 def numPorts (N : ℕ) : ℕ := 2 * numDarts N
-def coefficientIndex (N : ℕ) : ℕ := 96 * numPorts N
+def coefficientIndex (N : ℕ) : ℕ := 96 ^ numPorts N
 def coefficientBase (N : ℕ) : ℕ := coefficientIndex N + 1
 
 theorem coefficientIndex_formula (N : ℕ) :
-    coefficientIndex N = 576 * (N + 1) := by
+    coefficientIndex N = 96 ^ (6 * (N + 1)) := by
   unfold coefficientIndex numPorts numDarts
+  congr 1
+  unfold numPorts numDarts
   ring
 
 /-- Seven bits per base-96 letter give 42(N+1) bits per word. -/
