@@ -19,3 +19,4 @@ import Erdos634Formal.RankOneCatalogue
 import Erdos634Formal.NumericalSemigroupGeneration
 import Erdos634Formal.ExampleTwoInventories
 import Erdos634Formal.BetaSemigroupBridge
+import Erdos634Formal.RankTwoDenominator
