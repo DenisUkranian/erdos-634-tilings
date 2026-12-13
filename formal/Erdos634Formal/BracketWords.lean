@@ -49,7 +49,7 @@ def bracketStep (openTag closeTag digit : ℕ)
       else some k
 
 /-- Purely combinatorial balanced-parentheses checker for one family. -/
-def validBrackets (openTag closeTag : ℕ) (xs : List ℕ) : Prop :=
+abbrev validBrackets (openTag closeTag : ℕ) (xs : List ℕ) : Prop :=
   xs.foldl (fun depth d => bracketStep openTag closeTag d depth)
     (some 0) = some 0
 
