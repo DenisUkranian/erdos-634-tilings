@@ -34,4 +34,4 @@ jobs:
           test: "false"
           use-mathlib-cache: "true"
           axiom-audit: "true"
-          axiom-audit-root: Erdos634
+          axiom-audit-root: Erdos634Formal
