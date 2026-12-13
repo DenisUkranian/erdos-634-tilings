@@ -11,3 +11,4 @@ import Erdos634Formal.PortEuler
 import Erdos634Formal.CriterionSupport
 import Erdos634Formal.PolynomialOverlap
 import Erdos634Formal.BracketWords
+import Erdos634Formal.BaseDigits
