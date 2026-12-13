@@ -209,6 +209,14 @@ def beta_two_thirds(row):
         return "reject"
 
 
+def beta_quartic(row):
+    """A strict condition from the phase counts in ../beta2/QUARTIC.md."""
+    family, e, f, _, scale = row
+    if (family == "beta" and scale == 2 and
+            4*e**4 - 11*e*e*f*f + 4*f**4 <= f*(2*f*f-e*e)):
+        return "reject"
+
+
 def beta_walk(row):
     """Refined walk in the upper beta sector. See ../beta2/LONG_RUN.md."""
     family, e, f, _, scale = row
@@ -233,7 +241,8 @@ EXCLUSION_STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", doubl
                         ("Beta descent", beta_descent), ("Beta margin", beta_margin))
 STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),
                              ("Beta split", beta_split),
-                             ("Beta two thirds", beta_two_thirds))
+                             ("Beta two thirds", beta_two_thirds),
+                             ("Beta quartic", beta_quartic))
 
 
 def census(X, norm_rows, decision):

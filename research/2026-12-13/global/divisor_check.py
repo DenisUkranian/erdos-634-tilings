@@ -1,4 +1,4 @@
-"""Check the single-divisor interval against the census through the exclusion at two thirds.
+"""Check the single-divisor interval against the census through the quartic exclusion.
 
 Counts are of distinct integers. Passing the interval gives no geometric verdict.
 Run with Python 3.10+ and assertions enabled.

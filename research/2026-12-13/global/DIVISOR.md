@@ -1,6 +1,6 @@
 # How many counts reach the two isosceles tests?
 
-Fix the rules of [the census](census.py) through the exclusion at two thirds, including the [November construction test](../../2026-11-19/nov19/global/decision.py). A residual integer passes at least one necessary test and none of the positive tests. All counts here are of **distinct integers**. The results measure the remaining work for those rules. They imply no lower bound for the number of actual tile counts.
+Fix the rules of [the census](census.py) through the quartic exclusion, including the [November construction test](../../2026-11-19/nov19/global/decision.py). A residual integer passes at least one necessary test and none of the positive tests. All counts here are of **distinct integers**. The results measure the remaining work for those rules. They imply no lower bound for the number of actual tile counts.
 
 ## Statements
 

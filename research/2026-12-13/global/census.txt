@@ -20,10 +20,11 @@ Beta margin            256928    705456     37616
 Theta frame            258385    705456     36159
 Beta split             258385    705465     36150
 Beta two thirds        258385    705512     36103
+Beta quartic           258385    705720     35895
 Final residual by family. Present counts can overlap.
 Family                Present      Sole
 W                        2487      2269
-beta                    12307     12011
+beta                    12099     11803
 theta                   16979      2477
 double                  17045      2507
 alpha                     333       306
@@ -35,11 +36,11 @@ iso120                    750       585
 F2                         30        29
 F3                         24        22
 F4                        199       154
-Beta only, exclusively scale 2: 6692, including 5924 with one pair
-Beta at scale 2: 6707, theta or double: 19584, both: 0
-Union: 26291, outside both: 9812
+Beta only, exclusively scale 2: 6484, including 5771 with one pair
+Beta at scale 2: 6499, theta or double: 19584, both: 0
+Union: 26083, outside both: 9812
 First residuals: 15 21 33 56 60 70 105 120 132 135 154 161
-SHA-256 of increasing residuals, decimal with LF per entry: 645f406fdbbcfdb1f06f91b4178ab24d01a5a6bef57a6604d79c02d1743362fa
+SHA-256 of increasing residuals, decimal with LF per entry: 43e3acd28da3cd53855357b6d86b54130623ffbccd21165c07e426dcf3dc7a3b
 Forward rows match divisor inversion through 4096
 Small census controls: 279 compared, 264 decided, no conflicts
 Semiprime controls: 210010 compared, 210007 decided, 25 unlabelled, no conflicts

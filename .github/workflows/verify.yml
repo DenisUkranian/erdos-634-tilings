@@ -47,6 +47,8 @@ jobs:
           python3 -B one_run_check.py
           python3 -B split_check.py
           python3 -B two_thirds_check.py
+          python3 -B quartic_check.py | diff -u quartic_check.txt -
+          python3 -B four_prime.py
           python3 -B corners.py
           python3 -B row_cut.py
           python3 -B components.py

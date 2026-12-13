@@ -8,7 +8,14 @@
 
 [**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
 
-For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [two-axis argument](research/2026-12-13/beta2/TWO_THIRDS.md) forces **$3e<2f$**. Negative corrections on both axes would require at least $16b$ tiles where at most $15b$ are available. For $e/f>(\sqrt5-1)/2$ the [first inner ray](research/2026-12-13/beta2/ONE_RUN.md) has at most two runs of $b$ through its $f$-th such edge. The scale-two classification is incomplete.
+For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale.
+
+The [scale-two bound](research/2026-12-13/beta2/QUARTIC.md) improves $3e<2f$ to
+$$
+4e^4-11e^2f^2+4f^4>f(2f^2-e^2),\qquad
+e/f<\sqrt{(11-\sqrt{57})/8}=0.656712\ldots .
+$$
+The [equality case for the interval bound](research/2026-12-13/beta2/SATURATION.md) limits how many tiles can share a direction and a label. The new condition removes [208 more integers](research/2026-12-13/beta2/quartic_check.txt) from the residual set through one million. For [four times a prime](research/2026-12-13/beta2/FOUR_PRIME.md) the improvement excludes infinitely many counts. The scale-two classification is incomplete.
 
 ## Counting distinct integers
 
@@ -36,7 +43,7 @@ These results are manuscript proofs with reproducible arithmetic checks. Their g
 
 There are direction bounds for all thirteen rows. In the [first six](research/2026-12-13/global/DIRECTIONS.md) the exponent span is at most $3(\lfloor N/(2b)\rfloor+E)$ with $E\le2$. In the [other seven](research/2026-12-13/global/NORM_DIRECTIONS.md) every occupied cell except possibly one contains at least $2c$ tiles, even for composite $c$. These are necessary conditions.
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 26,291 of the 36,103 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 26,083 of the 35,895 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 

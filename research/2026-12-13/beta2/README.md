@@ -23,7 +23,13 @@ The [44-tile construction](../../w-beta-caps/generate.py) works at $(1,2)$. With
 $$
 f\ge5,\qquad f<3e<2f,\qquad 2e^2<f(f-1),\qquad \gcd(e,f)=1 .
 $$
-**The upper endpoint.** The [two-axis exclusion](TWO_THIRDS.md) proves $3e<2f$. The proof uses the [axis theorem](AXIS.md), [border case](EXACT_HEIGHT.md), [orientation count](AXIS_CLUSTERS.md), [signed descent](DESCENT.md), [margin](MARGIN.md), [componentwise bound](SPLIT.md) and [two possible correction totals](WINDOW.md). An [additional lemma](THREE_INDICES.md) charges at least $8b$ tiles to a nonterminal nonroot subtree whose first component has three or more lower exponents in the sector $2/3<e/f<0.6706$. The [arithmetic checks](two_thirds_check.py) cover the final estimates. The general scale-two question remains open.
+**The quartic bound.** The [phase count at equality](SATURATION.md) forces exactly $f-e$ departures of each sign at every phase in any forest attaining the interval bound. On the first ray we would need $f$ at a single phase. This gives the [strict inequality](QUARTIC.md)
+$$
+4e^4-11e^2f^2+4f^4>f(2f^2-e^2).
+$$
+Consequently $e/f<0.656713$. It removes the last option at [208 additional counts](quartic_check.txt) up to one million. The [prime calculation](FOUR_PRIME.md) gives the exact density change for counts $4p$.
+
+**The earlier upper endpoint.** The [two-axis exclusion](TWO_THIRDS.md) proves $3e<2f$. The proof uses the [axis theorem](AXIS.md), [border case](EXACT_HEIGHT.md), [orientation count](AXIS_CLUSTERS.md), [signed descent](DESCENT.md), [margin](MARGIN.md), [componentwise bound](SPLIT.md) and [two possible correction totals](WINDOW.md). An [additional lemma](THREE_INDICES.md) charges at least $8b$ tiles to a nonterminal nonroot subtree whose first component has three or more lower exponents in the sector $2/3<e/f<0.6706$. The [arithmetic checks](two_thirds_check.py) cover the final estimates. The general scale-two question remains open.
 
 **The first inner ray.** For $e/f>(\sqrt5-1)/2$, [the first-ray theorem](FIRST_RAY.md) forces $f$ edges of length $b$ before the $f$-th edge of length $c$. A [lower bound on the exterior component](ROOT_CURRENT.md) and [the branch argument](ONE_RUN.md) reduce the [earlier list](RUN_COUNTS.md) to at most two runs of $b$. See [the numerical sign bounds](split_check.py) and [the root recurrence checks](one_run_check.py).
 
@@ -45,7 +51,7 @@ A negative decision for one tile and target need not exclude the integer. The [c
 | Apex bound, scale two | 7,627 | 7,294 | 3,833 |
 | Apex bound, all scales | 12,715 | 12,353 | 5,736 |
 
-The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 36,103. Some counts were already known by other methods.
+The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 35,895. Some counts were already known by other methods.
 
 For the separate comparison by denominator, $4\le f\le2000$, the consecutive result excludes 1,997 pairs at scale two and the apex bound excludes 267,001. The [growth rates](SCALES.md) are linear and quadratic, respectively.
 
@@ -70,6 +76,8 @@ Use Python 3.10 or later in this directory.
 python3 -B d_one.py
 python3 -B height_check.py
 python3 -B descent_check.py
+python3 -B quartic_check.py | diff -u quartic_check.txt -
+python3 -B four_prime.py
 python3 -B corners.py
 python3 -B row_cut.py
 python3 -B components.py
