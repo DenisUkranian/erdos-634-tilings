@@ -15,3 +15,4 @@ import Erdos634Formal.BaseDigits
 import Erdos634Formal.ExamplePortTwo
 import Erdos634Formal.TwoTileGeometry
 import Erdos634Formal.RankOneSideCharts
+import Erdos634Formal.RankOneCatalogue
