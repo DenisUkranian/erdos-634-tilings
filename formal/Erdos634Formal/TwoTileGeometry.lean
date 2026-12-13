@@ -108,7 +108,7 @@ theorem interior_left_strict (a b : ℝ) (p : Point)
       (Prod.fst : Point → ℝ) ⁻¹' Set.Iic a := by
     intro q hq
     exact hq.2
-  have hmono := Set.interior_mono hsub hp
+  have hmono := interior_mono hsub hp
   have hproj : p ∈
       (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Iic a) :=
     (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
@@ -123,7 +123,7 @@ theorem interior_right_strict (a b : ℝ) (p : Point)
       (Prod.fst : Point → ℝ) ⁻¹' Set.Ici a := by
     intro q hq
     exact hq.2
-  have hmono := Set.interior_mono hsub hp
+  have hmono := interior_mono hsub hp
   have hproj : p ∈
       (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Ici a) :=
     (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
