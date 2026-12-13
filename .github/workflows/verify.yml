@@ -27,6 +27,8 @@ jobs:
           set -euo pipefail
           python3 -B theta_frame.py
           python3 -B alpha_counts.py
+          python3 -B spectrum_check.py
+          python3 -B divisor_check.py | diff -u divisor_check.txt -
           python3 -B criterion.py --check
           python3 -B group1_check.py
           python3 -B f2_check.py
@@ -42,6 +44,7 @@ jobs:
           python3 -B d_one.py
           python3 -B height_check.py
           python3 -B descent_check.py
+          python3 -B one_run_check.py
           python3 -B corners.py
           python3 -B row_cut.py
           python3 -B components.py

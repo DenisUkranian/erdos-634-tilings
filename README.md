@@ -8,7 +8,13 @@
 
 [**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
 
-For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [direction bound and signed descent](research/2026-12-13/beta2/DESCENT.md) force **$e/f<0.67094$**. An [explicit margin](research/2026-12-13/beta2/MARGIN.md) strengthens this to **$50000e+11250<33547f$**. For $e/f>2/3$, [only two forms of the initial word](research/2026-12-13/beta2/RUN_COUNTS.md) on the first inner ray remain. The scale-two classification is incomplete.
+For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [direction bound and signed descent](research/2026-12-13/beta2/DESCENT.md) force **$e/f<0.67094$**. An [explicit margin](research/2026-12-13/beta2/MARGIN.md) strengthens this to **$50000e+11250<33547f$**. For $e/f>2/3$ the [first inner ray](research/2026-12-13/beta2/ONE_RUN.md) must start with **one run of each length**, $C_1^mB_1^f$. More generally for $e/f>(\sqrt5-1)/2$ the first $f$ edges of length $b$ form at most two runs. The scale-two classification is incomplete.
+
+## Counting distinct integers
+
+[Three terms for actual counts](research/2026-12-13/global/SPECTRUM.md) · [Divisor test and residual size](research/2026-12-13/global/DIVISOR.md) · [Checks through one million](research/2026-12-13/global/divisor_check.txt)
+
+Among $N\le X$ with $N\equiv2\pmod4$, the number of realizable counts has a three-term expansion. Its leading term is $C X/\sqrt{\log X}$ with $C\approx0.24463$. The full spectrum still has two unknown contributions in this expansion. A separate result gives matching upper and lower bounds on the size of the unresolved set of the census. Scale five alone already has that order of growth.
 
 ## Double-angle triangles
 
@@ -20,7 +26,7 @@ These results are manuscript proofs with reproducible arithmetic checks. Their g
 
 ## Theta and alpha triangles
 
-[The first scale in Bonfioli’s band construction](research/2026-12-13/global/THETA_FRAME.md) has a closed formula. For coprime $1\le e<f$ with $f>e^2$, at most one scale remains undecided for the theta tile. The construction also applies to alpha. It adds 1,457 positive integers to the filters through one million, including previously published examples.
+[The first scale in Bonfioli’s band construction](research/2026-12-13/global/THETA_FRAME.md) has a closed formula. For coprime $1\le e<f$ with $f>e^2$, at most one scale remains undecided for the theta tile. A [free product obstruction](research/2026-12-13/global/BRICKS.md) gives the exact limit of a wider class of fillings. The construction also applies to alpha. It adds 1,457 positive integers to the filters through one million, including previously published examples.
 
 [Counting the remaining alpha parameters](research/2026-12-13/global/ALPHA_COUNTS.md) gives a three-term asymptotic with powers $5/11$, $3/7$ and $2/5$. At every scale $g\ge2$ and gap $d=f-e\ge2$ the two constructions cover every pair with $e\le2(g-1)d^2$. The count measures the limits of two constructions. Other tilings may exist.
 
