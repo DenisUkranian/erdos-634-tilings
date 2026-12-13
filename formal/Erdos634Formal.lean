@@ -6,3 +6,4 @@ import Erdos634Formal.QuadraticArithmetic
 import Erdos634Formal.AngleDictionaries
 import Erdos634Formal.ClassificationBridge
 import Erdos634Formal.PrimitiveBases
+import Erdos634Formal.TriangleInequalities
