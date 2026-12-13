@@ -503,8 +503,8 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 315,
-      "sha256": "cf465115d3d332977245f22e4a18125595ddc47a2cff80614b8a6ad32843db66"
+      "bytes": 358,
+      "sha256": "0124243fa6bf57f1a9e18c43bb70119c8c848989b239ee4a36d9a5ee81f40c57"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
@@ -538,9 +538,13 @@
       "bytes": 4888,
       "sha256": "d6b652a71c031b102826d36342c8c68e36a1d6977d2b22f14484a3cd05130c73"
     },
+    "formal/Erdos634Formal/TriangleInequalities.lean": {
+      "bytes": 2395,
+      "sha256": "9b9da67a930f4f441ce8a9f37b21771a622b38905237887f8f2b71b16e989134"
+    },
     "formal/README.md": {
-      "bytes": 4257,
-      "sha256": "0cb5e29a5bd36e53f80f8474a106015dee82ba3ff5e6a9c38ed2330f33d52b36"
+      "bytes": 4521,
+      "sha256": "fbeb8c2e8cc160c79ef6d5fd1d4a0fdfcdd1a0107023b9526c9c0ff6b8abbabd"
     },
     "formal/lakefile.toml": {
       "bytes": 193,
@@ -7175,8 +7179,8 @@
       "sha256": "527a1826d8b9dbe71a431bb3fe264b12ec4305a11b299e8cc25c4273f9c76893"
     },
     "research/2026-12-13/manuscripts/CLAIMS.md": {
-      "bytes": 3021,
-      "sha256": "6e05b5c79267c59310656a96856a1db34d3a14969bae3da9180c9ff5422e6926"
+      "bytes": 3372,
+      "sha256": "5cf14ce2db9c10d097e25457db72ea658ffa7b2b43938964fd9d0bba77e68a5d"
     },
     "research/2026-12-13/manuscripts/EP634_Classification.extracted.txt": {
       "bytes": 112983,
