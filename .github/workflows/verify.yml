@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B d_one.py
+          python3 -B height_check.py
           python3 -B corners.py
           python3 -B row_cut.py
           python3 -B components.py

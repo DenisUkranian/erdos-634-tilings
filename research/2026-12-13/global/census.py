@@ -152,9 +152,23 @@ def double_three(row):
 
 
 def double_four(row):
-    """Double-angle scale four. See DOUBLE_FOUR.md."""
+    """Double-angle scale four. See DOUBLE_FOUR_SHARP.md."""
     family, u, v, _, scale = row
-    if family == "double" and scale == 4 and 3*v < 5*u:
+    if family == "double" and scale == 4 and 13*v < 24*u:
+        return "reject"
+
+
+def double_five(row):
+    """Double-angle scale five. See DOUBLE_FIVE.md."""
+    family, u, v, _, scale = row
+    if family == "double" and scale == 5 and 3*v < 4*u:
+        return "reject"
+
+
+def beta_height(row):
+    """A full walk through prefix f-1. See ../beta2/HEIGHT_BOUND.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale*(f*f-e*e) < f*f:
         return "reject"
 
 
@@ -177,7 +191,8 @@ BASE_STAGES = (
 )
 APEX_STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
 STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
-                        ("Beta walk", beta_walk))
+                        ("Double 5", double_five), ("Beta walk", beta_walk),
+                        ("Beta height", beta_height))
 
 
 def census(X, norm_rows, decision):
@@ -303,7 +318,7 @@ def main():
         rows = [r for r in decision.residual_shapes(n, decision.factors(n))
                 if r[0] == "beta" and not decision.realizes(r)
                 and boundary(r) is None and beta_band(r) is None and beta_apex(r) is None
-                and beta_walk(r) is None]
+                and beta_walk(r) is None and beta_height(r) is None]
         if not rows:
             raise ValueError(("no beta survivor", n))
         if all(r[-1] == 2 for r in rows):
@@ -318,7 +333,8 @@ def main():
             n = 4*(3*f*f-e*e)
             if (n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"]
                     and not last[n] & YES and beta_apex(("beta", e, f, 0, 2)) is None
-                    and beta_walk(("beta", e, f, 0, 2)) is None):
+                    and beta_walk(("beta", e, f, 0, 2)) is None
+                    and beta_height(("beta", e, f, 0, 2)) is None):
                 beta_two.add(n)
     if pure_two > len(beta_two):
         raise ValueError("scale-two count mismatch")

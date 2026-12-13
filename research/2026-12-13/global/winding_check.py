@@ -12,7 +12,7 @@ from check_rows import norm_rows
 def tree_bounds():
     # Lower bounds from cost, parity, active labels and the cost-two minimum.
     # Keep every possible (total cost, total unsigned winding) for a subtree.
-    for ratio, budget, size in [(3, 9, 3), (4, 16, 4)]:
+    for ratio, budget, size in [(3, 9, 3), (4, 16, 4), (Fraction(7, 2), 16, 4), (Fraction(37, 11), 16, 4), (7, 25, 5)]:
         cap = budget-4
         trees = defaultdict(set)
         forests = {(0, 0, 0)}
@@ -32,6 +32,29 @@ def tree_bounds():
                     w >= size and (w-size) % 2 == 0}
         if size == 3:
             assert possible == set()
+        elif size == 5:
+            assert possible == {5, 7, 9}
+            assert [min(k for k in trees if w in trees[k])
+                    for w in range(10)] == [2, 7, 10, 13, 14, 15, 18, 19, 20, 21]
+            for h, k in [(1, 13), (2, 11)]:
+                q = Fraction(4, 7)
+                assert Fraction(7, 5)*(h*q*q + (5-h*q)**2/2) > k
+        elif ratio in (Fraction(7, 2), Fraction(37, 11)):
+            assert possible == {4, 6}
+            assert [min(k for k in trees if w in trees[k])
+                    for w in range(7)] == [2, 5, 6, 9, 10, 11, 12]
+            for r in (2, 3, 4):
+                for count in range(1, r+1):
+                    bound = r*ratio-count-ratio/r*sum(
+                        max(0, r-n*(1+1/ratio)) for n in range(1, count+1))
+                    if (ratio, r, count) == (Fraction(37, 11), 4, 2):
+                        assert bound == 8
+                    else:
+                        assert bound > 3*r-2*count
+            assert 9*ratio/4 > 7
+            assert 3*ratio-Fraction(3, 2)-9/(16*ratio) > 8
+            assert 5*ratio/2-Fraction(9, 4) > 6
+            assert 5*ratio/2-Fraction(17, 4) > 4
         else:
             assert possible == {4}
             assert [min(k for k in trees if w in trees[k])
@@ -39,7 +62,7 @@ def tree_bounds():
             assert max(w for values in trees.values() for w in values) == 5
             q = Fraction(5, 8)
             assert q*q+(4-q)**2 > 10 and q*q+(4-q)**2/2 > 6
-    print("Area and parity trees, costs through 9 and 16, checked.")
+    print("Area and parity trees, costs through 9, 16 and 25, checked.")
 
 
 def jump_checks():
@@ -79,24 +102,27 @@ def effects(limit):
     """Enumerate affected pairs directly, then invert every affected count."""
     rules = census.STAGES[len(census.APEX_STAGES):]
     marked = {key: defaultdict(set) for key, _ in rules}
-    # At m=3,4 retain the earlier necessary (m-1)d >= u. This gives
+    # At m=3,4,5 retain the earlier necessary (m-1)d >= u. This gives
     # (2u+d)d >= (2m-1)u^2/(m-1)^2. The loose bound below is sufficient.
-    for m in (3, 4):
+    for m in (3, 4, 5):
         for u in range(2, isqrt(limit)+1):
             for d in range((u+m-2)//(m-1), u):
                 n = m*m*d*(2*u+d)
                 if n > limit:
                     break
-                if gcd(u, d) == 1 and (m == 3 or 3*d < 2*u):
+                if gcd(u, d) == 1 and (m == 3 or (m == 4 and 13*d < 11*u) or (m == 5 and 3*d < u)):
                     marked[f"Double {m}"][n].add(("double", u, u+d, 0, m))
     for f in range(4, isqrt(limit//8)+1):
         for e in range(1, f):
             if gcd(e, f) > 1 or 2*e*e <= f*f:
                 continue
-            n = 4*(3*f*f-e*e)
-            D = 2*(f*f-e*e)//f
-            if n <= limit and D in (e+1, e+2):
-                marked["Beta walk"][n].add(("beta", e, f, 0, 2))
+            b = f*f-e*e
+            # Exactly the new scale interval beyond the earlier apex rule.
+            lo, hi = (f*(e+1)+b-1)//b, (f*f-1)//b
+            for m in range(max(2, lo), min(hi, isqrt(limit//(3*f*f-e*e)))+1):
+                n = m*m*(3*f*f-e*e)
+                key = "Beta walk" if m == 2 and 2*b//f <= e+2 else "Beta height"
+                marked[key][n].add(("beta", e, f, 0, m))
 
     affected = set().union(*marked.values())
     classic = census.classical(limit)

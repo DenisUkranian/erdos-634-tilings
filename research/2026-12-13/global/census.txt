@@ -10,28 +10,30 @@ F2/F3 small            256928    687957     55115
 Beta band              256928    688927     54145
 Beta apex              256928    694663     48409
 Double 3               256928    698875     44197
-Double 4               256928    701111     41961
-Beta walk              256928    701167     41905
+Double 4               256928    701873     41199
+Double 5               256928    702381     40691
+Beta walk              256928    702437     40635
+Beta height            256928    703929     39143
 Final residual by family. Present counts can overlap.
 Family                Present      Sole
-W                        2488      2242
-beta                    14561     14227
-theta                   18338      2607
-double                  20522      4611
-alpha                     435       398
+W                        2488      2263
+beta                    13055     12746
+theta                   18338      2673
+double                  19107      3342
+alpha                     435       399
 Paliy                       0         0
 equilateral60             881         0
-equilateral120            754       379
+equilateral120            754       397
 F1                        881         0
-iso120                    751       568
+iso120                    751       575
 F2                         30        29
 F3                         24        22
-F4                        204       152
-Beta only, exclusively scale 2: 8679, including 7224 with one pair
-Beta at scale 2: 8695, theta or double: 23187, both: 0
-Union: 31882, outside both: 10023
+F4                        204       153
+Beta only, exclusively scale 2: 7440, including 6443 with one pair
+Beta at scale 2: 7455, theta or double: 21843, both: 0
+Union: 29298, outside both: 9845
 First residuals: 15 21 33 56 60 70 92 105 120 132 135 154
-SHA-256 of increasing residuals, decimal with LF per entry: badca75fdd7e0f4bc551a8b194dcfbe93b81e9f4e4c05352bf0905006ff904af
+SHA-256 of increasing residuals, decimal with LF per entry: 13d9ccb1bfa187dd7f2963065d7c6b19d42c22ecc1c4e88af96adfb55b7eb2ed
 Forward rows match divisor inversion through 4096
 Small census controls: 279 compared, 263 decided, no conflicts
 Semiprime controls: 210010 compared, 210007 decided, 25 unlabelled, no conflicts
