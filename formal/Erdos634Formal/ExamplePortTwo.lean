@@ -57,12 +57,12 @@ def dualCycles : List (List (Fin 18)) :=
 def cycleEdges (c : List (Fin 18)) : List (Fin 18 × Fin 18) :=
   c.zip (c.drop 1 ++ [c.getD 0 0])
 
-def cyclesValid (f : Fin 18 → Fin 18)
+abbrev cyclesValid (f : Fin 18 → Fin 18)
     (cycles : List (List (Fin 18))) : Prop :=
   ∀ c ∈ cycles, ∀ ij ∈ cycleEdges c, f ij.1 = ij.2
 
-def cyclesCover (cycles : List (List (Fin 18))) : Prop :=
-  cycles.join.Nodup ∧ cycles.join.toFinset = (Finset.univ : Finset (Fin 18))
+abbrev cyclesCover (cycles : List (List (Fin 18))) : Prop :=
+  cycles.flatten.Nodup ∧ cycles.flatten.toFinset = (Finset.univ : Finset (Fin 18))
 
 theorem polygon_cycles_exact :
     cyclesValid R polygons ∧ cyclesCover polygons := by
@@ -81,9 +81,23 @@ theorem dual_cycles_have_uniform_port_type :
       (∀ i ∈ c, isStartPort i = false) := by
   decide
 
+/-- The D-cycles split into four vertex cycles and four side cycles. -/
+def vertexCycles : List (List (Fin 18)) :=
+  [[0,1], [3,11], [5,8,9], [13,16]]
+
+def sideCycles : List (List (Fin 18)) :=
+  [[2,12,17], [4,10], [6,7], [14,15]]
+
+theorem dual_cycles_split_exact :
+    dualCycles.toFinset = (vertexCycles ++ sideCycles).toFinset := by
+  decide
+
+/-- For N=2: m=3 polygons, s=4 side cycles and v=4 vertex cycles.
+The Euler test concerns s+v, NOT polygonCount+dualCycleCount. -/
 theorem euler_counts_at_two :
-    polygons.length = 3 ∧ dualCycles.length = 8 ∧
-    polygons.length + dualCycles.length = 2 * 2 + 4 := by
+    polygons.length = 3 ∧
+    sideCycles.length = 4 ∧ vertexCycles.length = 4 ∧
+    sideCycles.length + vertexCycles.length = 2 * 2 + 4 := by
   decide
 
 end ExamplePortTwo
