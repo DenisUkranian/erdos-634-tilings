@@ -30,6 +30,7 @@ below remain pending, regardless of the output of the legacy Python audit.
 | [ClassificationBridge](Erdos634Formal/ClassificationBridge.lean) | Conditional logical derivation of the exact quadratic classification formula | Geometric coefficient correctness, exhaustive primitive bases and eventual constructions |
 | [PrimitiveBases](Erdos634Formal/PrimitiveBases.lean) | Generic square-divisor descent from eligible coefficients to minimal bases | Proof that the 13 geometric coefficient families exhaust all counts |
 | [TriangleInequalities](Erdos634Formal/TriangleInequalities.lean) | Exact equivalence of strict triangle inequalities to three positive gap variables and linear side-row transformation (Criterion §2.1) | Rational feasibility algorithm for arbitrary row spaces |
+| [PortEuler](Erdos634Formal/PortEuler.lean) | Algebraic Euler cycle identity and equivalence to the angle inventory count (Criterion §1) | Proving the angle inventory and topology from genuine geometric tilings |
 
 All conditional inputs are **explicit theorem hypotheses**. None is
 introduced as an `axiom`, `sorry` or an `admit` for a missing
