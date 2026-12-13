@@ -98,5 +98,49 @@ theorem positive_component_area (a b : ℝ)
     (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
   mul_pos ha hb
 
+
+/-- Points in the topological interior of the left triangle lie
+strictly on the left of the dividing altitude. -/
+theorem interior_left_strict (a b : ℝ) (p : Point)
+    (hp : p ∈ interior {q : Point | leftPiece a b q}) :
+    p.1 < a := by
+  have hsub : {q : Point | leftPiece a b q} ⊆
+      (Prod.fst : Point → ℝ) ⁻¹' Set.Iic a := by
+    intro q hq
+    exact hq.2
+  have hmono := Set.interior_mono hsub hp
+  have hproj : p ∈
+      (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Iic a) :=
+    (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
+  simpa using hproj
+
+/-- Points in the topological interior of the right triangle lie
+strictly on the right of the dividing altitude. -/
+theorem interior_right_strict (a b : ℝ) (p : Point)
+    (hp : p ∈ interior {q : Point | rightPiece a b q}) :
+    a < p.1 := by
+  have hsub : {q : Point | rightPiece a b q} ⊆
+      (Prod.fst : Point → ℝ) ⁻¹' Set.Ici a := by
+    intro q hq
+    exact hq.2
+  have hmono := Set.interior_mono hsub hp
+  have hproj : p ∈
+      (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Ici a) :=
+    (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
+  simpa using hproj
+
+/-- Full topological interior-disjointness of the two congruent
+pieces. Together with exact_cover this supplies a genuine finite
+tiling witness (for the specified isosceles outer triangle). -/
+theorem exact_interior_disjointness (a b : ℝ) :
+    Disjoint
+      (interior {q : Point | leftPiece a b q})
+      (interior {q : Point | rightPiece a b q}) := by
+  apply Set.disjoint_left.mpr
+  intro p hl hr
+  have hleft := interior_left_strict a b p hl
+  have hright := interior_right_strict a b p hr
+  linarith
+
 end TwoTileGeometry
 end Erdos634
