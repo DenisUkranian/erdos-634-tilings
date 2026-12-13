@@ -7,7 +7,7 @@ def linear(poly, left, right):
     return [left*x + right*y for x, y in zip(poly+[0], [0]+poly)]
 
 
-def sign_bounds(left, right, den):
+def sign_bounds(left, right, den, indices=range(-7, 8), positive_only=False):
     """Least guaranteed cost of each signed step, divided by f^2."""
     coeff = {1: [1], 2: [left, right]}
     for k in range(3, 24):
@@ -15,7 +15,7 @@ def sign_bounds(left, right, den):
         lower = linear(linear(coeff[k-2], den, den), den, den)
         coeff[k] = [p-q for p, q in zip(upper, lower, strict=True)]
     cost = [None]*4
-    for h in range(-7, 8):
+    for h in indices:
         v = 3*h-1
         k = abs(v)
         sign = 1 if coeff[k][0] > 0 else -1
@@ -32,6 +32,9 @@ def sign_bounds(left, right, den):
             price = value*F(left, den) if (h+typ) % 2 else value
             if cost[idx] is None or price < cost[idx]:
                 cost[idx] = price
+    if positive_only:
+        assert cost[2:] == [None, None]
+        return cost[:2]
     assert all(x is not None and x > 0 for x in cost)
     return cost
 
@@ -69,6 +72,23 @@ def certify(left, right, den, levels=18, margin=False):
             + certify(left+right, 2*right, 2*den, levels-1, margin))
 
 
+def run_prices():
+    """Check the one-box bounds and the final rational comparisons in RUN_COUNTS."""
+    left, right, den = 200000, 201282, 300000
+    assert all(sign_bounds(left, right, den, range(-3, 3), positive_only=True))
+    for indices, bounds in [
+            (range(-7, 8), (1358, 900, 2780, 1850)),
+            (set(range(-7, 8)) - {2}, (1795, 2690, 2780, 1850)),
+            (set(range(-2, 6)) - {2}, (4440, 5110, 2780, 4180))]:
+        prices = sign_bounds(left, right, den, indices)
+        assert all(10000*x > b for x, b in zip(prices, bounds, strict=True))
+    r0 = F(right, den)
+    assert F(122, 25)*(r0-F(2, 3)) < F(126, 6000)
+    assert F(418, 1000)*F(2, 3)-F(4180-1358, 10000)*F(59, 100) > F(1, 9)
+    assert F(278, 1000)-F(278-90, 1000)*F(59, 100) > F(1, 9)
+    print("First-ray signed prices and numerical bounds passed.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
@@ -82,3 +102,4 @@ if __name__ == "__main__":
     assert 2*(1-F(33547, 50000)**2) > F(122, 25)*F(9, 40)
     print("Margin on [2/3, 33547/50000]:",
           certify(200000, 201282, 300000, 24, True), "boxes passed")
+    run_prices()

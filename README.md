@@ -8,7 +8,7 @@
 
 [**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
 
-For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [direction bound and signed descent](research/2026-12-13/beta2/DESCENT.md) force **$e/f<0.67094$**. An [explicit margin](research/2026-12-13/beta2/MARGIN.md) strengthens this to **$50000e+11250<33547f$**. The scale-two classification is incomplete.
+For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [direction bound and signed descent](research/2026-12-13/beta2/DESCENT.md) force **$e/f<0.67094$**. An [explicit margin](research/2026-12-13/beta2/MARGIN.md) strengthens this to **$50000e+11250<33547f$**. For $e/f>2/3$, [only two forms of the initial word](research/2026-12-13/beta2/RUN_COUNTS.md) on the first inner ray remain. The scale-two classification is incomplete.
 
 ## Double-angle triangles
 

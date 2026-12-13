@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 18342,
-      "sha256": "1cb97ae0046f7e101a798bd624f4ff8ed20ef8fe4fa9a3090b036d61cb0e262a"
+      "bytes": 18466,
+      "sha256": "0ba880747f22bfb536f57045c4403c6ee5de49975527d333aaa2383d9adeb09d"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 6572,
-      "sha256": "fb62c071246cb06f89425b69cbc292f3153469657b5673311170c9d92c682d01"
+      "bytes": 6743,
+      "sha256": "af4d038e0d3e6106c318036039222ab8bdfa61ac973d3d28d0288c0468403ef5"
     },
     "research/2026-12-13/beta2/APEX.md": {
       "bytes": 14370,
@@ -6714,6 +6714,10 @@
       "bytes": 9046,
       "sha256": "402ed95d9c2db42bdc73dcb9a5a9ba36feec9eed7b105b721858d94122c8e602"
     },
+    "research/2026-12-13/beta2/FIRST_RAY.md": {
+      "bytes": 14745,
+      "sha256": "7f85f9d20ff86f9217419d43a7935f3eb9330067b4585ddd6b97dafa41d68358"
+    },
     "research/2026-12-13/beta2/HEIGHT.md": {
       "bytes": 6537,
       "sha256": "966d1a6f2c3c55f18601260190831333b875d43d2dc0ea2037e132f27d53611a"
@@ -6759,8 +6763,8 @@
       "sha256": "c35991361044b3dfa6679508794f77ba11ce8aa4d109b70a7cf438a81e3549fc"
     },
     "research/2026-12-13/beta2/README.md": {
-      "bytes": 8686,
-      "sha256": "7904e5a979f7eba0720a7cb7116bef2376c45ea658ee38dfbf6df373ca18ce07"
+      "bytes": 9163,
+      "sha256": "aaa3763c99db83a6c3d3fe1ea64b753641bd53655d99dfbaf40d3977a9e31113"
     },
     "research/2026-12-13/beta2/RECTANGLE.md": {
       "bytes": 4949,
@@ -6769,6 +6773,10 @@
     "research/2026-12-13/beta2/ROW_CUT.md": {
       "bytes": 15698,
       "sha256": "d9a469362d7908980ff920e16a53620abb8386d7a8893be084aabc3314d72caa"
+    },
+    "research/2026-12-13/beta2/RUN_COUNTS.md": {
+      "bytes": 9625,
+      "sha256": "7de792f798013bc9b2f611a67a327f6e5a5cc718531b8d2a250c80ac4653254d"
     },
     "research/2026-12-13/beta2/SCALES.md": {
       "bytes": 2719,
@@ -6811,8 +6819,8 @@
       "sha256": "579b4452f39c25d0c3a0c1d0d2fc0a93a8ea960eeaa6acaaecd3fc10e1476c36"
     },
     "research/2026-12-13/beta2/descent_check.py": {
-      "bytes": 3113,
-      "sha256": "ed62e0386041b57160df6a83dff04817923da21a9771927e3a67ba4c11821c78"
+      "bytes": 4104,
+      "sha256": "ec10e6c84298626426be6a74ff48d2a935d61721e40fb307209010e996984a89"
     },
     "research/2026-12-13/beta2/height_check.py": {
       "bytes": 4209,
@@ -6907,8 +6915,8 @@
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 11807,
-      "sha256": "9f3f98146107351fdc1e6293bcf2ec8c703ef089db1f178314edf3981e222bf1"
+      "bytes": 11893,
+      "sha256": "d5e39301ad885580eb1a4f7eb87c7308293b2cdc03a60ed437bfef8216141271"
     },
     "research/2026-12-13/global/census.py": {
       "bytes": 14372,
