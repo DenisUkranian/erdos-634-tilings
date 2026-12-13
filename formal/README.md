@@ -1,7 +1,7 @@
 # Lean 4 formalization (not a complete solution)
 
 This is an independently built Lean package for **Erdős Problem 634**.
-The source is in [Erdos634Formal/BetaArithmetic.lean](Erdos634Formal/BetaArithmetic.lean).
+The source modules are [BetaArithmetic.lean](Erdos634Formal/BetaArithmetic.lean) and [GridCertificates.lean](Erdos634Formal/GridCertificates.lean).
 
 ## What the Lean kernel checks
 
@@ -22,6 +22,7 @@ In particular:
 * The nominal beta count has the algebraic divisibility and
   scaling properties given in the file.
 * The two kinds of triangular grid cells satisfy the counting identity.
+* An explicit collection of `n²` lattice triangles is indexed without duplicates; every cell has squared edge lengths `1, 1, 2` and all its vertices lie inside the large triangular region. **The formalization does not yet prove that the cell union covers the target or that interiors are pairwise disjoint.**
 
 ## Mathematical scope (essential)
 
