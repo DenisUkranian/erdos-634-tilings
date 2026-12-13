@@ -503,8 +503,8 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 786,
-      "sha256": "21b4afa577d541d172d4096599f55fa755c82d6a4a1096f0b8ab4b5443e3cb66"
+      "bytes": 828,
+      "sha256": "a3775fa95caafa9cd4758953cbdcd4c6d0041f707bb78b75bf9a749480fa9082"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
@@ -517,6 +517,10 @@
     "formal/Erdos634Formal/BetaArithmetic.lean": {
       "bytes": 4663,
       "sha256": "be65c8cd3242437d3f446f00081fc02ad5ebfe4486acaf0a72a3a461d14d1107"
+    },
+    "formal/Erdos634Formal/BetaSemigroupBridge.lean": {
+      "bytes": 2096,
+      "sha256": "19869ae29f6fb44e80f61f7768355d797c728ece6396eb15d3ae50e2fc9afff3"
     },
     "formal/Erdos634Formal/BracketWords.lean": {
       "bytes": 2280,
@@ -551,8 +555,8 @@
       "sha256": "a92ee6b1c3756feda7da9603817f8b7394f11c4b99b32daab65a8e68c0802c09"
     },
     "formal/Erdos634Formal/PolynomialOverlap.lean": {
-      "bytes": 4392,
-      "sha256": "70d69261007d3fb32f121b542e4070ca7907448502ed05ceefe5bef11b21b9e9"
+      "bytes": 5628,
+      "sha256": "a5e1bbc0b3f9ff9dc58522f5894f9320bdf0d4d6dc74b02689679d7703a8908f"
     },
     "formal/Erdos634Formal/PortEuler.lean": {
       "bytes": 1331,
@@ -587,8 +591,8 @@
       "sha256": "6f6a70cec4de56cd2b2e159aa8d33c413d1b23222419c0d604f4e6f11df4a1f6"
     },
     "formal/README.md": {
-      "bytes": 4736,
-      "sha256": "60e3dee66f3ef1567bf802ca598d64e997afe0021e308ba5f9b7bb908c7ef1c3"
+      "bytes": 7001,
+      "sha256": "e29ec0e8d2af376fad81cad7d19cf2dcc7b582bb84aa5cda326a1581ca44d139"
     },
     "formal/lakefile.toml": {
       "bytes": 193,
@@ -7223,8 +7227,8 @@
       "sha256": "527a1826d8b9dbe71a431bb3fe264b12ec4305a11b299e8cc25c4273f9c76893"
     },
     "research/2026-12-13/manuscripts/CLAIMS.md": {
-      "bytes": 3372,
-      "sha256": "5cf14ce2db9c10d097e25457db72ea658ffa7b2b43938964fd9d0bba77e68a5d"
+      "bytes": 3607,
+      "sha256": "8ca59614ff13afa47f0c6caa4b4ec71a07baf5401e24e3c9cc1c20e6ca81aa3d"
     },
     "research/2026-12-13/manuscripts/EP634_Classification.extracted.txt": {
       "bytes": 112983,
