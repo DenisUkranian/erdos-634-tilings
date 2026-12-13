@@ -22,3 +22,4 @@ import Erdos634Formal.BetaSemigroupBridge
 import Erdos634Formal.RankTwoDenominator
 import Erdos634Formal.PortPermutations
 import Erdos634Formal.InteriorCoverage
+import Erdos634Formal.GeometricTarget
