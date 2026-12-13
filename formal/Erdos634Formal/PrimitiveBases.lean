@@ -46,7 +46,7 @@ theorem coefficient_descends
         have hj2 : 2 ≤ j ^ 2 := by nlinarith
         have hdivpos : 0 < a / j ^ 2 := by
           by_contra hn
-          have hzero : a / j ^ 2 = 0 := by omega
+          have hzero : a / j ^ 2 = 0 := Nat.eq_zero_of_not_pos hn
           rw [hzero] at hmul
           simp at hmul
           omega
