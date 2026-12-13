@@ -503,20 +503,44 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 76,
-      "sha256": "d16d5b6b8d7c8ef1f65f01a0ccdb39ce927c295a1d3e9eb4e1e89616b4baa22e"
+      "bytes": 315,
+      "sha256": "cf465115d3d332977245f22e4a18125595ddc47a2cff80614b8a6ad32843db66"
+    },
+    "formal/Erdos634Formal/AngleDictionaries.lean": {
+      "bytes": 2839,
+      "sha256": "9e468ae37e5d7aa6985edf0f13fdc14b62097a414c4d2960ec2b9fae2688d07c"
     },
     "formal/Erdos634Formal/BetaArithmetic.lean": {
       "bytes": 4663,
       "sha256": "be65c8cd3242437d3f446f00081fc02ad5ebfe4486acaf0a72a3a461d14d1107"
     },
+    "formal/Erdos634Formal/ClassificationBridge.lean": {
+      "bytes": 7962,
+      "sha256": "d8f1bc27d7f1ed845b14f5276f0f81decc6ac3801c3a97c9fef2877f189bb525"
+    },
+    "formal/Erdos634Formal/CriterionArithmetic.lean": {
+      "bytes": 6618,
+      "sha256": "d9517291a86400d8acac60d7ede1c6855d7e511fa876bae3dbaa1cb055036bd9"
+    },
     "formal/Erdos634Formal/GridCertificates.lean": {
       "bytes": 3934,
       "sha256": "eaf1c8787c779b8e6b490e5c085e2e1f103d52c64db4fc8db908fbf39fc2cfd5"
     },
+    "formal/Erdos634Formal/PrimitiveBases.lean": {
+      "bytes": 3017,
+      "sha256": "c95e57749a0e26b7e0e6a6bc72f964e84148ba35cbf1dacd3bed639d974539f9"
+    },
+    "formal/Erdos634Formal/QuadraticArithmetic.lean": {
+      "bytes": 1792,
+      "sha256": "a8e58e6a005611fec2215bf82a553cbb1682b8c7f388fa0726073dae5451a13e"
+    },
+    "formal/Erdos634Formal/ScaleWindows.lean": {
+      "bytes": 4888,
+      "sha256": "d6b652a71c031b102826d36342c8c68e36a1d6977d2b22f14484a3cd05130c73"
+    },
     "formal/README.md": {
-      "bytes": 2103,
-      "sha256": "bec53e47f51e45a901b92de41d8fd4945a2475390b2f5df8c3923c7c66e5a689"
+      "bytes": 4257,
+      "sha256": "0cb5e29a5bd36e53f80f8474a106015dee82ba3ff5e6a9c38ed2330f33d52b36"
     },
     "formal/lakefile.toml": {
       "bytes": 193,
@@ -7149,6 +7173,26 @@
     "research/2026-12-13/global/winding_check.py": {
       "bytes": 8493,
       "sha256": "527a1826d8b9dbe71a431bb3fe264b12ec4305a11b299e8cc25c4273f9c76893"
+    },
+    "research/2026-12-13/manuscripts/CLAIMS.md": {
+      "bytes": 3021,
+      "sha256": "6e05b5c79267c59310656a96856a1db34d3a14969bae3da9180c9ff5422e6926"
+    },
+    "research/2026-12-13/manuscripts/EP634_Classification.extracted.txt": {
+      "bytes": 112983,
+      "sha256": "f2f77b87e0c8117a946621a73249bc7b8430bd881f69baa29db511728ba7f88c"
+    },
+    "research/2026-12-13/manuscripts/EP634_Criterion.extracted.txt": {
+      "bytes": 63168,
+      "sha256": "e87e408e8a4c32f40f4ba5ca499ba28767a2ae3a423fe3420e2449aa3348cf74"
+    },
+    "research/2026-12-13/manuscripts/EP634_Semigroups.extracted.txt": {
+      "bytes": 34780,
+      "sha256": "f48fc7e7ee32fc67ddf0527d15ce9580673f15f86b4504e534692bbc5dd60b91"
+    },
+    "research/2026-12-13/manuscripts/README.md": {
+      "bytes": 1659,
+      "sha256": "6edf9cff97d44e2a7f25e4b6df8b9142d45a29d20f1b38ba0ad8d54048ad9cba"
     },
     "research/arithmetic-continuation/F3_SPLIT_PART_AUDIT.md": {
       "bytes": 3067,
