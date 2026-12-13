@@ -50,8 +50,8 @@ theorem grid_sides (n : ℕ) (i j : Fin n) :
     squaredDistance (gridTriangle n i j).a (gridTriangle n i j).c = 1 ∧
     squaredDistance (gridTriangle n i j).b (gridTriangle n i j).c = 2 := by
   by_cases h : i.val + j.val < n
-  · simp [gridTriangle, h, squaredDistance] <;> ring
-  · simp [gridTriangle, h, squaredDistance] <;> ring
+  · simp [gridTriangle, h, squaredDistance]
+  · simp [gridTriangle, h, squaredDistance]
 
 /-- All three vertices of every indexed cell belong to the target. -/
 theorem grid_vertices_inside (n : ℕ) (i j : Fin n) :
@@ -61,8 +61,8 @@ theorem grid_vertices_inside (n : ℕ) (i j : Fin n) :
   have hi := i.isLt
   have hj := j.isLt
   by_cases h : i.val + j.val < n
-  · simp [InTarget, gridTriangle, h] <;> omega
-  · simp [InTarget, gridTriangle, h] <;> omega
+  · simp [InTarget, gridTriangle, h]; omega
+  · simp [InTarget, gridTriangle, h]; omega
 
 /-- Distinct indices give distinct oriented geometric triangles. -/
 theorem grid_injective (n : ℕ) :
@@ -100,7 +100,7 @@ theorem grid_injective (n : ℕ) :
 theorem number_of_distinct_cells (n : ℕ) :
     (Finset.univ.image (fun ij : Fin n × Fin n =>
       gridTriangle n ij.1 ij.2)).card = n ^ 2 := by
-  rw [Finset.card_image_iff.mpr (grid_injective n)]
+  rw [Finset.card_image_iff.mpr (grid_injective n).injOn]
   simp [Fintype.card_prod, pow_two]
 
 end Grid
