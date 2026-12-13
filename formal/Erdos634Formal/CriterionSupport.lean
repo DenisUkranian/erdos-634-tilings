@@ -19,7 +19,7 @@ namespace CriterionSupport
 open CriterionArithmetic
 
 /-- The collision exponent is the unique all-(b-1) digit value. -/
-def ExponentsCoincide (b m : ℕ) (p q : List ℕ) : Prop :=
+abbrev ExponentsCoincide (b m : ℕ) (p q : List ℕ) : Prop :=
   evalWord b p + evalWord b (complementWord b q) + 1 = b ^ m
 
 /-- Assumptions on a set of accepted positional words. -/
@@ -100,7 +100,11 @@ theorem positive_collision_iff_common_accepted_word
     0 < collisionCount b m P Q ↔
       ∃ w, w ∈ P ∧ w ∈ Q := by
   rw [collision_count_eq_inter_card b m hb P Q hP hQ]
-  simp
+  constructor
+  · rintro ⟨w, hw⟩
+    exact ⟨w, (Finset.mem_inter.mp hw).1, (Finset.mem_inter.mp hw).2⟩
+  · rintro ⟨w, hp, hq⟩
+    exact ⟨w, Finset.mem_inter.mpr ⟨hp, hq⟩⟩
 
 end CriterionSupport
 end Erdos634
