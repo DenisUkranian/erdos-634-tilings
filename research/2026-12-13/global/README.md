@@ -8,7 +8,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
-* [Double-angle scale three](DOUBLE_THREE.md) is impossible. At [scale four](DOUBLE_FOUR_SHARP.md) a tiling requires $13f\ge24e$, improving [the initial bound](DOUBLE_FOUR.md). At [scale five](DOUBLE_FIVE.md) it requires $3f\ge4e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. Among the counts reached by the earlier filter, 4,212, 2,998 and 508 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) removes another 1,548 across all scales, including 56 from its [earlier version](../beta2/LONG_RUN.md).
+* [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. At [scale five](DOUBLE_FIVE_BAND.md) a tiling requires $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md), remove another 2,215 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
 
 * [Across all square classes](NORM_COUNTS.md), at most $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ residual integers up to $X$ lie **outside two cases**. These are beta at scale two and the combined theta/double-angle test. The proof uses all representations of a real quadratic norm at the same count. It gives no exclusion for the exceptional integers.
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
@@ -27,7 +27,7 @@ For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-
 | W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
 | Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f^2$](../beta2/HEIGHT_BOUND.md), $2\le h<f$, outside the construction window |
 | Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
-| Double-angle | $b$, $f<2e$ | $h\ge4$, $13f\ge24e$ for $h=4$, $3f\ge4e$ for $h=5$ |
+| Double-angle | $b$, $f<2e$ | $h\ge5$, $5f\ge7e$ for $h=5$ |
 | Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
 | Other scalene | $QP$ | [All scales constructed](../../../docs/two-piece-construction.md) |
 | E60 | $ab$ | Small scales |
@@ -64,16 +64,20 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Beta band | 256,928 | 688,927 | 54,145 |
 | Beta apex | 256,928 | 694,663 | 48,409 |
 | Double-angle scale 3 | 256,928 | 698,875 | 44,197 |
-| Double-angle scale 4 | 256,928 | 701,873 | 41,199 |
-| Double-angle scale 5 | 256,928 | 702,381 | 40,691 |
-| Beta long run | 256,928 | 702,437 | 40,635 |
-| Beta height | 256,928 | 703,929 | 39,143 |
+| Double-angle scale 4 | 256,928 | 702,374 | 40,698 |
+| Double-angle scale 5 | 256,928 | 703,215 | 39,857 |
+| Beta long run | 256,928 | 703,271 | 39,801 |
+| Beta height | 256,928 | 704,764 | 38,308 |
+| Beta border | 256,928 | 704,802 | 38,270 |
+| Beta descent | 256,928 | 705,430 | 37,642 |
 
 The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 29,298 of these residual integers. There are 7,455 with a beta representation at scale two and 21,843 with theta or double-angle. The sets are disjoint in this computation. The other 9,845 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+From the beta apex stage to the final row, the unresolved list falls by 10,767 out of 48,409. This change is relative to the rules in the table.
 
-**Most useful next question.** Among the 39,143 residual counts, 12,746 have only beta left. For 7,440 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f/\sqrt2$ and $f>4$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 27,733 of these residual integers. There are 6,789 with a beta representation at scale two and 20,944 with theta or double-angle. The sets are disjoint in this computation. The other 9,909 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+
+**Most useful next question.** Among the 37,642 residual counts, 12,093 have only beta left. For 6,774 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [direction estimates](../beta2/DESCENT.md) further restrict this question to $e/f<0.67094$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
@@ -88,8 +92,10 @@ python3 -B f2_check.py
 python3 -B cycles.py
 python3 -B census.py | diff -u census.txt -
 python3 -B winding_check.py | diff -u winding.txt -
+python3 -B check_potential.py
+python3 -B check_five_band.py
 ```
 
 [criterion.py](criterion.py) reports a positive witness, an exclusion or a list of residual instances. The optional `--expand` flag uses the exhaustive pairing rule on the residual instances. Even tiny instances can exhaust practical resources. Interrupted expansions have no verdict. [cycles.py](cycles.py) tests direct expansion, a 322-face disk and an invalid rewiring. It does not implement the separator speedup or symbolic polynomial expansion.
 
-[The count comparison](winding.txt) cross-checks all representations of the 18,579 affected integers by divisor inversion. Run the last command with `--list` and without the pipe to print the exclusions. The parameter checkers test the explicit arithmetic and sample layouts. [census.py](census.py) cross-checks two enumeration directions through 4,096 and compares decisions with older finite datasets. These checks cannot certify the general mathematical arguments. The external Lean developments were not rebuilt for this note.
+[The potential checks](check_potential.py) test both parities of the second moment and the local inequalities on 3,479,803 refined labels. [The count comparison](winding.txt) cross-checks all representations of the 21,338 affected integers by divisor inversion. Run the winding check with `--list` and without the pipe to print the exclusions. The parameter checkers test the explicit arithmetic and sample layouts. [census.py](census.py) cross-checks two enumeration directions through 4,096 and compares decisions with older finite datasets. These checks cannot certify the general mathematical arguments. The external Lean developments were not rebuilt for this note.

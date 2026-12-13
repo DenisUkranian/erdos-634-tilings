@@ -10,30 +10,32 @@ F2/F3 small            256928    687957     55115
 Beta band              256928    688927     54145
 Beta apex              256928    694663     48409
 Double 3               256928    698875     44197
-Double 4               256928    701873     41199
-Double 5               256928    702381     40691
-Beta walk              256928    702437     40635
-Beta height            256928    703929     39143
+Double 4               256928    702374     40698
+Double 5               256928    703215     39857
+Beta walk              256928    703271     39801
+Beta height            256928    704764     38308
+Beta border            256928    704802     38270
+Beta descent           256928    705430     37642
 Final residual by family. Present counts can overlap.
 Family                Present      Sole
-W                        2488      2263
-beta                    13055     12746
-theta                   18338      2673
-double                  19107      3342
-alpha                     435       399
+W                        2488      2269
+beta                    12389     12093
+theta                   18338      2724
+double                  18154      2507
+alpha                     435       401
 Paliy                       0         0
 equilateral60             881         0
-equilateral120            754       397
+equilateral120            754       408
 F1                        881         0
-iso120                    751       575
+iso120                    751       585
 F2                         30        29
 F3                         24        22
-F4                        204       153
-Beta only, exclusively scale 2: 7440, including 6443 with one pair
-Beta at scale 2: 7455, theta or double: 21843, both: 0
-Union: 29298, outside both: 9845
-First residuals: 15 21 33 56 60 70 92 105 120 132 135 154
-SHA-256 of increasing residuals, decimal with LF per entry: 13d9ccb1bfa187dd7f2963065d7c6b19d42c22ecc1c4e88af96adfb55b7eb2ed
+F4                        204       154
+Beta only, exclusively scale 2: 6774, including 5777 with one pair
+Beta at scale 2: 6789, theta or double: 20944, both: 0
+Union: 27733, outside both: 9909
+First residuals: 15 21 33 56 60 70 105 120 132 135 154 161
+SHA-256 of increasing residuals, decimal with LF per entry: 7bd7200c5ae1526bc13188c7ce0e7d8fa2ee60c32cec313c83fe4bce02e1025e
 Forward rows match divisor inversion through 4096
-Small census controls: 279 compared, 263 decided, no conflicts
+Small census controls: 279 compared, 264 decided, no conflicts
 Semiprime controls: 210010 compared, 210007 decided, 25 unlabelled, no conflicts

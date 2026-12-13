@@ -110,7 +110,7 @@ def effects(limit):
                 n = m*m*d*(2*u+d)
                 if n > limit:
                     break
-                if gcd(u, d) == 1 and (m == 3 or (m == 4 and 13*d < 11*u) or (m == 5 and 3*d < u)):
+                if gcd(u, d) == 1 and (m in (3, 4) or 5*d < 2*u):
                     marked[f"Double {m}"][n].add(("double", u, u+d, 0, m))
     for f in range(4, isqrt(limit//8)+1):
         for e in range(1, f):
@@ -123,6 +123,21 @@ def effects(limit):
                 n = m*m*(3*f*f-e*e)
                 key = "Beta walk" if m == 2 and 2*b//f <= e+2 else "Beta height"
                 marked[key][n].add(("beta", e, f, 0, m))
+
+    for f in range(3, isqrt(limit//8)+1):
+        e = isqrt(f*f//2)
+        if gcd(e, f) == 1 and 0 < f*f-2*e*e < f:
+            n = 4*(3*f*f-e*e)
+            if n <= limit:
+                marked["Beta border"][n].add(("beta", e, f, 0, 2))
+
+    for f in range(3, isqrt(limit//8)+1):
+        for e in range((67094*f+99999)//100000, isqrt(f*(f-1)//2)+1):
+            if gcd(e, f) != 1:
+                continue
+            n = 4*(3*f*f-e*e)
+            if n <= limit:
+                marked["Beta descent"][n].add(("beta", e, f, 0, 2))
 
     affected = set().union(*marked.values())
     classic = census.classical(limit)

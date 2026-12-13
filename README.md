@@ -8,13 +8,13 @@
 
 [**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
 
-For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two this excludes every $e/f>1/\sqrt2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. The remaining scale-two interval is open.
+For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale. At scale two the [direction bound and signed descent](research/2026-12-13/beta2/DESCENT.md) force **$e/f<0.67094$**. The scale-two classification is incomplete.
 
 ## Double-angle triangles
 
-[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_SHARP.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE.md) · [Count comparison](research/2026-12-13/global/winding.txt)
+[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_BAND.md) · [Count comparison](research/2026-12-13/global/winding.txt)
 
-For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. A tiling requires $m\ge4$, with $13v\ge24u$ at $m=4$ and $3v\ge4u$ at $m=5$. These three tests remove the last pending representation for 7,718 integers through one million.
+For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. A tiling requires **$m\ge5$**, with $5v\ge7u$ at $m=5$. These three tests remove the last pending representation for 8,552 integers through one million.
 
 These results are manuscript proofs with reproducible arithmetic checks. Their geometric arguments have no Lean verification or external peer review.
 
@@ -22,7 +22,7 @@ These results are manuscript proofs with reproducible arithmetic checks. Their g
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 29,298 of the 39,143 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 27,733 of the 37,642 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 

@@ -21,16 +21,16 @@ $$
 
 The [44-tile construction](../../w-beta-caps/generate.py) works at $(1,2)$. With [Bonfioli's small cases](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/README.md#L200-L201), the remaining range before individual exclusions is
 $$
-f\ge5,\qquad \frac f3<e<\frac{f}{\sqrt2},\qquad \gcd(e,f)=1 .
+f\ge5,\qquad \frac f3<e,\qquad 2e^2<f(f-1),\qquad \gcd(e,f)=1 .
 $$
-In the subinterval $(\sqrt5-1)/2<e/f<1/\sqrt2$, [one of the two directions](AXIS.md) must accumulate $f$ steps. The upper endpoint is about $0.707107$. The [consecutive case](D_ONE.md) also has a separate short proof. The general scale-two question remains open.
+In the subinterval $(\sqrt5-1)/2<e/f<1/\sqrt2$, [one of the two directions](AXIS.md) must accumulate $f$ steps. The [border argument](EXACT_HEIGHT.md) excludes the case in which only $f$ steps fit. The resulting bound $2b\ge f(f+1)$ is attained at $(1,2)$. The [consecutive case](D_ONE.md) also has a separate short proof. [An orientation bound](AXIS_CLUSTERS.md) limits the number of directions simultaneously available on this axis. The [signed descent](DESCENT.md) using those directions gives **$e/f<0.67094$**. The general scale-two question remains open.
 
 The following intermediate arguments describe what a hypothetical counterexample in the excluded sector would have to look like. The [height proof](HEIGHT_BOUND.md) uses the short run and turn lemmas of [BAND](BAND.md), the [mirror rule](MIRROR_FULL.md) and the [long turn](LONG_TURN.md). It does not require the external small cases or the full leg classification.
 
 * [A single long run](LONG_RUN.md) is forced if $2e^2>f^2$. It gives $2(f^2-e^2)\ge f(e+3)$ in this sector, removing [56 further counts](../global/winding.txt). The proof includes a [long turn](LONG_TURN.md). The [full second run](SECOND_TURN.md) also handles any length of the first run. A separate argument along [one ray](ONE_RAY.md) gives a [rectangular strip](RECTANGLE.md).
 * [Both leg words](MIRROR_FULL.md) have forced initial runs of length $f$. Either the leg starts with $C_1^f$ and contains no $b$, or its entire word is $B_1^f A_1^{e-j} C_1^f A_2^j$ for $0\le j\le e$.
 * A leg starting with $c$ uses [only $C_1$ and $A_2$](C_WORD.md). A first switch at index $f$ forces [a triangular grid on that leg](EXACT_RUN.md).
-* [Above $1/\sqrt2$](BOTH_C.md) both legs must start with $C_1^f$. The forced triangular block must then occur at the apex.
+* [Throughout $2e>f$](SHIFT_ALL.md) both legs must start with $C_1^f$, extending [the earlier argument](BOTH_C.md). The forced triangular block must then occur at the apex.
 * [Every tiling in the band contains a standard triangular grid of $f^2$ tiles](CORNER_BLOCK.md). After reflection there are at most $e+2$ positions. A shift also forces $2ej$ tiles in a parallelogram. The reduction uses the [foot](CORNER.md), [seam](SEAM.md), [apex](APEX.md) and [corner-run alternative](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_primes_and_N200_v1.tex#L1336-L1349).
 
 ## Effect on the integer problem
@@ -43,7 +43,7 @@ A negative decision for one tile and target need not exclude the integer. The [c
 | Apex bound, scale two | 7,627 | 7,294 | 3,833 |
 | Apex bound, all scales | 12,715 | 12,353 | 5,736 |
 
-The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 39,143. Some counts were already known by other methods.
+The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 37,642. Some counts were already known by other methods.
 
 For the separate comparison by denominator, $4\le f\le2000$, the consecutive result excludes 1,997 pairs at scale two and the apex bound excludes 267,001. The [growth rates](SCALES.md) are linear and quadratic, respectively.
 
@@ -67,6 +67,7 @@ Use Python 3.10 or later in this directory.
 ```sh
 python3 -B d_one.py
 python3 -B height_check.py
+python3 -B descent_check.py
 python3 -B corners.py
 python3 -B row_cut.py
 python3 -B components.py
@@ -75,6 +76,7 @@ python3 -B band.py | diff -u band.txt -
 ```
 
 * [Local arithmetic](band.py) checks the angular gaps, small bank inventories, scale bounds and pair totals. Forward enumeration and divisor inversion must give identical sets of representations at every affected count. Pass `--list` for the sorted exclusions.
+* [The signed descent certificate](descent_check.py) uses integer and rational arithmetic over the full interval. The [area bound](AXIS_CLUSTERS.md) and [grid subtraction](AXIS_GRID.md) reduce the problem to fifteen directions.
 * [Height checks](height_check.py) test the angle identities, all mixed inventories for 89 coprime pairs through $f=24$ with $2e>f$, and scale inequalities for all coprime pairs through $f=1500$.
 * [Consecutive-case arithmetic](d_one.py) and the [earlier comparison](impact.py) retain the narrower controls.
 * [Polygon check](corners.py) checks the actual 44-tile example and 3,308 candidate removals for 205 coprime pairs through $f=31$. It checks the removed grids and areas only.

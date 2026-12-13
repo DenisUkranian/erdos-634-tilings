@@ -31,12 +31,15 @@ jobs:
           python3 -B cycles.py
           python3 -B census.py | diff -u census.txt -
           python3 -B winding_check.py | diff -u winding.txt -
+          python3 -B check_potential.py
+          python3 -B check_five_band.py
       - name: Check scale-two beta geometry and the count comparison
         working-directory: research/2026-12-13/beta2
         run: |
           set -euo pipefail
           python3 -B d_one.py
           python3 -B height_check.py
+          python3 -B descent_check.py
           python3 -B corners.py
           python3 -B row_cut.py
           python3 -B components.py

@@ -1,18 +1,24 @@
 Area and parity trees, costs through 9, 16 and 25, checked.
 Two hands and descendant jump formulas checked for u through 74.
-Forward and inverse enumeration agree on all 18579 affected integers.
+Forward and inverse enumeration agree on all 21338 affected integers.
 Double 3: 8629 rows at 8295 counts, 4212 lose their last row.
   First ten: [855, 1512, 1827, 2835, 3483, 3861, 4059, 4104, 4257, 5031]
   SHA-256, increasing decimal with LF: c702c8a2d93c6fc9b7f3ad0914697722eb8445e7b080f8267c94654ca7fa065b
-Double 4: 6963 rows at 6321 counts, 2998 lose their last row.
+Double 4: 8053 rows at 7265 counts, 3499 lose their last row.
   First ten: [816, 912, 1840, 2480, 2688, 3248, 4144, 4368, 4592, 4816]
-  SHA-256, increasing decimal with LF: f5283a0dedfb4e434df87ecf6d66084f1ee354a64e2e22ec6f03dd728b6638d0
-Double 5: 1531 rows at 1521 counts, 508 lose their last row.
-  First ten: [1725, 4875, 5375, 8925, 9275, 9975, 10325, 10675, 15075, 19000]
-  SHA-256, increasing decimal with LF: f687528ccfb0249d62f30bf84805bf785f71ce2ba8935be6bddea38d5c110165
+  SHA-256, increasing decimal with LF: cdb65f02fafafb58d59fe5f9f940e5283be7d9d340bfd778be81bc713c94a2a8
+Double 5: 2469 rows at 2359 counts, 841 lose their last row.
+  First ten: [1425, 1725, 3875, 4125, 4875, 5375, 7525, 8925, 9275, 9975]
+  SHA-256, increasing decimal with LF: bc8a9c8c4f723a68eeaf98bc309beed3adeb31236a668ce636d02667a2193991
 Beta walk: 96 rows at 96 counts, 56 lose their last row.
   First ten: [1196, 4268, 8156, 8684, 11784, 13964, 17832, 21324, 22172, 23036]
   SHA-256, increasing decimal with LF: f93e11333ee9e96bdb9a2fc32fc7b43e8bb98c03ad5ee0ef9298f32d63ec3838
-Beta height: 2805 rows at 2755 counts, 1492 lose their last row.
+Beta height: 2805 rows at 2755 counts, 1493 lose their last row.
   First ten: [2538, 3548, 5192, 5756, 6039, 6204, 6668, 7148, 8328, 9596]
-  SHA-256, increasing decimal with LF: 3e26393044bce62bae4631b4d6d516addec8cc8922c402e997832c8a27b8db46
+  SHA-256, increasing decimal with LF: 3a4167e182f5475f6fffeb41cf9f18c7ae721c8cc09c5456f47205b4cf0e0057
+Beta border: 67 rows at 67 counts, 38 lose their last row.
+  First ten: [92, 1004, 1704, 2588, 2892, 7304, 22152, 32588, 33644, 50492]
+  SHA-256, increasing decimal with LF: bf86e6aea7ffa30cd50a7930e5dd1a3c94e5f81b55b5a796bf9f074907ce7019
+Beta descent: 1025 rows at 1025 counts, 628 lose their last row.
+  First ten: [4908, 8492, 9768, 11756, 12396, 13052, 16284, 17036, 17804, 18588]
+  SHA-256, increasing decimal with LF: 6980f97107141e8965e5999b4f10736db98c605e5c5c77a35bc92b3a694c91ea

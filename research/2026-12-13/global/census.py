@@ -152,16 +152,16 @@ def double_three(row):
 
 
 def double_four(row):
-    """Double-angle scale four. See DOUBLE_FOUR_SHARP.md."""
+    """Double-angle scale four. See DOUBLE_FOUR_FINISH.md."""
     family, u, v, _, scale = row
-    if family == "double" and scale == 4 and 13*v < 24*u:
+    if family == "double" and scale == 4:
         return "reject"
 
 
 def double_five(row):
-    """Double-angle scale five. See DOUBLE_FIVE.md."""
+    """Double-angle scale five. See DOUBLE_FIVE_BAND.md."""
     family, u, v, _, scale = row
-    if family == "double" and scale == 5 and 3*v < 4*u:
+    if family == "double" and scale == 5 and 5*v < 7*u:
         return "reject"
 
 
@@ -169,6 +169,20 @@ def beta_height(row):
     """A full walk through prefix f-1. See ../beta2/HEIGHT_BOUND.md."""
     family, e, f, _, scale = row
     if family == "beta" and scale*(f*f-e*e) < f*f:
+        return "reject"
+
+
+def beta_border(row):
+    """Exclude floor(2b/f)=f. See ../beta2/EXACT_HEIGHT.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and f*f <= 2*(f*f-e*e) < f*(f+1):
+        return "reject"
+
+
+def beta_descent(row):
+    """Rational exclusions proved in ../beta2/DESCENT.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and 50000*e >= 33547*f:
         return "reject"
 
 
@@ -192,7 +206,8 @@ BASE_STAGES = (
 APEX_STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
 STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
                         ("Double 5", double_five), ("Beta walk", beta_walk),
-                        ("Beta height", beta_height))
+                        ("Beta height", beta_height), ("Beta border", beta_border),
+                        ("Beta descent", beta_descent))
 
 
 def census(X, norm_rows, decision):

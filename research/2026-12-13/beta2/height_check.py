@@ -60,6 +60,29 @@ def inventories(top):
     return pairs
 
 
+def border_check(top):
+    # Row counts when the known grid is removed. AXIS_GRID, Section 3.
+    for f in range(2, top+1):
+        positive = [f-i for i in range(f)]
+        negative = [f-i-1 for i in range(f)]
+        assert sum(positive)+sum(negative) == f*f
+        for i in range(f):
+            assert positive[i]-negative[i] == 1
+            assert (positive[i]-negative[i-1]) % f == 0
+        for e in range(1, f):
+            if gcd(e, f) != 1:
+                continue
+            a, b, c = e*f, f*f-e*e, f*f
+            if 2*b//f == f:
+                assert e*e+e*f > f*f and 2*e*e < f*f
+                assert 0 < 2*f*b-f*c < c < 2*min(a, b)
+                assert f-e >= 2 or (e, f) == (2, 3)
+                assert 2*f*b-f*c not in (a, b)
+            if 2*e > f and 2*e*e < f*f:
+                assert (4*(3*c-e*e)-c)//(2*b) <= 8
+                assert 16*b+2*c > 4*(3*c-e*e)
+
+
 def scale_bounds(top):
     pairs = 0
     for f in range(2, top+1):
@@ -84,5 +107,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
     angle_checks()
+    border_check(750)
     print(f"Angle checks passed. Mixed inventories checked for {inventories(24)} pairs.")
     print(f"Scale bounds through f=1500 passed. {scale_bounds(1500)} pairs above 1/sqrt(2).")
