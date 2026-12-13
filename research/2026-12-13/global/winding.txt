@@ -1,0 +1,12 @@
+Area and parity trees, costs through 9 and 16, checked.
+Two hands and descendant jump formulas checked for u through 74.
+Forward and inverse enumeration agree on all 13119 affected integers.
+Double 3: 8629 rows at 8295 counts, 4212 lose their last row.
+  First ten: [855, 1512, 1827, 2835, 3483, 3861, 4059, 4104, 4257, 5031]
+  SHA-256, increasing decimal with LF: c702c8a2d93c6fc9b7f3ad0914697722eb8445e7b080f8267c94654ca7fa065b
+Double 4: 5318 rows at 4948 counts, 2236 lose their last row.
+  First ten: [816, 912, 1840, 2480, 2688, 3248, 4144, 4368, 4592, 4816]
+  SHA-256, increasing decimal with LF: 7671448154f3a4d38d15315dabf5d115203152551f6ec88e455ba6c3034a4d5b
+Beta walk: 96 rows at 96 counts, 56 lose their last row.
+  First ten: [1196, 4268, 8156, 8684, 11784, 13964, 17832, 21324, 22172, 23036]
+  SHA-256, increasing decimal with LF: f93e11333ee9e96bdb9a2fc32fc7b43e8bb98c03ad5ee0ef9298f32d63ec3838

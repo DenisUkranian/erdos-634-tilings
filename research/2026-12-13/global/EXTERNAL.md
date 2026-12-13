@@ -28,7 +28,7 @@ $$
 
 When $e=1$, [Bonfioli, Corollary 1.7(b)][half] excludes $2M\le f$. For $e\ge2$, Corollary 1.9(b) excludes $2Me<f$, and Bonfioli's [band theorem][band] excludes $f\le2Me<f+e$. This gives the stated inequality. It is strict for $e\ge2$ by coprimality.
 
-Consequently at $M=2$ and $f>3$ the only remaining range is $f/3<e<f$. The sufficient construction requiring $(M-1)(f-e)\ge f$ cannot apply at this scale. [Proposition 7.2][two] settles the pairs with $f\le4$. The census combines this band with the [apex bound](../beta2/BAND.md), $M(f^2-e^2)\ge f(e+1)$. It omits the small-case table. Even excluding the full remaining range for $T_2$ would require checking the other rows and representations before excluding an integer.
+Consequently at $M=2$ and $f>3$ the only remaining range is $f/3<e<f$. The sufficient construction requiring $(M-1)(f-e)\ge f$ cannot apply at this scale. [Proposition 7.2][two] settles the pairs with $f\le4$. The census combines this band with the [apex bound](../beta2/BAND.md), $M(f^2-e^2)\ge f(e+1)$. The [long-run refinement](../beta2/LONG_RUN.md) also requires $2(f^2-e^2)\ge f(e+3)$ at scale two for $2e^2>f^2$. The census omits the small-case table. Even excluding the full remaining range for $T_2$ would require checking the other rows and representations before excluding an integer.
 
 ## A single threshold for two different tile families
 
@@ -63,18 +63,24 @@ Since $L\ge n$, every feasible theta scale satisfies the hypothesis $e\le dt$ of
 
 When $e<f<2e$, Bonfioli's [Theorem F][F] excludes $(t-1)d<e$ for $\Omega_t$, including $t=1$. His [strip construction][strip] extends any feasible double-angle tiling by one scale because $t\ge n+1$. Thus its set is empty or a terminal interval starting at or above $k$. Taking the union gives the result, without deciding whether the double-angle row ever occurs for that pair. The strip is a written proof for general parameters. Its special Lean instance at $(2,3)$ alone would not suffice.
 
+**Further manuscript bounds.** The [scale-three obstruction](DOUBLE_THREE.md) and [scale-four refinement](DOUBLE_FOUR.md) raise the lower bound for the union when $e<f<2e$ to
+$$
+h\ge\max\{k,4+\mathbf1_{3f<5e}\}.
+$$
+Indeed $k\ge3$ and the theta inequality $tu\ge vk$ with $(u,v)=(e,f)$ rules out $t\le4$ throughout this interval. Otherwise $f/e\le4/3$ would imply $k\ge4$, again impossible.
+
 **Eliminating the choice of parameters.** For a fixed coefficient $b$, enumerate the finitely many factorizations $b=dr$ with $0<d<r$, $d\equiv r\pmod2$. Keep those with $e=(r-d)/2$, $f=(r+d)/2$ coprime. If the list is nonempty, the minimum of the corresponding $h$ values gives a single threshold for this coefficient. One can test the disjunction of all listed realizations by binary search between the least lower and least upper bounds, given exact fixed-instance decisions. This eliminates the need for any existence test at unbounded double-angle scales. It gives no closed formula for the unknown first scale. When deciding $N$, all representations $N=bt^2$ and all other families still matter.
 
 **Large prime factors.** If $p$ divides $N$ exactly once, then $p$ divides $b$. Put $r=f+e$. Both rows require $r/d=2f/d-1\le2t-1$. In the double-angle row $d<f/2$, so $k\ge3$. In the theta row $te\ge fk$ implies $k\le t-1$. Equality would imply $f\ge td$ while $f\le(t-1)d$. Thus $k\le t-2$, giving $t\ge4$ and $r/d\le2t-5$. As $p\le r$ and $rd=N/t^2$, the bounds give
 
 $$
-p^2\le \frac{2t-1}{t^2}N\le\frac{5N}{9}
+p^2\le \frac{9N}{25}
 \quad\text{for the union},\qquad
 p^2\le\frac{2t-5}{t^2}N\le\frac{N}{5}
 \quad\text{for theta alone}.
 $$
 
-The first fraction decreases for $t\ge3$ and the last inequality follows from $(t-5)^2\ge0$. These restrictions are specific to the two rows.
+For double-angle at $t=4$, the scale-four bound gives $r/d\le4$ and hence $p^2\le N/4$. For $t\ge5$ the bound $(2t-1)/t^2$ decreases from $9/25$. The last inequality follows from $(t-5)^2\ge0$. These restrictions are specific to the two rows.
 
 ## Source boundaries
 

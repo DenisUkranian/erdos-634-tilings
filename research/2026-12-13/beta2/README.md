@@ -25,7 +25,9 @@ f\ge5,\qquad \frac f3<e\le \left\lfloor\frac{\sqrt{17f^2-8f}-f}{4}\right\rfloor,
 $$
 In particular all ratios above $(\sqrt{17}-1)/4\approx0.780776$ are excluded. The [consecutive case](D_ONE.md) also has a separate short proof. The general scale-two question remains open.
 
+* [A single long run](LONG_RUN.md) is forced if $2e^2>f^2$. It gives $2(f^2-e^2)\ge f(e+3)$ in this sector, removing [56 further counts](../global/winding.txt). The proof includes a [long turn](LONG_TURN.md). The [full second run](SECOND_TURN.md) also handles any length of the first run.
 * [Both leg words](MIRROR_FULL.md) have forced initial runs of length $f$. Either the leg starts with $C_1^f$ and contains no $b$, or its entire word is $B_1^f A_1^{e-j} C_1^f A_2^j$ for $0\le j\le e$.
+* A leg starting with $c$ uses [only $C_1$ and $A_2$](C_WORD.md). A first switch at index $f$ forces [a triangular grid on that leg](EXACT_RUN.md).
 * [Above $1/\sqrt2$](BOTH_C.md) both legs must start with $C_1^f$. The forced triangular block must then occur at the apex.
 * [Every tiling in the band contains a standard triangular grid of $f^2$ tiles](CORNER_BLOCK.md). After reflection there are at most $e+2$ positions. A shift also forces $2ej$ tiles in a parallelogram. The reduction uses the [foot](CORNER.md), [seam](SEAM.md), [apex](APEX.md) and [corner-run alternative](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_primes_and_N200_v1.tex#L1336-L1349).
 
@@ -39,7 +41,7 @@ A negative decision for one tile and target need not exclude the integer. The [c
 | Apex bound, scale two | 7,627 | 7,294 | 3,833 |
 | Apex bound, all scales | 12,715 | 12,353 | 5,736 |
 
-The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. Subject to the stated inputs, the residual decreases from 54,145 to 48,409. Some counts were already known by other methods.
+The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 41,905. Some counts were already known by other methods.
 
 For the separate comparison by denominator, $4\le f\le2000$, the consecutive result excludes 1,997 pairs at scale two and the apex bound excludes 267,001. The [growth rates](SCALES.md) are linear and quadratic, respectively.
 

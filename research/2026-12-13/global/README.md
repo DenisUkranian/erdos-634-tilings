@@ -8,6 +8,8 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
+* [Double-angle scale three](DOUBLE_THREE.md) is impossible. At [scale four](DOUBLE_FOUR.md) a tiling requires $3f\ge5e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. Among the counts reached by the earlier filter, 4,212 and 2,236 respectively lose their last representation. A [long beta run](../beta2/LONG_RUN.md) removes 56 more.
+
 * [Across all square classes](NORM_COUNTS.md), at most $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ residual integers up to $X$ lie **outside two cases**. These are beta at scale two and the combined theta/double-angle test. The proof uses all representations of a real quadratic norm at the same count. It gives no exclusion for the exceptional integers.
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
 * [Fixed square classes](FIXED.md) give a sharper result for $N=dm^2$ with **fixed squarefree $d$**. Only finitely many F2 and F3 records escape the constructions. Across all thirteen rows an explicit divisor test disagrees with existence at most $O_{d,\varepsilon}(X^\varepsilon)$ times for $m\le X$, for each $\varepsilon>0$. The proof gives no effective last exception.
@@ -25,7 +27,7 @@ For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-
 | W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
 | Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f(e+1)$](../beta2/BAND.md), $2\le h<f$, outside the construction window |
 | Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
-| Double-angle | $b$, $f<2e$ | Included in the preceding threshold |
+| Double-angle | $b$, $f<2e$ | $h\ge4$, and $3f\ge5e$ for $h=4$ |
 | Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
 | Other scalene | $QP$ | [All scales constructed](../../../docs/two-piece-construction.md) |
 | E60 | $ab$ | Small scales |
@@ -51,7 +53,7 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 
 ## Measuring the remaining cases
 
-[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md). It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
+[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md), followed by the double-angle tests and the longer beta walk. It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
 
 | End of cumulative test | Constructed | Excluded | Undecided by this test |
 | --- | ---: | ---: | ---: |
@@ -61,12 +63,15 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | F2/F3 extensions | 256,928 | 687,957 | 55,115 |
 | Beta band | 256,928 | 688,927 | 54,145 |
 | Beta apex | 256,928 | 694,663 | 48,409 |
+| Double-angle scale 3 | 256,928 | 698,875 | 44,197 |
+| Double-angle scale 4 | 256,928 | 701,111 | 41,961 |
+| Beta long run | 256,928 | 701,167 | 41,905 |
 
 The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 38,834 of these residual integers. There are 8,751 with a beta representation at scale two and 30,083 with theta or double-angle. The sets are disjoint in this computation. The other 9,575 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 31,882 of these residual integers. There are 8,695 with a beta representation at scale two and 23,187 with theta or double-angle. The sets are disjoint in this computation. The other 10,023 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
-**Most useful next question.** Among the 48,409 residual counts, 14,132 have only beta left. For 8,735 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$ and $2(f^2-e^2)\ge f(e+1)$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+**Most useful next question.** Among the 41,905 residual counts, 14,227 have only beta left. For 8,679 of those, every surviving pair has $h=2$. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $f/3<e<f$, $f>4$ and $2(f^2-e^2)\ge f(e+1)$, strengthened to $2(f^2-e^2)\ge f(e+3)$ when $2e^2>f^2$. The W exclusion does not transfer to this target. For comparison, only 30 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
@@ -80,8 +85,9 @@ python3 -B group1_check.py
 python3 -B f2_check.py
 python3 -B cycles.py
 python3 -B census.py | diff -u census.txt -
+python3 -B winding_check.py | diff -u winding.txt -
 ```
 
 [criterion.py](criterion.py) reports a positive witness, an exclusion or a list of residual instances. The optional `--expand` flag uses the exhaustive pairing rule on the residual instances. Even tiny instances can exhaust practical resources. Interrupted expansions have no verdict. [cycles.py](cycles.py) tests direct expansion, a 322-face disk and an invalid rewiring. It does not implement the separator speedup or symbolic polynomial expansion.
 
-The parameter checkers test the explicit arithmetic and sample layouts. [census.py](census.py) cross-checks two enumeration directions through 4,096 and compares decisions with older finite datasets. These checks cannot certify the general mathematical arguments. The external Lean developments were not rebuilt for this note.
+[The count comparison](winding.txt) cross-checks all representations of the 13,119 affected integers by divisor inversion. Run the last command with `--list` and without the pipe to print the exclusions. The parameter checkers test the explicit arithmetic and sample layouts. [census.py](census.py) cross-checks two enumeration directions through 4,096 and compares decisions with older finite datasets. These checks cannot certify the general mathematical arguments. The external Lean developments were not rebuilt for this note.

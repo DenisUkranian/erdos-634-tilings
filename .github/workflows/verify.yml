@@ -30,6 +30,7 @@ jobs:
           python3 -B f2_check.py
           python3 -B cycles.py
           python3 -B census.py | diff -u census.txt -
+          python3 -B winding_check.py | diff -u winding.txt -
       - name: Check scale-two beta geometry and the count comparison
         working-directory: research/2026-12-13/beta2
         run: |

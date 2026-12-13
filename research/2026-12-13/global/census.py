@@ -144,6 +144,27 @@ def beta_apex(row):
         return "reject"
 
 
+def double_three(row):
+    """Double-angle winding obstruction. See DOUBLE_THREE.md."""
+    family, _, _, _, scale = row
+    if family == "double" and scale <= 3:
+        return "reject"
+
+
+def double_four(row):
+    """Double-angle scale four. See DOUBLE_FOUR.md."""
+    family, u, v, _, scale = row
+    if family == "double" and scale == 4 and 3*v < 5*u:
+        return "reject"
+
+
+def beta_walk(row):
+    """Refined walk in the upper beta sector. See ../beta2/LONG_RUN.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and 2*e*e > f*f and 2*(f*f-e*e) < f*(e+3):
+        return "reject"
+
+
 # Each stage adds a row test. Return 'yes', 'reject' or None. The first
 # decisive answer on one row persists. Different rows for N are alternatives.
 BASE_STAGES = (
@@ -154,7 +175,9 @@ BASE_STAGES = (
     ("F2/F3 small", small),
     ("Beta band", beta_band),
 )
-STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
+APEX_STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
+STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
+                        ("Beta walk", beta_walk))
 
 
 def census(X, norm_rows, decision):
@@ -279,7 +302,8 @@ def main():
     for n in only:
         rows = [r for r in decision.residual_shapes(n, decision.factors(n))
                 if r[0] == "beta" and not decision.realizes(r)
-                and boundary(r) is None and beta_band(r) is None and beta_apex(r) is None]
+                and boundary(r) is None and beta_band(r) is None and beta_apex(r) is None
+                and beta_walk(r) is None]
         if not rows:
             raise ValueError(("no beta survivor", n))
         if all(r[-1] == 2 for r in rows):
@@ -293,7 +317,8 @@ def main():
         for e in range((f+2)//3, f):
             n = 4*(3*f*f-e*e)
             if (n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"]
-                    and not last[n] & YES and beta_apex(("beta", e, f, 0, 2)) is None):
+                    and not last[n] & YES and beta_apex(("beta", e, f, 0, 2)) is None
+                    and beta_walk(("beta", e, f, 0, 2)) is None):
                 beta_two.add(n)
     if pure_two > len(beta_two):
         raise ValueError("scale-two count mismatch")

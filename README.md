@@ -4,17 +4,23 @@
 
 [Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
 
+## Double-angle triangles
+
+[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR.md) · [Independent count comparison](research/2026-12-13/global/winding.txt)
+
+For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. The manuscript rules out $m=3$ and proves $3v\ge5u$ is necessary at $m=4$. These two tests remove the last pending representation for 6,448 integers through one million. The general geometric proofs have no Lean verification.
+
 ## Beta triangles at every scale
 
 [**Results**](research/2026-12-13/beta2/README.md) · [Apex proof](research/2026-12-13/beta2/BAND.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md) · [Count comparison](research/2026-12-13/beta2/band.txt)
 
-The manuscript proves the necessary inequality $M(f^2-e^2)\ge f(e+1)$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible beta scale. At scale two it excludes every ratio $e/f>(\sqrt{17}-1)/4$. The full classification remains open. The general proof has no Lean verification.
+The manuscript proves the necessary inequality $M(f^2-e^2)\ge f(e+1)$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible beta scale. At scale two it excludes every ratio $e/f>(\sqrt{17}-1)/4$. The [long-run argument](research/2026-12-13/beta2/LONG_RUN.md) strengthens the bound to $2(f^2-e^2)\ge f(e+3)$ if $M=2$ and $2e^2>f^2$. The full classification remains open. The general proof has no Lean verification.
 
 ## All thirteen families
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 38,834 of the 48,409 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 31,882 of the 41,905 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 
