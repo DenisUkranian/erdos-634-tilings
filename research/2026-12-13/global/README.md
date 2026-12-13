@@ -8,6 +8,9 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
+* [Infinitely many tile shapes](INFINITE.md) occur exactly for squares and twice squares. At all other counts at most $O(N^3)$ shapes occur. The proof obtains seven angular relations at rank one and a bounded list at rank two. [Exact table check](angle_catalog.py).
+* [Whole sides](SHAPES.md) reduce each map to at most two side equations and two angle equations. A [weighted cycle separator](SEPARATOR.md) gives a theoretical $2^{O(\sqrt N)}$ decision bound for the original problem without a shape classification input. [Map controls](banks.py) · [Shape extraction](forms.py).
+
 * [Scale five](DOUBLE_FIVE_CUT.md) now requires $2f\ge3e$ in both isosceles rows. The [isolated divisor theorem](ISOLATED.md) shows that this eliminates the last representation for a set of integers of the same order of growth as the entire previous residual set.
 * [Fourth term for the census](GAPS.md) computes the leading correction for the accepted counts, identifies the contribution of W at scale three, and counts the integers excluded at the quartic step. The [check](gap_check.py) certifies the numerical gap comparisons and reproduces the finite counts through one million.
 * [W at scale three](W_REMAINDER.md) excludes every filling of the remainder after the first two pieces, in arbitrary directions, for $1/2<e/f<2/3$. Any successful tiling in this range must change the initial decomposition.
@@ -27,7 +30,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
 * [Fixed square classes](FIXED.md) give a sharper result for $N=dm^2$ with **fixed squarefree $d$**. Only finitely many F2 and F3 records escape the constructions. Across all thirteen rows an explicit divisor test disagrees with existence at most $O_{d,\varepsilon}(X^\varepsilon)$ times for $m\le X$, for each $\varepsilon>0$. The proof gives no effective last exception.
 * [Group 1](GROUP1.md) gives unit extension for alpha, a split-prime bound for W and beta, and an exact criterion covering an infinite sector of integers. [Thresholds and external inputs](EXTERNAL.md) leave at most one scale per W tile and one threshold per coefficient for the union of theta and double-angle.
-* [Local test](LOCAL.md) gives an exact arithmetic decision procedure for any instance. It has a theoretical bound of $2^{O(\sqrt N\log(N+1))}$ times a polynomial in input bit length, with $N$ measured by value. [An equivalent coefficient formula](POLYNOMIAL.md) uses only finite arithmetic operations. Decidability for individual counts was already known. Neither method gives practical small-scale thresholds.
+* The earlier [local test](LOCAL.md) gives an exact arithmetic decision procedure for any instance. It has a theoretical bound of $2^{O(\sqrt N\log(N+1))}$ times a polynomial in input bit length, with $N$ measured by value. [An equivalent coefficient formula](POLYNOMIAL.md) uses only finite arithmetic operations. Decidability for individual counts was already known. Neither method gives practical small-scale thresholds.
 
 ## The reduction for every count
 

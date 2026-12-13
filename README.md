@@ -4,6 +4,10 @@
 
 [Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
 
+## How many shapes can one count admit?
+
+[Infinitely many shapes](research/2026-12-13/global/INFINITE.md) occur exactly for squares and twice squares. For every other count there are at most $O(N^3)$ possible tile shapes up to similarity. Each [map of whole sides](research/2026-12-13/global/SHAPES.md) needs at most two side equations and two angle equations. A [separator argument](research/2026-12-13/global/SEPARATOR.md) gives a theoretical decision bound of $2^{O(\sqrt N)}$ without a prior shape classification. These manuscript results leave the general existence question open.
+
 ## Beta triangles at every scale
 
 [**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
