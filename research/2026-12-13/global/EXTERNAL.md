@@ -18,6 +18,8 @@ In every case the scale set is exactly $M\ge M_W$. The only possible question in
 
 **Boundary of the inference.** The isosceles target with base angles $\beta$ has count $(3f^2-e^2)M^2$. The same sufficient inequalities give a construction there, and I1 excludes $2Me<f$. The W-gap theorem is specific to W. It supplies no converse for the isosceles target. The [two remaining edge inventories at the W scale $k$][words] are necessary conditions.
 
+[An exact filling test](W_NOTCH.md) shows why the undecided scale cannot be reached by retaining the first cut and rearranging the rest of the W construction with the same two directions for the remaining tiles' $a,c$ edges as specified there. The unrestricted case remains open.
+
 ## A necessary band for beta
 
 Let $T_M(e,f)$ have legs $Mf^3$ and base $Me(3f^2-e^2)$, with tile $\tau$. Every tiling at $M\ge2$ satisfies

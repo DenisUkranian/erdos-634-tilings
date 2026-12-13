@@ -49,6 +49,8 @@ $$
 $$
 A classification of W at scale three would decide $V$ on $U$. Formula (1) bounds the unknown correction in (3), without giving it a positive lower bound.
 
+[A restriction at scale three](W_NOTCH.md) rules out one class of W constructions throughout the undecided range. It does not determine $V$.
+
 ## 1. Angles and prime measures
 
 Use the norm-Euclidean rings $\mathbb Z[\sqrt D]$ for $D=2,3$, as in [the norm count](NORM_COUNTS.md). Set $R=2\operatorname{artanh}(1/\sqrt D)$ and use the additive angle

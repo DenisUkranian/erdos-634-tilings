@@ -7,8 +7,8 @@
       "sha256": "d0f55e5c1ad211d6b3afedab5c688c4a0c7d78b6be550510b1faaf6bf29bef9e"
     },
     ".github/workflows/verify.yml": {
-      "bytes": 2905,
-      "sha256": "fa78e3bbe84731fedcafe67934814552d40b8a7bbd6ce07bd6e604afbf7d4285"
+      "bytes": 2943,
+      "sha256": "960a377a02e84ce09b887aa52a1cf9460b7877523c4efb93a99cb5921407a6b2"
     },
     ".gitignore": {
       "bytes": 168,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 9254,
-      "sha256": "6d7d67f3a2467fc73bc8ca4245d9acd0af64eb5506ab2903e121c611549e5455"
+      "bytes": 9428,
+      "sha256": "16e5a642de6d573f3d1218fbd7c5e5c126fc54ebd05279bff6d295535b61ba8f"
     },
     "research/2026-12-13/beta2/APEX.md": {
       "bytes": 14370,
@@ -6959,8 +6959,8 @@
       "sha256": "fdb9f820182a7c5092f5ce765f838257d60ac8c708572f908387dd36520fa67a"
     },
     "research/2026-12-13/global/EXTERNAL.md": {
-      "bytes": 10817,
-      "sha256": "0fe28159820ea587035d1392b738fc81866dde77deaa605d26807106f09c8470"
+      "bytes": 11098,
+      "sha256": "9af70b76d44ca9c827acc4e71de3800f939d21fdfdd36a4f803bb875a2aeac9d"
     },
     "research/2026-12-13/global/F2.md": {
       "bytes": 10866,
@@ -6971,8 +6971,8 @@
       "sha256": "8b16a27bba01604d22c63a63feacdf359a226d1aa73461f660af6f86831f740c"
     },
     "research/2026-12-13/global/GAPS.md": {
-      "bytes": 22618,
-      "sha256": "635b09a55f67a01fc53285c382aa1feeeb7b9456ed33c6ae91f12e2e2a1ecbea"
+      "bytes": 22760,
+      "sha256": "1d6efd686cff7299da595e546afe14c32717089140f7411b6bd96a0b600d3a06"
     },
     "research/2026-12-13/global/GROUP1.md": {
       "bytes": 10140,
@@ -6995,8 +6995,8 @@
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 15254,
-      "sha256": "cfa93a64dfc5cacfe9c7b6330d11b31eff40ade79611ca776d00af81681758ba"
+      "bytes": 15578,
+      "sha256": "343b468705889579174acdf07ebcd0171be883316172b1b8427953152082cf60"
     },
     "research/2026-12-13/global/SPECTRUM.md": {
       "bytes": 12240,
@@ -7009,6 +7009,10 @@
     "research/2026-12-13/global/THETA_LEAF.md": {
       "bytes": 10725,
       "sha256": "a1b112648ccef79387f4759a4f418d093fa2ba6cc1b6a74c906153e0d19dd133"
+    },
+    "research/2026-12-13/global/W_NOTCH.md": {
+      "bytes": 7026,
+      "sha256": "951e929f2d663d980646b4e9c939aec2fcdcd430a7435556784a6679a14e9892"
     },
     "research/2026-12-13/global/alpha_counts.py": {
       "bytes": 1859,
@@ -7065,6 +7069,10 @@
     "research/2026-12-13/global/theta_frame.py": {
       "bytes": 3190,
       "sha256": "766c247327c089cb9d33fb7f9fb99e913cd7060e889e9173ff62cd6d459b68a1"
+    },
+    "research/2026-12-13/global/w_notch_check.py": {
+      "bytes": 2596,
+      "sha256": "a527c192afd7ec63360e1947f6fc5d39e73cdd3544b58de2f092b0ec04d9fa49"
     },
     "research/2026-12-13/global/winding.txt": {
       "bytes": 2137,
