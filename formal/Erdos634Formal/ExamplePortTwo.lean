@@ -13,7 +13,7 @@ The Lean kernel checks that:
   without duplicates and have the claimed successor relation;
 * all cycles of D have uniform start/end port type;
 * there are exactly three polygon cycles and eight dual cycles,
-  giving 3+8 = 2·2+4.
+  with four side cycles and four vertex cycles, so s+v=8=2·2+4.
 
 The geometric interpretation (and the angle, bank length and cap tests)
 remains a separate task. This is only an EXACT FINITE COMBINATORIAL
