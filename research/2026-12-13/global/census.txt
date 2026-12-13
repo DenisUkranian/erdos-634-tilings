@@ -17,26 +17,27 @@ Beta height            256928    704764     38308
 Beta border            256928    704802     38270
 Beta descent           256928    705430     37642
 Beta margin            256928    705456     37616
+Theta frame            258385    705456     36159
 Final residual by family. Present counts can overlap.
 Family                Present      Sole
-W                        2488      2269
+W                        2487      2269
 beta                    12363     12067
-theta                   18338      2724
-double                  18154      2507
-alpha                     435       401
+theta                   16979      2477
+double                  17045      2507
+alpha                     333       306
 Paliy                       0         0
-equilateral60             881         0
-equilateral120            754       408
-F1                        881         0
-iso120                    751       585
+equilateral60             844         0
+equilateral120            712       408
+F1                        844         0
+iso120                    750       585
 F2                         30        29
 F3                         24        22
-F4                        204       154
+F4                        199       154
 Beta only, exclusively scale 2: 6748, including 5969 with one pair
-Beta at scale 2: 6763, theta or double: 20944, both: 0
-Union: 27707, outside both: 9909
+Beta at scale 2: 6763, theta or double: 19584, both: 0
+Union: 26347, outside both: 9812
 First residuals: 15 21 33 56 60 70 105 120 132 135 154 161
-SHA-256 of increasing residuals, decimal with LF per entry: 1bf11d907c4223b8f3f02b2893e14da21098cf5a95d78fd7bbd63fe902769fc4
+SHA-256 of increasing residuals, decimal with LF per entry: 0c105e4c4f69ce8056fabe4745ee51833e9e65e4583d29bdf8f0a7c5acfa3cb5
 Forward rows match divisor inversion through 4096
 Small census controls: 279 compared, 264 decided, no conflicts
 Semiprime controls: 210010 compared, 210007 decided, 25 unlabelled, no conflicts

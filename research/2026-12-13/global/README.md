@@ -10,6 +10,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 * [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. At [scale five](DOUBLE_FIVE_BAND.md) a tiling requires $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md) and its [explicit margin](../beta2/MARGIN.md), remove another 2,241 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
 
+* The [first scale in Bonfioli’s theta band construction](THETA_FRAME.md) is given by a closed formula. For $f>e^2$ at most one theta scale is undecided for each coprime pair. The test also applies to alpha and adds 1,457 positive counts to the census.
 * Every tiling in the [first six families](DIRECTIONS.md) has edge exponent span at most $3(\lfloor N/(2b)\rfloor+E)$, with $E\le2$ determined by the exterior. At beta scale two the span is at most 33. In the [seven norm families](NORM_DIRECTIONS.md) a single cell can escape the minimum cost of $2c$ tiles. The full height span is at most $2+\lfloor N/(2c)\rfloor+\lfloor N/c^2\rfloor$. These bounds restrict possible tilings. The census below does not count extra exclusions for them.
 * [Across all square classes](NORM_COUNTS.md), at most $O_\varepsilon(X/(\log X)^{1-\varepsilon})$ residual integers up to $X$ lie **outside two cases**. These are beta at scale two and the combined theta/double-angle test. The proof uses all representations of a real quadratic norm at the same count. It gives no exclusion for the exceptional integers.
 * [F2 and F3](F2.md) admit **every integral scale $h\ge3$**, independently of the tile. At $h=2$ only one progression lies outside the construction. At $h=1$ we transfer the earlier F2 staircase to both F3 orientations. Together the constructions miss at most $O(X^{3/8})$ parameter records with count at most $X$ in these rows.
@@ -54,7 +55,7 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 
 ## Measuring the remaining cases
 
-[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md), followed by the double-angle tests and successive refinements of the beta walk. It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
+[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md), followed by the double-angle tests and successive refinements of the beta walk. The last step applies the [optimized theta construction](THETA_FRAME.md). It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
 
 | End of cumulative test | Constructed | Excluded | Undecided by this test |
 | --- | ---: | ---: | ---: |
@@ -72,20 +73,23 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Beta border | 256,928 | 704,802 | 38,270 |
 | Beta descent | 256,928 | 705,430 | 37,642 |
 | Beta margin | 256,928 | 705,456 | 37,616 |
+| Theta and alpha construction | 258,385 | 705,456 | 36,159 |
 
 The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-From the beta apex stage to the final row, the unresolved list falls by 10,793 out of 48,409. This change is relative to the rules in the table.
+From the beta apex stage to the final row, the unresolved list falls by 12,250 out of 48,409. This change is relative to the rules in the table.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 27,707 of these residual integers. There are 6,763 with a beta representation at scale two and 20,944 with theta or double-angle. The sets are disjoint in this computation. The other 9,909 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 26,347 of these residual integers. There are 6,763 with a beta representation at scale two and 19,584 with theta or double-angle. The sets are disjoint in this computation. The other 9,812 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
-**Most useful next question.** Among the 37,616 residual counts, 12,067 have only beta left. For 6,748 of those, every surviving pair has $h=2$. Of those counts, 5,969 have a single surviving pair. Both counts use all the row filters, including the border, descent and margin tests. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [direction estimates](../beta2/MARGIN.md) further restrict this question to $50000e+11250<33547f$. Above $2/3$ there are [only two possible initial word forms](../beta2/RUN_COUNTS.md). The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+**Most useful next question.** Among the 36,159 residual counts, 12,067 have only beta left. For 6,748 of those, every surviving pair has $h=2$. Of those counts, 5,969 have a single surviving pair. Both counts use all the row filters, including the border, descent and margin tests. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [direction estimates](../beta2/MARGIN.md) further restrict this question to $50000e+11250<33547f$. Above $2/3$ there are [only two possible initial word forms](../beta2/RUN_COUNTS.md). The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
 Use Python 3.10 or later with assertions enabled. Run from this directory.
 
 ```sh
+python3 -B theta_frame.py
+python3 -B criterion.py 6720
 python3 -B criterion.py 11662
 python3 -B criterion.py 3431
 python3 -B criterion.py --check

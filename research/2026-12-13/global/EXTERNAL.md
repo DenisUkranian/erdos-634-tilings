@@ -63,6 +63,8 @@ Since $L\ge n$, every feasible theta scale satisfies the hypothesis $e\le dt$ of
 
 When $e<f<2e$, Bonfioli's [Theorem F][F] excludes $(t-1)d<e$ for $\Omega_t$, including $t=1$. His [strip construction][strip] extends any feasible double-angle tiling by one scale because $t\ge n+1$. Thus its set is empty or a terminal interval starting at or above $k$. Taking the union gives the result, without deciding whether the double-angle row ever occurs for that pair. The strip is a written proof for general parameters. Its special Lean instance at $(2,3)$ alone would not suffice.
 
+**A second upper bound.** The [optimized band construction](THETA_FRAME.md) gives $h_\Theta\le\min\{U,B(e,f)\}$. Its arithmetic criterion is exact for that construction.
+
 **Further manuscript bounds.** The [scale-three obstruction](DOUBLE_THREE.md), [scale-four refinement](DOUBLE_FOUR_FINISH.md) and [scale-five estimate](DOUBLE_FIVE_BAND.md) raise the lower bound for the union when $e<f<2e$ to
 $$
 h\ge\max\{k,5+\mathbf1_{5f<7e}\}.

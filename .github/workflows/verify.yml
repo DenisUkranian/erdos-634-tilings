@@ -25,6 +25,7 @@ jobs:
         working-directory: research/2026-12-13/global
         run: |
           set -euo pipefail
+          python3 -B theta_frame.py
           python3 -B criterion.py --check
           python3 -B group1_check.py
           python3 -B f2_check.py

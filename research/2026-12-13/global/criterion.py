@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 import census
+import theta_frame
 import cycles
 
 RESEARCH = Path(__file__).resolve().parents[2]
@@ -44,7 +45,12 @@ def test(n, expand=False):
         for name, rule in census.STAGES:
             outcome = rule(shape) if rule else ("yes" if decision.realizes(shape) else None)
             if outcome == "yes":
-                return dict(n=n, status="YES", stage=name, witness=asdict(obj))
+                result = dict(n=n, status="YES", stage=name, witness=asdict(obj))
+                if rule is theta_frame.construction:
+                    family, e, f, _, t = shape
+                    scale = t if family == "theta" else t*f
+                    result["theta_band_parameters"] = theta_frame.certificate(e, f, scale)
+                return result
             if outcome == "reject":
                 break
         else:
@@ -67,12 +73,12 @@ def controls():
         actual = test(n)["status"]
         if actual != census.status(tables[-1][n]).upper():
             raise ValueError((n, actual, tables[-1][n]))
-    for n, expected in [(238, "NO"), (11662, "YES"), (49742, "NO"),
+    for n, expected in [(2695, "YES"), (238, "NO"), (11662, "YES"), (49742, "NO"),
                         (68588, "NO"), (180584, "YES"), (90156, "RESIDUAL"),
                         (3431, "RESIDUAL"), (5063, "RESIDUAL")]:
         if test(n)["status"] != expected:
             raise ValueError((n, expected))
-    print(f"Single-count test agrees through {end}. Eight additional controls passed.")
+    print(f"Single-count test agrees through {end}. Nine additional controls passed.")
 
 
 if __name__ == "__main__":

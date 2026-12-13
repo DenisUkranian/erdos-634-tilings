@@ -45,7 +45,7 @@ A negative decision for one tile and target need not exclude the integer. The [c
 | Apex bound, scale two | 7,627 | 7,294 | 3,833 |
 | Apex bound, all scales | 12,715 | 12,353 | 5,736 |
 
-The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 37,616. Some counts were already known by other methods.
+The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 36,159. Some counts were already known by other methods.
 
 For the separate comparison by denominator, $4\le f\le2000$, the consecutive result excludes 1,997 pairs at scale two and the apex bound excludes 267,001. The [growth rates](SCALES.md) are linear and quadratic, respectively.
 

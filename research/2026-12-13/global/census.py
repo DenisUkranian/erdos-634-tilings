@@ -17,6 +17,8 @@ from math import gcd, isqrt
 from pathlib import Path
 import sys
 
+import theta_frame
+
 
 FAMILIES = (
     "W", "beta", "theta", "double", "alpha", "Paliy",
@@ -211,10 +213,11 @@ BASE_STAGES = (
     ("Beta band", beta_band),
 )
 APEX_STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
-STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
+EXCLUSION_STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
                         ("Double 5", double_five), ("Beta walk", beta_walk),
                         ("Beta height", beta_height), ("Beta border", beta_border),
                         ("Beta descent", beta_descent), ("Beta margin", beta_margin))
+STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),)
 
 
 def census(X, norm_rows, decision):

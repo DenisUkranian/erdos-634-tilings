@@ -18,13 +18,17 @@ For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ 
 
 These results are manuscript proofs with reproducible arithmetic checks. Their geometric arguments have no Lean verification or external peer review.
 
+## Theta and alpha triangles
+
+[The first scale in Bonfioli’s band construction](research/2026-12-13/global/THETA_FRAME.md) has a closed formula. For coprime $1\le e<f$ with $f>e^2$, at most one scale remains undecided for the theta tile. The construction also applies to alpha. It adds 1,457 positive integers to the filters through one million, including previously published examples.
+
 ## All thirteen families
 
 [**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
 
 There are direction bounds for all thirteen rows. In the [first six](research/2026-12-13/global/DIRECTIONS.md) the exponent span is at most $3(\lfloor N/(2b)\rfloor+E)$ with $E\le2$. In the [other seven](research/2026-12-13/global/NORM_DIRECTIONS.md) every occupied cell except possibly one contains at least $2c$ tiles, even for composite $c$. These are necessary conditions.
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 27,707 of the 37,616 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 26,347 of the 36,159 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 

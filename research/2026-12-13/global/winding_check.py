@@ -100,7 +100,7 @@ def jump_checks():
 
 def effects(limit):
     """Enumerate affected pairs directly, then invert every affected count."""
-    rules = census.STAGES[len(census.APEX_STAGES):]
+    rules = census.EXCLUSION_STAGES[len(census.APEX_STAGES):]
     marked = {key: defaultdict(set) for key, _ in rules}
     # At m=3,4,5 retain the earlier necessary (m-1)d >= u. This gives
     # (2u+d)d >= (2m-1)u^2/(m-1)^2. The loose bound below is sufficient.
