@@ -61,17 +61,18 @@ theorem positive_iff_progression
       simp [generator, hflag]
     · have htail : H ≤ t := by omega
       let r : ℕ := t % H
-      let k : ℕ := t / H
       have hr : r < H := by
         exact Nat.mod_lt t hH
-      have hdecomp : t = r + H * k := by
-        dsimp [r, k]
+      have hdecomp : t = r + H * (t / H) := by
+        dsimp [r]
         exact (Nat.mod_add_div t H).symm
-      cases k with
+      cases hquot : t / H with
       | zero =>
+          rw [hquot] at hdecomp
           simp at hdecomp
           omega
       | succ k =>
+          rw [hquot] at hdecomp
           by_cases hr0 : r = 0
           · left
             refine ⟨k, ?_⟩

@@ -106,10 +106,8 @@ theorem evalWord_complement (b : ℕ) (hb : 0 < b)
               rw [hcomp]
               ring
         _ = b * b ^ rest.length := by
-              change evalWord b rest +
-                evalWord b (complementWord b rest) + 1 =
-                b ^ rest.length at heq
-              rw [heq]
+              simpa [complementWord] using
+                congrArg (fun z : ℕ => b * z) heq
         _ = b ^ rest.length * b := by ring
 
 end CriterionArithmetic
