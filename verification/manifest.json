@@ -503,8 +503,8 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 869,
-      "sha256": "9321e72cac9b680621b7685bcd64a63a022957f2b672a34ee855c06de7cc2a39"
+      "bytes": 1038,
+      "sha256": "dff71b0c5fe85a7a4ccf3a186998ba6fa55236ff5ecb49164f91e4109971c4e0"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
@@ -526,6 +526,10 @@
       "bytes": 2280,
       "sha256": "1306d6a6d47869457e161c054f7f1e330cef9fdddd6c023f96c8b9f4855ef5a7"
     },
+    "formal/Erdos634Formal/ClassificationAsActualGeometry.lean": {
+      "bytes": 1640,
+      "sha256": "4dc21bdc3afb3fe938971631e83fd256d683834f1aff62fd39ab5a9287250fb2"
+    },
     "formal/Erdos634Formal/ClassificationBridge.lean": {
       "bytes": 7962,
       "sha256": "d8f1bc27d7f1ed845b14f5276f0f81decc6ac3801c3a97c9fef2877f189bb525"
@@ -546,21 +550,33 @@
       "bytes": 3843,
       "sha256": "59257aa3f0cd57e3ea8260997b947e0ef733885b792e086e0a35cfca8567aebf"
     },
+    "formal/Erdos634Formal/GeometricTarget.lean": {
+      "bytes": 2874,
+      "sha256": "6c3b7c00f4dcf5ac901603e36b54745cd091110549fef9b2db43cb537b0607b1"
+    },
     "formal/Erdos634Formal/GridCertificates.lean": {
       "bytes": 3934,
       "sha256": "eaf1c8787c779b8e6b490e5c085e2e1f103d52c64db4fc8db908fbf39fc2cfd5"
+    },
+    "formal/Erdos634Formal/InteriorCoverage.lean": {
+      "bytes": 5807,
+      "sha256": "04e683d819991a5bb3aa30ec3cb673db05fa6b728294088fcdde9de6b1423164"
     },
     "formal/Erdos634Formal/NumericalSemigroupGeneration.lean": {
       "bytes": 4794,
       "sha256": "a92ee6b1c3756feda7da9603817f8b7394f11c4b99b32daab65a8e68c0802c09"
     },
     "formal/Erdos634Formal/PolynomialOverlap.lean": {
-      "bytes": 5620,
-      "sha256": "120e9bf2b980ac782217852f0c7bd2df99bdb7799b2db4286dafe42cf9a30bbc"
+      "bytes": 5656,
+      "sha256": "4818cd4ae56a84f2f3e069a6accd3546342f884e429bd70f2b462ec746b22b8c"
     },
     "formal/Erdos634Formal/PortEuler.lean": {
       "bytes": 1331,
       "sha256": "2a60aa7b87750884b5711ccf3f1e3c668582e141fbc739581b8a2772cfaca378"
+    },
+    "formal/Erdos634Formal/PortPermutations.lean": {
+      "bytes": 3406,
+      "sha256": "76bb918fc9f97afa1ff2dd1f8f8dd75dbe9b1dbb4856255d6b14191097643c1f"
     },
     "formal/Erdos634Formal/PrimitiveBases.lean": {
       "bytes": 3017,
@@ -591,8 +607,8 @@
       "sha256": "9b9da67a930f4f441ce8a9f37b21771a622b38905237887f8f2b71b16e989134"
     },
     "formal/Erdos634Formal/TwoTileGeometry.lean": {
-      "bytes": 3138,
-      "sha256": "6f6a70cec4de56cd2b2e159aa8d33c413d1b23222419c0d604f4e6f11df4a1f6"
+      "bytes": 4833,
+      "sha256": "aac52f136e62552942de30bb2951cba930c05ca14625cd5d84e508e68d00839d"
     },
     "formal/README.md": {
       "bytes": 7001,
