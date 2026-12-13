@@ -8,16 +8,17 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
+* [Scale five](DOUBLE_FIVE_CUT.md) now requires $2f\ge3e$ in both isosceles rows. The [isolated divisor theorem](ISOLATED.md) shows that this eliminates the last representation for a set of integers of the same order of growth as the entire previous residual set.
 * [Fourth term for the census](GAPS.md) computes the leading correction for the accepted counts, identifies the contribution of W at scale three, and counts the integers excluded at the quartic step. The [check](gap_check.py) certifies the numerical gap comparisons and reproduces the finite counts through one million.
 * [W at scale three](W_REMAINDER.md) excludes every filling of the remainder after the first two pieces, in arbitrary directions, for $1/2<e/f<2/3$. Any successful tiling in this range must change the initial decomposition.
 * [W after the first cut](W_NOTCH.md) gives an exact criterion when all remaining tiles use the same two directions for their $a,c$ edges. No rearrangement within this class reaches the undecided W scale for $e>f/2$ and $f-e\ge2$. The [checker](w_notch_check.py) compares 855 small covering problems and tests 115,835 cuts.
 * [Three-term spectrum](SPECTRUM.md) gives an asymptotic for the actual tile counts $N\equiv2\pmod4$, and for the counts accepted by the census over all integers. For the full spectrum it separates two unknown terms with an error $O_\varepsilon(X/(\log X)^{1-\varepsilon})$. The [constant check](spectrum_check.py) independently recovers the prime tests on 18,242 squarefree integers.
-* [The divisor test](DIVISOR.md) gives matching bounds for the number of integers left by these filters, uniformly in the scale through $X^{1/5}$. At scale five the [comparison](divisor_check.txt) finds 3,028 residual integers through one million, including 495 with an odd squarefree coefficient, both rows at one pair and no other surviving family.
+* [The divisor test](DIVISOR.md) gives matching bounds for the number of integers left by these filters, uniformly in the scale through $X^{1/5}$. At scale five the [comparison](divisor_check.txt) finds 2,534 residual integers through one million, including 495 with an odd squarefree coefficient, both rows at one pair and no other surviving family.
 * The [quartic bound](../beta2/QUARTIC.md) for beta at scale two forces $4e^4-11e^2f^2+4f^4>f(2f^2-e^2)$. It removes [208 additional counts](../beta2/quartic_check.txt) through one million and [a positive proportion](../beta2/FOUR_PRIME.md) of the counts $4p$ for prime $p$.
 * [Beta scale two requires $3e<2f$](../beta2/TWO_THIRDS.md). The proof separates two components along the apex walk and uses the [three-index lemma](../beta2/THREE_INDICES.md). The [first inner ray](../beta2/ONE_RUN.md) has at most two runs of $b$ through the $f$-th such edge for $e/f>(\sqrt5-1)/2$.
 * [An exact test for the notched region](BRICKS.md) allows parallelogram arrays in arbitrary orientations as well as the original triangles. [The complete parallelogram](CHART.md) always tiles in this frame when reflected triangles are also available. Removing the required corner is a separate question. [An exterior leaf estimate](THETA_LEAF.md) constrains theta tilings independently of the frame.
 
-* [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. At [scale five](DOUBLE_FIVE_BAND.md) a tiling requires $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md) and its [explicit margin](../beta2/MARGIN.md), remove another 2,241 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
+* [Double-angle scale three](DOUBLE_THREE.md) is impossible. [Scale four](DOUBLE_FOUR_FINISH.md) is also impossible. It uses [a second moment and a potential](DOUBLE_MOMENT.md) to exclude the remaining configurations. The [first two scale-five bounds](DOUBLE_FIVE_BAND.md) imply $5f\ge7e$. The proofs use cyclic labels for components of the tiling, an area bound and parity. [The budget check](check_five_band.py) reproduces the tables for scale five. Among the counts reached by the earlier filter, 4,212, 3,499 and 841 respectively lose their last representation. The [beta height bound](../beta2/HEIGHT_BOUND.md) and [border case](../beta2/EXACT_HEIGHT.md), together with [the signed descent](../beta2/DESCENT.md) and its [explicit margin](../beta2/MARGIN.md), remove another 2,241 across all scales, including 56 from the [earlier version](../beta2/LONG_RUN.md).
 
 * The [first scale in Bonfioli’s theta band construction](THETA_FRAME.md) is given by a closed formula. For $f>e^2$ at most one theta scale is undecided for each coprime pair. The test also applies to alpha and adds 1,457 positive counts to the census.
 * [Counting alpha triples](ALPHA_COUNTS.md) gives a three-term asymptotic for the parameter records missed by the notch and band constructions together. At scales $g\ge2$ there is a closed description of this exceptional range. [The checker](alpha_counts.py) tests the formula through $10^{12}$.
@@ -39,7 +40,7 @@ For the first six rows take coprime $0<e<f$, $b=f^2-e^2$, $Q=2f^2-e^2$, $P=3f^2-
 | W | $Q$ | At most $h=\lceil f/(f-e)\rceil$ for $2e>f$ and $f-e\ge2$ |
 | Beta | $P$ | $(2h-1)e\ge f$, [$hb\ge f^2$](../beta2/HEIGHT_BOUND.md), $2\le h<f$, outside the construction window, [quartic bound](../beta2/QUARTIC.md) at $h=2$ |
 | Theta | $b$ | First attainable scale for this coefficient, taking both rows together |
-| Double-angle | $b$, $f<2e$ | $h\ge5$, $5f\ge7e$ for $h=5$ |
+| Double-angle | $b$, $f<2e$ | $h\ge5$, $2f\ge3e$ for $h=5$ |
 | Alpha | $bQ$ | First attainable scale, bounded by the theta seed |
 | Other scalene | $QP$ | [All scales constructed](../../../docs/two-piece-construction.md) |
 | E60 | $ab$ | Small scales |
@@ -87,16 +88,17 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 | Beta split | 258,385 | 705,465 | 36,150 |
 | Beta two thirds | 258,385 | 705,512 | 36,103 |
 | Beta quartic | 258,385 | 705,720 | 35,895 |
+| Double-angle scale 5, refined | 258,385 | 706,128 | 35,487 |
 
 The beta split eliminates the last representation at 188828, 197256, 445772, 471756, 525932, 846332, 900104, 955532 and 993404. Each of 205868, 498476 and 881996 loses one representation and retains another. The two-thirds stage removes another 55 representations. Of their counts, 47 lose their last option and eight still have a different pair. The quartic step removes 263 parameter records at 263 distinct integers. Of these, 208 lose their last option and 55 retain an alternative.
 
 The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
-From the beta apex stage to the final row, the unresolved list falls by 12,514 out of 48,409. This change is relative to the rules in the table.
+From the beta apex stage to the final row, the unresolved list falls by 12,922 out of 48,409. This change is relative to the rules in the table.
 
-The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 26,083 of these residual integers. There are 6,499 with a beta representation at scale two and 19,584 with theta or double-angle. The sets are disjoint in this computation. The other 9,812 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
+The [two cases in the global estimate](NORM_COUNTS.md#4-what-remains-at-the-level-of-counts) cover 25,654 of these residual integers. There are 6,499 with a beta representation at scale two and 19,155 with theta or double-angle. The sets are disjoint in this computation. The other 9,833 remain relevant. The estimate concerns the absolute size of this last set as the cutoff grows.
 
-**Most useful next question.** Among the 35,895 residual counts, 11,803 have only beta left. For 6,484 of those, every surviving pair has $h=2$. Of those counts, 5,771 have a single surviving pair. Both counts use all the row filters, including the quartic bound. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [quartic proof](../beta2/QUARTIC.md) further restricts this question to $e/f<0.656713$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
+**Most useful next question.** Among the 35,487 residual counts, 11,812 have only beta left. For 6,484 of those, every surviving pair has $h=2$. Of those counts, 5,771 have a single surviving pair. Both counts use all the row filters, including the quartic bound. Determine exactly when the isosceles triangle with legs $2f^3$ and base $2e(3f^2-e^2)$ can be tiled by $(ef,f^2-e^2,f^2)$ for coprime $3e>f$, $2e^2<f(f-1)$ and $f>4$. The [quartic proof](../beta2/QUARTIC.md) further restricts this question to $e/f<0.656713$. The W exclusion does not transfer to this target. For comparison, only 29 residual integers have F2 alone. The scale-two beta problem forms part of [Bonfioli's earlier question](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v6_main.tex#L563-L592).
 
 ## Reproduce
 
@@ -116,6 +118,7 @@ python3 -B census.py | diff -u census.txt -
 python3 -B winding_check.py | diff -u winding.txt -
 python3 -B check_potential.py
 python3 -B check_five_band.py
+python3 -B check_five_cut.py
 ```
 
 [criterion.py](criterion.py) reports a positive witness, an exclusion or a list of residual instances. The optional `--expand` flag uses the exhaustive pairing rule on the residual instances. Even tiny instances can exhaust practical resources. Interrupted expansions have no verdict. [cycles.py](cycles.py) tests direct expansion, a 322-face disk and an invalid rewiring. It does not implement the separator speedup or symbolic polynomial expansion.

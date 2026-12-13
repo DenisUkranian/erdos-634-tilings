@@ -85,8 +85,9 @@ def ledger():
 
 def changes(limit=1_000_000):
     views, _, _ = census.census(limit, norm_rows, decision)
+    views = views[:len(census.QUARTIC_STAGES)]
     before, after = views[-2:]
-    assert census.STAGES[-1][1] is census.beta_quartic
+    assert census.QUARTIC_STAGES[-1][1] is census.beta_quartic
     hits = {}
     for f in range(2, isqrt(limit//8)+1):
         for e in range(1, f):
@@ -95,7 +96,7 @@ def changes(limit=1_000_000):
                 continue
             row = ("beta", e, f, 0, 2)
             if (census.beta_quartic(row) and not decision.realizes(row)
-                    and all(rule(row) is None for _, rule in census.STAGES[:-1] if rule)):
+                    and all(rule(row) is None for _, rule in census.QUARTIC_STAGES[:-1] if rule)):
                 hits.setdefault(n, []).append(row)
     lost = {n for n in hits if not after[n]}
     assert lost == {n for n in range(1, limit+1) if before[n] and not after[n]}
@@ -103,7 +104,7 @@ def changes(limit=1_000_000):
     for n, changes_at_n in hits.items():
         factors = decision.factors(n)
         rows = [r for r in decision.residual_shapes(n, factors) if not decision.realizes(r)
-                and all(rule(r) is None for _, rule in census.STAGES[:-1] if rule)]
+                and all(rule(r) is None for _, rule in census.QUARTIC_STAGES[:-1] if rule)]
         assert set(changes_at_n) == {r for r in rows if census.beta_quartic(r)}
         assert (n in lost) == (set(rows) == set(changes_at_n))
         primes += decision.factors(n//4) == {n//4: 1}

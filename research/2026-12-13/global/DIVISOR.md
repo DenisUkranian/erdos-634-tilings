@@ -1,6 +1,6 @@
 # How many counts reach the two isosceles tests?
 
-Fix the rules of [the census](census.py) through the quartic exclusion, including the [November construction test](../../2026-11-19/nov19/global/decision.py). A residual integer passes at least one necessary test and none of the positive tests. All counts here are of **distinct integers**. The results measure the remaining work for those rules. They imply no lower bound for the number of actual tile counts.
+Fix the rules of [the census](census.py) through the refined scale-five exclusion, including the [November construction test](../../2026-11-19/nov19/global/decision.py). A residual integer passes at least one necessary test and none of the positive tests. All counts here are of **distinct integers**. The results measure the remaining work for those rules. They imply no lower bound for the number of actual tile counts.
 
 ## Statements
 
@@ -17,7 +17,7 @@ $$
 N=t^2dr,\qquad d\equiv r\pmod2,\qquad
 \gcd\left(\frac{r-d}{2},\frac{r+d}{2}\right)=1,\qquad
 \boxed{\quad\frac{t+2}{t-2}\le\frac rd\le
-\begin{cases}6&t=5,\\2t-1&t\ge6.\end{cases}\quad} \tag{1}
+\begin{cases}5&t=5,\\2t-1&t\ge6.\end{cases}\quad} \tag{1}
 $$
 Let $R_t(X)$ count $N\le X$ in $\mathcal R$ with a witness to (1) at $t$. Define $R_{>T}(X)$ similarly, allowing any $t>T$ and counting each $N$ once.
 
@@ -36,11 +36,13 @@ Here $t,T$ are integers. Both lower bounds in (3) still hold with $dr$ odd and s
 
 Thus already $t=5$ leaves the full order $X/A(X)$, even if every other scale is settled. Indeed for the squarefree coefficients at five the only square divisors of $N$ are 1 and 25, and scale one has been excluded in these two rows. For fixed $T$, the order of $R_{>T}(X)$ relative to the total is $(\log T)^\delta/T$ as $X$ tends to infinity, with absolute comparison constants in the limiting bounds.
 
+The [isolation theorem](ISOLATED.md) additionally gives a unique surviving pair at scale five, in any prescribed open subinterval of $(7/3,5)$. The change of the upper endpoint from six to five also removes a set of the full order of growth.
+
 **One divisor pass.** For each $D\mid N$ with $D<R=N/D$, skip opposite parity. The unique primitive parameters come from
 $$
 t=\gcd((R-D)/2,(R+D)/2),\qquad e=(R-D)/(2t),\quad f=(R+D)/(2t).
 $$
-Indeed $D=t(f-e)$ and $R=t(f+e)$. Apply (1) directly using $R/D$. The [independent check](divisor_check.py) matches [85,248 passing pairs](divisor_check.txt) through one million. The [spectrum theorem](SPECTRUM.md) identifies the leading correction to the size of this divisor set.
+Indeed $D=t(f-e)$ and $R=t(f+e)$. Apply (1) directly using $R/D$. The [independent check](divisor_check.py) matches [84,138 passing pairs](divisor_check.txt) through one million. The [spectrum theorem](SPECTRUM.md) identifies the leading correction to the size of this divisor set.
 
 ## 1. An interval of ratios
 
@@ -49,7 +51,7 @@ $$
 \left\lfloor t\frac{\rho-1}{\rho+1}\right\rfloor
    \ge \left\lceil\frac{\rho+1}{2}\right\rceil.
 $$
-For $1<\rho\le3$ this means $\rho\ge(t+2)/(t-2)$ when $t>2$. For $\rho>3$ the double-angle row is available. At $t\ge6$ it passes precisely when $(t-1)d\ge e$, or $\rho\le2t-1$. At five the [additional condition](DOUBLE_FIVE_BAND.md) $5f\ge7e$ imposes $\rho\le6$. Theta cannot extend either endpoint. Indeed the right side of the theta test is at most $t-1$ if that test passes, and equality would require $\rho\ge2t-1$ despite $\rho\le2t-3$. Hence $\rho\le2t-5$. This proves (1) for the union of the necessary tests. Below five, only theta at four with $\rho=3$ is possible, giving the classical count 48 by coprimality and the [scale-four exclusion](DOUBLE_FOUR_FINISH.md) for double-angle.
+For $1<\rho\le3$ this means $\rho\ge(t+2)/(t-2)$ when $t>2$. For $\rho>3$ the double-angle row is available. At $t\ge6$ it passes precisely when $(t-1)d\ge e$, or $\rho\le2t-1$. At five the [additional condition](DOUBLE_FIVE_CUT.md) $2f\ge3e$ imposes $\rho\le5$. Theta cannot extend either endpoint. Indeed the right side of the theta test is at most $t-1$ if that test passes, and equality would require $\rho\ge2t-1$ despite $\rho\le2t-3$. Hence $\rho\le2t-5$. This proves (1) for the union of the necessary tests. Below five, only theta at four with $\rho=3$ is possible, giving the classical count 48 by coprimality and the [scale-four exclusion](DOUBLE_FOUR_FINISH.md) for double-angle.
 
 The [quadratic envelopes and sparse rows](../../../docs/quantitative-density.md) cover all classical, W and beta candidates by $O(X/\sqrt{\log X})$ integers, and all nine product rows by $O(\sqrt X\log(2X))$. The census has no double-angle acceptance rule. Either theta construction, [notch or band](THETA_FRAME.md), requires $e\le s$ at its scale $s$. At a fixed $s$, the inequalities
 $$

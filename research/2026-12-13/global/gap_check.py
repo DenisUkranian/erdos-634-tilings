@@ -61,8 +61,9 @@ def finite_counts():
     from check_rows import norm_rows
     limit = 1_000_000
     views, _, _ = census.census(limit, norm_rows, decision)
+    views = views[:len(census.QUARTIC_STAGES)]
     old, new = views[-2:]
-    assert census.STAGES[-1][1] is census.beta_quartic
+    assert census.QUARTIC_STAGES[-1][1] is census.beta_quartic
     lost = sum(census.status(a) == "residual" and not b for a, b in zip(old, new))
     direct = {n for n in range(9, limit+1, 9) if new[n] == census.BIT["W"]
               and all(v == 1 for v in decision.factors(n//9).values())}
@@ -79,7 +80,7 @@ def finite_counts():
     for n in possible - accepted - classics:
         live = set()
         for row in decision.residual_shapes(n, decision.factors(n)):
-            for _, rule in census.STAGES:
+            for _, rule in census.QUARTIC_STAGES:
                 outcome = rule(row) if rule else ("yes" if decision.realizes(row) else None)
                 if outcome == "yes":
                     live.add("YES")

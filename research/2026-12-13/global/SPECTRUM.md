@@ -1,6 +1,6 @@
 # Three terms for actual tile counts congruent to 2 modulo 4
 
-Count **distinct** positive integers $N\le X$ admitting a dissection of some triangle into $N$ congruent triangles. Allow arbitrary T-junctions and reflections. Write $S(X)$ for this count, $S_2(X)$ for its restriction to $N\equiv2\bmod4$, and $Y(X)$ for the number accepted by [the census](census.py) through its quartic exclusion. The proofs use the geometric classification and the results listed in [the global reduction](README.md), including the external inputs. They are manuscript arguments.
+Count **distinct** positive integers $N\le X$ admitting a dissection of some triangle into $N$ congruent triangles. Allow arbitrary T-junctions and reflections. Write $S(X)$ for this count, $S_2(X)$ for its restriction to $N\equiv2\bmod4$, and $Y(X)$ for the number accepted by [the census](census.py) through its quartic exclusion. The refined scale-five exclusion leaves the accepted counts unchanged. For Theorem 3 use the same upper endpoint at scale five in both the residual set and its divisor test. The proofs use the geometric classification and the results listed in [the global reduction](README.md), including the external inputs. They are manuscript arguments.
 
 [A refinement](GAPS.md) identifies a fourth term for the accepted counts and isolates the remaining W question at that precision for the actual counts.
 

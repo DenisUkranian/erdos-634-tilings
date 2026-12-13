@@ -1,4 +1,4 @@
-"""Check the single-divisor interval against the census through the quartic exclusion.
+"""Check the single-divisor interval against the census through the refined scale-five exclusion.
 
 Counts are of distinct integers. Passing the interval gives no geometric verdict.
 Run with Python 3.10+ and assertions enabled.
@@ -15,7 +15,7 @@ def pair_scale(D, R):
     if not 0 < D < R or (D + R) % 2:
         return 0
     t = gcd((R-D)//2, (R+D)//2)
-    if t < 5 or (t+2)*D > (t-2)*R or R > (6 if t == 5 else 2*t-1)*D:
+    if t < 5 or (t+2)*D > (t-2)*R or R > (5 if t == 5 else 2*t-1)*D:
         return 0
     return t
 
@@ -49,7 +49,8 @@ def forward(limit):
         if name not in ("theta", "double"):
             continue
         if any(test(row) == "reject" for test in
-               (census.boundary, census.double_three, census.double_four, census.double_five)):
+               (census.boundary, census.double_three, census.double_four, census.double_five,
+                census.double_five_cut)):
             continue
         if t < 5:
             exceptions.add((n, t, e, f))
@@ -69,7 +70,7 @@ def main():
     hits = direct(limit)
     rows, both = forward(limit)
     assert hits == rows
-    assert pair_scale(10, 60) == 5 and pair_scale(15, 95) == 0
+    assert pair_scale(5, 25) == 5 and pair_scale(10, 60) == 0 and pair_scale(15, 95) == 0
     assert pair_scale(15, 35) == 5 and pair_scale(15, 25) == 0
     assert pair_scale(6, 66) == 6 and pair_scale(6, 78) == 0
     assert pair_scale(10, 70) == 10  # Reducing before halving would miss the parity change.

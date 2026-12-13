@@ -39,6 +39,7 @@ jobs:
           python3 -B winding_check.py | diff -u winding.txt -
           python3 -B check_potential.py
           python3 -B check_five_band.py
+          python3 -B check_five_cut.py
       - name: Check scale-two beta geometry and the count comparison
         working-directory: research/2026-12-13/beta2
         run: |

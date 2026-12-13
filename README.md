@@ -29,9 +29,9 @@ At [W scale three](research/2026-12-13/global/W_REMAINDER.md), any tiling for $1
 
 ## Double-angle triangles
 
-[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_BAND.md) · [Count comparison](research/2026-12-13/global/winding.txt)
+[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_CUT.md) · [Count comparison](research/2026-12-13/global/winding.txt)
 
-For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. A tiling requires **$m\ge5$**, with $5v\ge7u$ at $m=5$. These three tests remove the last pending representation for 8,552 integers through one million.
+For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. A tiling requires **$m\ge5$**, with $2v\ge3u$ at $m=5$. The refined scale-five test removes 408 further integers through one million. The [isolated divisor theorem](research/2026-12-13/global/ISOLATED.md) shows that the removed set and the remaining set have the same order of growth.
 
 These results are manuscript proofs with reproducible arithmetic checks. Their geometric arguments have no Lean verification or external peer review.
 
@@ -47,7 +47,7 @@ These results are manuscript proofs with reproducible arithmetic checks. Their g
 
 There are direction bounds for all thirteen rows. In the [first six](research/2026-12-13/global/DIRECTIONS.md) the exponent span is at most $3(\lfloor N/(2b)\rfloor+E)$ with $E\le2$. In the [other seven](research/2026-12-13/global/NORM_DIRECTIONS.md) every occupied cell except possibly one contains at least $2c$ tiles, even for composite $c$. These are necessary conditions.
 
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 26,083 of the 35,895 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
+[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 25,654 of the 35,487 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
 
 The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
 

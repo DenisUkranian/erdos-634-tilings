@@ -167,6 +167,13 @@ def double_five(row):
         return "reject"
 
 
+def double_five_cut(row):
+    """Refined scale-five condition. See DOUBLE_FIVE_CUT.md."""
+    family, u, v, _, scale = row
+    if family == "double" and scale == 5 and 2*v < 3*u:
+        return "reject"
+
+
 def beta_height(row):
     """A full walk through prefix f-1. See ../beta2/HEIGHT_BOUND.md."""
     family, e, f, _, scale = row
@@ -239,10 +246,11 @@ EXCLUSION_STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", doubl
                         ("Double 5", double_five), ("Beta walk", beta_walk),
                         ("Beta height", beta_height), ("Beta border", beta_border),
                         ("Beta descent", beta_descent), ("Beta margin", beta_margin))
-STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),
+QUARTIC_STAGES = EXCLUSION_STAGES + (("Theta frame", theta_frame.construction),
                              ("Beta split", beta_split),
                              ("Beta two thirds", beta_two_thirds),
                              ("Beta quartic", beta_quartic))
+STAGES = QUARTIC_STAGES + (("Double 5 cut", double_five_cut),)
 
 
 def census(X, norm_rows, decision):

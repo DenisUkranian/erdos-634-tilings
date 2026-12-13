@@ -69,5 +69,6 @@ if __name__ == "__main__":
         raise RuntimeError("assertions required")
     constants()
     views, _, _ = census.census(10**6, norm_rows, decision)
-    assert census.STAGES[-1][1] is census.beta_quartic
+    views = views[:len(census.QUARTIC_STAGES)]
+    assert census.QUARTIC_STAGES[-1][1] is census.beta_quartic
     check(views[-1], views[-2])
