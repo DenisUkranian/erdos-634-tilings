@@ -1,2 +1,6 @@
 import Erdos634Formal.BetaArithmetic
 import Erdos634Formal.GridCertificates
+import Erdos634Formal.CriterionArithmetic
+import Erdos634Formal.ScaleWindows
+import Erdos634Formal.QuadraticArithmetic
+import Erdos634Formal.AngleDictionaries
