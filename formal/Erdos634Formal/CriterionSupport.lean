@@ -82,7 +82,7 @@ theorem collision_count_eq_inter_card
           intro q hq
           have hpd := hP p hp
           have hqd := hQ q hq
-          rw [exponents_coincide_iff_same b m hb
+          simp only [exponents_coincide_iff_same b m hb
             p q hpd.1 hqd.1 hpd.2 hqd.2]
     _ = (∑ p ∈ P, if p ∈ Q then 1 else 0) := by
           apply Finset.sum_congr rfl
@@ -101,9 +101,11 @@ theorem positive_collision_iff_common_accepted_word
       ∃ w, w ∈ P ∧ w ∈ Q := by
   rw [collision_count_eq_inter_card b m hb P Q hP hQ]
   constructor
-  · rintro ⟨w, hw⟩
+  · intro h
+    obtain ⟨w, hw⟩ : (P ∩ Q).Nonempty := Finset.card_pos.mp h
     exact ⟨w, (Finset.mem_inter.mp hw).1, (Finset.mem_inter.mp hw).2⟩
   · rintro ⟨w, hp, hq⟩
+    apply Finset.card_pos.mpr
     exact ⟨w, Finset.mem_inter.mpr ⟨hp, hq⟩⟩
 
 end CriterionSupport
