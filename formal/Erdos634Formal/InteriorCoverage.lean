@@ -95,5 +95,61 @@ theorem interiors_do_not_overlap
   exact no_double_membership
     (fun k => Set.interior (P k)) (Set.interior T) h i j hij x hi hj
 
+
+/-- The manuscript's "taking closures gives exact coverage" step:
+if every piece and the target are the closures of their interiors,
+the interior indicator identity implies exact coverage by the
+CLOSED pieces. The finite union is closed automatically. -/
+theorem regular_closed_cover
+    [TopologicalSpace α]
+    (P : ι → Set α) (T : Set α)
+    (h : UnitCountIdentity (fun i => Set.interior (P i)) (Set.interior T))
+    (hPregular : ∀ i, closure (Set.interior (P i)) = P i)
+    (hTregular : closure (Set.interior T) = T) :
+    (⋃ i, P i) = T := by
+  have hInt (x : α) :
+      x ∈ Set.interior T ↔
+        ∃ i, x ∈ Set.interior (P i) :=
+    unit_count_mem_iff (fun i => Set.interior (P i))
+      (Set.interior T) h x
+  have hIntoT : (⋃ i, P i) ⊆ T := by
+    apply Set.iUnion_subset
+    intro i
+    have hSubset : Set.interior (P i) ⊆ Set.interior T := by
+      intro x hx
+      exact (hInt x).mpr ⟨i, hx⟩
+    have hClosedSubset := closure_mono hSubset
+    simpa only [hPregular i, hTregular] using hClosedSubset
+  have hPclosed : ∀ i, IsClosed (P i) := by
+    intro i
+    rw [← hPregular i]
+    exact isClosed_closure
+  have hUnionClosed : IsClosed (⋃ i, P i) :=
+    isClosed_iUnion_of_finite hPclosed
+  have hFromT : T ⊆ ⋃ i, P i := by
+    have hSubset : Set.interior T ⊆ ⋃ i, P i := by
+      intro x hx
+      obtain ⟨i, hi⟩ := (hInt x).mp hx
+      exact Set.mem_iUnion.mpr ⟨i, interior_subset hi⟩
+    have hClosedSubset := closure_mono hSubset
+    simpa only [hTregular, hUnionClosed.closure_eq] using hClosedSubset
+  exact Set.Subset.antisymm hIntoT hFromT
+
+/-- Exact finite dissection follows from the interior winding identity
+and regular closedness, with no geometric-overlap loophole at edges. -/
+theorem exact_dissection_from_indicator
+    [TopologicalSpace α]
+    (P : ι → Set α) (T : Set α)
+    (h : UnitCountIdentity (fun i => Set.interior (P i)) (Set.interior T))
+    (hPregular : ∀ i, closure (Set.interior (P i)) = P i)
+    (hTregular : closure (Set.interior T) = T) :
+    (⋃ i, P i) = T ∧
+      ∀ i j : ι, i ≠ j →
+        Disjoint (Set.interior (P i)) (Set.interior (P j)) := by
+  constructor
+  · exact regular_closed_cover P T h hPregular hTregular
+  · intro i j hij
+    exact interiors_do_not_overlap P T h i j hij
+
 end InteriorCoverage
 end Erdos634
