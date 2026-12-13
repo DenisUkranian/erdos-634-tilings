@@ -186,6 +186,13 @@ def beta_descent(row):
         return "reject"
 
 
+def beta_margin(row):
+    """A lower bound for the excess descent cost. See ../beta2/MARGIN.md."""
+    family, e, f, _, scale = row
+    if family == "beta" and scale == 2 and 50000*e+11250 >= 33547*f:
+        return "reject"
+
+
 def beta_walk(row):
     """Refined walk in the upper beta sector. See ../beta2/LONG_RUN.md."""
     family, e, f, _, scale = row
@@ -207,7 +214,7 @@ APEX_STAGES = BASE_STAGES + (("Beta apex", beta_apex),)
 STAGES = APEX_STAGES + (("Double 3", double_three), ("Double 4", double_four),
                         ("Double 5", double_five), ("Beta walk", beta_walk),
                         ("Beta height", beta_height), ("Beta border", beta_border),
-                        ("Beta descent", beta_descent))
+                        ("Beta descent", beta_descent), ("Beta margin", beta_margin))
 
 
 def census(X, norm_rows, decision):
@@ -327,30 +334,38 @@ def main():
         print(f"{family:<19}{present:>10}{sole:>10}")
     # Reconstruct the surviving beta records by divisor inversion, allowing
     # several pairs and several scales per integer. No point exclusions.
-    only = [n for n in residual if last[n] == BIT["beta"]]
     pure_two = single = 0
-    for n in only:
+    difference = {n for n in residual if last[n] & (BIT["theta"] | BIT["double"])}
+    beta_two = set()
+    forward_beta = defaultdict(set)
+    for f in range(2, isqrt(args.limit//8)+1):
+        for e in range(1, f):
+            if gcd(e, f) != 1:
+                continue
+            coeff = 3*f*f-e*e
+            for scale in range(2, isqrt(args.limit//coeff)+1):
+                n = coeff*scale*scale
+                if not last[n] & BIT["beta"] or last[n] & YES:
+                    continue
+                row = ("beta", e, f, 0, scale)
+                if not decision.realizes(row) and all(rule(row) is None
+                                                       for _, rule in STAGES if rule):
+                    forward_beta[n].add(row)
+    # Include all later exclusions even when another pair kept the family bit.
+    for n in residual:
+        if not last[n] & BIT["beta"]:
+            continue
         rows = [r for r in decision.residual_shapes(n, decision.factors(n))
                 if r[0] == "beta" and not decision.realizes(r)
-                and boundary(r) is None and beta_band(r) is None and beta_apex(r) is None
-                and beta_walk(r) is None and beta_height(r) is None]
-        if not rows:
-            raise ValueError(("no beta survivor", n))
-        if all(r[-1] == 2 for r in rows):
+                and all(rule(r) is None for _, rule in STAGES if rule)]
+        if not rows or set(rows) != forward_beta[n]:
+            raise ValueError(("beta record mismatch", n, rows, forward_beta[n]))
+        if any(r[-1] == 2 for r in rows):
+            beta_two.add(n)
+        if last[n] == BIT["beta"] and all(r[-1] == 2 for r in rows):
             pure_two += 1
             single += len(rows) == 1
     print(f"Beta only, exclusively scale 2: {pure_two}, including {single} with one pair")
-    # Reconstruct the two sets in NORM_COUNTS.md, Section 4.
-    difference = {n for n in residual if last[n] & (BIT["theta"] | BIT["double"])}
-    beta_two = set()
-    for f in range(3, isqrt(args.limit//8)+1):
-        for e in range((f+2)//3, f):
-            n = 4*(3*f*f-e*e)
-            if (n <= args.limit and gcd(e, f) == 1 and last[n] & BIT["beta"]
-                    and not last[n] & YES and beta_apex(("beta", e, f, 0, 2)) is None
-                    and beta_walk(("beta", e, f, 0, 2)) is None
-                    and beta_height(("beta", e, f, 0, 2)) is None):
-                beta_two.add(n)
     if pure_two > len(beta_two):
         raise ValueError("scale-two count mismatch")
     print(f"Beta at scale 2: {len(beta_two)}, theta or double: {len(difference)}, "

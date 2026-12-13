@@ -23,7 +23,7 @@ The [44-tile construction](../../w-beta-caps/generate.py) works at $(1,2)$. With
 $$
 f\ge5,\qquad \frac f3<e,\qquad 2e^2<f(f-1),\qquad \gcd(e,f)=1 .
 $$
-In the subinterval $(\sqrt5-1)/2<e/f<1/\sqrt2$, [one of the two directions](AXIS.md) must accumulate $f$ steps. The [border argument](EXACT_HEIGHT.md) excludes the case in which only $f$ steps fit. The resulting bound $2b\ge f(f+1)$ is attained at $(1,2)$. The [consecutive case](D_ONE.md) also has a separate short proof. [An orientation bound](AXIS_CLUSTERS.md) limits the number of directions simultaneously available on this axis. The [signed descent](DESCENT.md) using those directions gives **$e/f<0.67094$**. The general scale-two question remains open.
+In the subinterval $(\sqrt5-1)/2<e/f<1/\sqrt2$, [one of the two directions](AXIS.md) must accumulate $f$ steps. The [border argument](EXACT_HEIGHT.md) excludes the case in which only $f$ steps fit. The resulting bound $2b\ge f(f+1)$ is attained at $(1,2)$. The [consecutive case](D_ONE.md) also has a separate short proof. [An orientation bound](AXIS_CLUSTERS.md) limits the number of directions simultaneously available on this axis. The [signed descent](DESCENT.md) using those directions gives **$e/f<0.67094$**. The [extra cost of the continuation](MARGIN.md) improves this to **$50000e+11250<33547f$**. Thus a scale-two tiling with $e/f>2/3$ would require at least 180,584 tiles. The general scale-two question remains open.
 
 The following intermediate arguments describe what a hypothetical counterexample in the excluded sector would have to look like. The [height proof](HEIGHT_BOUND.md) uses the short run and turn lemmas of [BAND](BAND.md), the [mirror rule](MIRROR_FULL.md) and the [long turn](LONG_TURN.md). It does not require the external small cases or the full leg classification.
 
@@ -43,7 +43,7 @@ A negative decision for one tile and target need not exclude the integer. The [c
 | Apex bound, scale two | 7,627 | 7,294 | 3,833 |
 | Apex bound, all scales | 12,715 | 12,353 | 5,736 |
 
-The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 37,642. Some counts were already known by other methods.
+The [single-count test](../global/criterion.py) and [census](../global/census.py) now include the apex bound. At that stage the residual decreases from 54,145 to 48,409. The [subsequent tests](../global/README.md#measuring-the-remaining-cases) reduce it to 37,616. Some counts were already known by other methods.
 
 For the separate comparison by denominator, $4\le f\le2000$, the consecutive result excludes 1,997 pairs at scale two and the apex bound excludes 267,001. The [growth rates](SCALES.md) are linear and quadratic, respectively.
 

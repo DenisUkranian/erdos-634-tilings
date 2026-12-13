@@ -139,6 +139,15 @@ def effects(limit):
             if n <= limit:
                 marked["Beta descent"][n].add(("beta", e, f, 0, 2))
 
+    for f in range(2, isqrt(limit//8)+1):
+        # There is at most one integer in [0.67094*f - 9/40, 0.67094*f).
+        e, r = divmod(67094*f-1, 100000)
+        if r >= 22500 or gcd(e, f) != 1 or 2*e*e >= f*(f-1):
+            continue
+        n = 4*(3*f*f-e*e)
+        if n <= limit:
+            marked["Beta margin"][n].add(("beta", e, f, 0, 2))
+
     affected = set().union(*marked.values())
     classic = census.classical(limit)
     forward = defaultdict(set)

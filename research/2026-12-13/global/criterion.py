@@ -68,10 +68,11 @@ def controls():
         if actual != census.status(tables[-1][n]).upper():
             raise ValueError((n, actual, tables[-1][n]))
     for n, expected in [(238, "NO"), (11662, "YES"), (49742, "NO"),
+                        (68588, "NO"), (180584, "YES"), (90156, "RESIDUAL"),
                         (3431, "RESIDUAL"), (5063, "RESIDUAL")]:
         if test(n)["status"] != expected:
             raise ValueError((n, expected))
-    print(f"Single-count test agrees through {end}. Five additional controls passed.")
+    print(f"Single-count test agrees through {end}. Eight additional controls passed.")
 
 
 if __name__ == "__main__":

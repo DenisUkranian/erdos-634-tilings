@@ -36,12 +36,15 @@ def sign_bounds(left, right, den):
     return cost
 
 
-def box(l, r, den):
+def box(l, r, den, margin=False):
     price = sign_bounds(l, r, den)
     if price is None:
         return False
     # Coordinates here are multiples of 1/den.
     bound = F(den*den-2*l*l, den)
+    if margin:
+        # Upper bound for den*(1-2*x*x - 4.88*(0.67094-x)) on this interval.
+        bound -= F(122, 25)*(F(33547, 50000)*den-r)
     if min(price[0], price[3]) * (den+2*l) <= bound:
         return False
     if min(price[2], price[1]) * (2*den+l) <= bound:
@@ -57,13 +60,13 @@ def box(l, r, den):
     return True
 
 
-def certify(left, right, den, levels=18):
-    if box(left, right, den):
+def certify(left, right, den, levels=18, margin=False):
+    if box(left, right, den, margin):
         return 1
     if not levels:
         raise ArithmeticError((left, right, den))
-    return (certify(2*left, left+right, 2*den, levels-1)
-            + certify(left+right, 2*right, 2*den, levels-1))
+    return (certify(2*left, left+right, 2*den, levels-1, margin)
+            + certify(left+right, 2*right, 2*den, levels-1, margin))
 
 
 if __name__ == "__main__":
@@ -72,3 +75,10 @@ if __name__ == "__main__":
     assert 2*70711**2 > 100000**2
     for lo, hi in [(67094, 70711)]:
         print(lo, hi, "over 100000:", certify(lo, hi, 100000), "boxes passed")
+    assert F(201282, 300000) == F(33547, 50000)
+    prices = sign_bounds(200000, 201282, 300000)
+    assert min(prices) > F(2, 25) and prices[2] > F(1, 5)
+    assert 1-2*F(2, 3)**2 < F(4, 25)
+    assert 2*(1-F(33547, 50000)**2) > F(122, 25)*F(9, 40)
+    print("Margin on [2/3, 33547/50000]:",
+          certify(200000, 201282, 300000, 24, True), "boxes passed")
