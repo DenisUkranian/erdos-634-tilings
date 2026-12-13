@@ -28,6 +28,7 @@ jobs:
           python3 -B theta_frame.py
           python3 -B alpha_counts.py
           python3 -B spectrum_check.py
+          python3 -B gap_check.py
           python3 -B divisor_check.py | diff -u divisor_check.txt -
           python3 -B criterion.py --check
           python3 -B group1_check.py

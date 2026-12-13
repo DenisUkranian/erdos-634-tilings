@@ -8,6 +8,7 @@ For which positive integers $N$ can some triangle be dissected into $N$ congruen
 
 ## Main results
 
+* [Fourth term for the census](GAPS.md) computes the leading correction for the accepted counts, identifies the contribution of W at scale three, and counts the integers excluded at the quartic step. The [check](gap_check.py) certifies the numerical gap comparisons and reproduces the finite counts through one million.
 * [Three-term spectrum](SPECTRUM.md) gives an asymptotic for the actual tile counts $N\equiv2\pmod4$, and for the counts accepted by the census over all integers. For the full spectrum it separates two unknown terms with an error $O_\varepsilon(X/(\log X)^{1-\varepsilon})$. The [constant check](spectrum_check.py) independently recovers the prime tests on 18,242 squarefree integers.
 * [The divisor test](DIVISOR.md) gives matching bounds for the number of integers left by these filters, uniformly in the scale through $X^{1/5}$. At scale five the [comparison](divisor_check.txt) finds 3,028 residual integers through one million, including 495 with an odd squarefree coefficient, both rows at one pair and no other surviving family.
 * The [quartic bound](../beta2/QUARTIC.md) for beta at scale two forces $4e^4-11e^2f^2+4f^4>f(2f^2-e^2)$. It removes [208 additional counts](../beta2/quartic_check.txt) through one million and [a positive proportion](../beta2/FOUR_PRIME.md) of the counts $4p$ for prime $p$.

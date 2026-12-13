@@ -3,6 +3,8 @@
 **Research note · 13 December 2026**
 Companion to the [quartic bound](QUARTIC.md). All geometric conclusions use its inputs, including the classification. This is a mathematical draft. The computational comparison at the end checks the arithmetic only.
 
+The [general count](../global/GAPS.md) also treats composite coefficients with multiple representations.
+
 ## Result
 
 Take a rational prime $p$. For the question whether some triangle admits $4p$ congruent triangular pieces, the [filters](../global/census.py) give the following partition.

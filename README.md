@@ -23,6 +23,8 @@ The [equality case for the interval bound](research/2026-12-13/beta2/SATURATION.
 
 Among $N\le X$ with $N\equiv2\pmod4$, the number of realizable counts has a three-term expansion. Its leading term is $C X/\sqrt{\log X}$ with $C\approx0.24463$. The full spectrum still has two unknown contributions in this expansion. A separate result gives matching upper and lower bounds on the size of the unresolved set of the census. Scale five alone already has that order of growth.
 
+[A fourth term for the census](research/2026-12-13/global/GAPS.md) identifies the leading correction to these three terms for the accepted counts. It comes from $9d$ with $d$ squarefree and only W at scale three left. The same argument gives an asymptotic for the number of distinct integers excluded by the new beta bound. Whether the remaining W counts are attainable is open.
+
 ## Double-angle triangles
 
 [Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_BAND.md) · [Count comparison](research/2026-12-13/global/winding.txt)
