@@ -14,3 +14,4 @@ import Erdos634Formal.BracketWords
 import Erdos634Formal.BaseDigits
 import Erdos634Formal.ExamplePortTwo
 import Erdos634Formal.TwoTileGeometry
+import Erdos634Formal.RankOneSideCharts
