@@ -20,6 +20,8 @@ remains a separate task. This is only an EXACT FINITE COMBINATORIAL
 CERTIFICATE for the manuscript's illustrative N=2 instance.
 -/
 
+set_option maxRecDepth 4096
+
 namespace Erdos634
 namespace ExamplePortTwo
 
