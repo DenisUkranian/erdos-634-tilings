@@ -1,0 +1,30 @@
+name: Lean 4 beta arithmetic
+
+on:
+  push:
+    branches:
+      - main
+      - lean/**
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and audit formalized claims
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: "true"
+          test: "false"
+          use-mathlib-cache: "true"
+          axiom-audit: "true"
+          axiom-audit-root: Erdos634
