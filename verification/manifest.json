@@ -503,16 +503,24 @@
       "sha256": "17436484975bfb4b368022281d8f4689ee4dbb401d45bb4bdf288b98ea40c669"
     },
     "formal/Erdos634Formal.lean": {
-      "bytes": 390,
-      "sha256": "2109e09260bd9309db0100496ffec6be60cb067b140fa1d7c76dc4c5d70b4ce3"
+      "bytes": 786,
+      "sha256": "21b4afa577d541d172d4096599f55fa755c82d6a4a1096f0b8ab4b5443e3cb66"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
       "sha256": "9e468ae37e5d7aa6985edf0f13fdc14b62097a414c4d2960ec2b9fae2688d07c"
     },
+    "formal/Erdos634Formal/BaseDigits.lean": {
+      "bytes": 2037,
+      "sha256": "60d392eef4d9f5e792aa45cfae0f3b493f7fe12d1a5ba56d5ce3f43d8cb6ff0a"
+    },
     "formal/Erdos634Formal/BetaArithmetic.lean": {
       "bytes": 4663,
       "sha256": "be65c8cd3242437d3f446f00081fc02ad5ebfe4486acaf0a72a3a461d14d1107"
+    },
+    "formal/Erdos634Formal/BracketWords.lean": {
+      "bytes": 2280,
+      "sha256": "1306d6a6d47869457e161c054f7f1e330cef9fdddd6c023f96c8b9f4855ef5a7"
     },
     "formal/Erdos634Formal/ClassificationBridge.lean": {
       "bytes": 7962,
@@ -522,9 +530,29 @@
       "bytes": 6618,
       "sha256": "d9517291a86400d8acac60d7ede1c6855d7e511fa876bae3dbaa1cb055036bd9"
     },
+    "formal/Erdos634Formal/CriterionSupport.lean": {
+      "bytes": 4265,
+      "sha256": "2cde6e409b4b9a170c7b0886d7d6632dac1de2c60a75a93b4bdc0691b5ff7fd0"
+    },
+    "formal/Erdos634Formal/ExamplePortTwo.lean": {
+      "bytes": 3415,
+      "sha256": "20ed78eeb0a75dbef7ad42783c7b9833d748a88d74b113692a35425633f32cb9"
+    },
+    "formal/Erdos634Formal/ExampleTwoInventories.lean": {
+      "bytes": 3843,
+      "sha256": "59257aa3f0cd57e3ea8260997b947e0ef733885b792e086e0a35cfca8567aebf"
+    },
     "formal/Erdos634Formal/GridCertificates.lean": {
       "bytes": 3934,
       "sha256": "eaf1c8787c779b8e6b490e5c085e2e1f103d52c64db4fc8db908fbf39fc2cfd5"
+    },
+    "formal/Erdos634Formal/NumericalSemigroupGeneration.lean": {
+      "bytes": 4794,
+      "sha256": "a92ee6b1c3756feda7da9603817f8b7394f11c4b99b32daab65a8e68c0802c09"
+    },
+    "formal/Erdos634Formal/PolynomialOverlap.lean": {
+      "bytes": 4392,
+      "sha256": "70d69261007d3fb32f121b542e4070ca7907448502ed05ceefe5bef11b21b9e9"
     },
     "formal/Erdos634Formal/PortEuler.lean": {
       "bytes": 1331,
@@ -538,6 +566,14 @@
       "bytes": 1792,
       "sha256": "a8e58e6a005611fec2215bf82a553cbb1682b8c7f388fa0726073dae5451a13e"
     },
+    "formal/Erdos634Formal/RankOneCatalogue.lean": {
+      "bytes": 1992,
+      "sha256": "e4eef8b54facee3fbb7735d0989a26006996b4668a8408d69d4ef85dcc90d94a"
+    },
+    "formal/Erdos634Formal/RankOneSideCharts.lean": {
+      "bytes": 9321,
+      "sha256": "170435caadf69083a63f31c56e8bb876894f2f07fe237d09682dbdaa3526df92"
+    },
     "formal/Erdos634Formal/ScaleWindows.lean": {
       "bytes": 4888,
       "sha256": "d6b652a71c031b102826d36342c8c68e36a1d6977d2b22f14484a3cd05130c73"
@@ -545,6 +581,10 @@
     "formal/Erdos634Formal/TriangleInequalities.lean": {
       "bytes": 2395,
       "sha256": "9b9da67a930f4f441ce8a9f37b21771a622b38905237887f8f2b71b16e989134"
+    },
+    "formal/Erdos634Formal/TwoTileGeometry.lean": {
+      "bytes": 3138,
+      "sha256": "6f6a70cec4de56cd2b2e159aa8d33c413d1b23222419c0d604f4e6f11df4a1f6"
     },
     "formal/README.md": {
       "bytes": 4736,
