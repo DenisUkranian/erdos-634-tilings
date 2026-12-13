@@ -32,6 +32,17 @@ below remain pending, regardless of the output of the legacy Python audit.
 | [TriangleInequalities](Erdos634Formal/TriangleInequalities.lean) | Exact equivalence of strict triangle inequalities to three positive gap variables and linear side-row transformation (Criterion §2.1) | Rational feasibility algorithm for arbitrary row spaces |
 | [PortEuler](Erdos634Formal/PortEuler.lean) | Algebraic Euler cycle identity and equivalence to the angle inventory count (Criterion §1) | Proving the angle inventory and topology from genuine geometric tilings |
 
+| [CriterionSupport](Erdos634Formal/CriterionSupport.lean) | Common-word equivalence for matching complementary exponents, intersection cardinality for two finite accepted-word sets | Soundness/completeness of the P/Q word languages with respect to geometric tilings |
+| [PolynomialOverlap](Erdos634Formal/PolynomialOverlap.lean) | Polynomial coefficient equals common-word count; bound `coeff_n(PQ) ≤ n+1` for 0/1 coefficients (latest step pending CI) | Identifying the manuscript dynamic-program polynomials with these exact finite supports |
+| [BracketWords](Erdos634Formal/BracketWords.lean) | Base-96 bracket decoder, balanced-parenthesis checker, checks for N=2 18-digit example | General completeness of the nested bracket model |
+| [BaseDigits](Erdos634Formal/BaseDigits.lean) | Exact extraction of base-b digits through division by powers, without carry when coefficients fit | Global generating-series construction |
+| [ExamplePortTwo](Erdos634Formal/ExamplePortTwo.lean) | Exact involutions and side/corner cycles of the manuscript N=2 word, distinct Euler side/vertex counts | N=2 geometrical interpretation and full general case |
+| [ExampleTwoInventories](Erdos634Formal/ExampleTwoInventories.lean) | Explicit N=2 local cap/flat/side/angle inventories (pending latest CI audit) | Universal port soundness/completeness |
+| [TwoTileGeometry](Erdos634Formal/TwoTileGeometry.lean) | Explicit covering by two reflected right triangles; squared-distance isometry; intersection on median | General N tiling classification |
+| [RankOneCatalogue](Erdos634Formal/RankOneCatalogue.lean) | Finite enumeration of 7 primitive rank-one vectors up to sign/permutation among all bounded triples | Geometric argument imposing the bounded, balanced rows |
+| [RankOneSideCharts](Erdos634Formal/RankOneSideCharts.lean) | Positivity/triangle inequalities on 7 parametric charts, selected cosine and Pythagorean identities | Full analytic necessity and converse for arbitrary angle rows |
+| [NumericalSemigroupGeneration](Erdos634Formal/NumericalSemigroupGeneration.lean) | Formal generation of every cofinite finite-prefix scale set by `H` and residue generators, under explicit prefix-additivity assumption | Geometric proof of closure and tails for each tile family |
+
 All conditional inputs are **explicit theorem hypotheses**. None is
 introduced as an `axiom`, `sorry` or an `admit` for a missing
 geometric implication.
