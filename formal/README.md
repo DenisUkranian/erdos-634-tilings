@@ -29,6 +29,7 @@ below remain pending, regardless of the output of the legacy Python audit.
 | [AngleDictionaries](Erdos634Formal/AngleDictionaries.lean) | Forward algebraic direction for all four angle multiplicity dictionaries | Converse and irrationality arguments |
 | [ClassificationBridge](Erdos634Formal/ClassificationBridge.lean) | Conditional logical derivation of the exact quadratic classification formula | Geometric coefficient correctness, exhaustive primitive bases and eventual constructions |
 | [PrimitiveBases](Erdos634Formal/PrimitiveBases.lean) | Generic square-divisor descent from eligible coefficients to minimal bases | Proof that the 13 geometric coefficient families exhaust all counts |
+| [TriangleInequalities](Erdos634Formal/TriangleInequalities.lean) | Exact equivalence of strict triangle inequalities to three positive gap variables and linear side-row transformation (Criterion §2.1) | Rational feasibility algorithm for arbitrary row spaces |
 
 All conditional inputs are **explicit theorem hypotheses**. None is
 introduced as an `axiom`, `sorry` or an `admit` for a missing
