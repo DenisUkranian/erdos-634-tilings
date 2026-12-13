@@ -20,3 +20,5 @@ import Erdos634Formal.NumericalSemigroupGeneration
 import Erdos634Formal.ExampleTwoInventories
 import Erdos634Formal.BetaSemigroupBridge
 import Erdos634Formal.RankTwoDenominator
+import Erdos634Formal.PortPermutations
+import Erdos634Formal.InteriorCoverage
