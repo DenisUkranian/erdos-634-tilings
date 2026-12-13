@@ -10,3 +10,4 @@ import Erdos634Formal.TriangleInequalities
 import Erdos634Formal.PortEuler
 import Erdos634Formal.CriterionSupport
 import Erdos634Formal.PolynomialOverlap
+import Erdos634Formal.BracketWords
