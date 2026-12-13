@@ -49,7 +49,7 @@ $$
 $$
 A classification of W at scale three would decide $V$ on $U$. Formula (1) bounds the unknown correction in (3), without giving it a positive lower bound.
 
-[A restriction at scale three](W_NOTCH.md) rules out one class of W constructions throughout the undecided range. It does not determine $V$.
+[A restriction at scale three](W_REMAINDER.md) rules out one class of W constructions throughout the undecided range. It does not determine $V$.
 
 ## 1. Angles and prime measures
 

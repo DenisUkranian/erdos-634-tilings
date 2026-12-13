@@ -42,6 +42,56 @@ def blocks_fit(e, f, v, s):
     return True
 
 
+
+def arcs(L, current, events):
+    """Minimize the cyclic P,Q count directly, with the net jump at zero free."""
+    jumps = [0]*L
+    for t, amount in events:
+        jumps[t] += amount
+    jumps[0] = current*L - sum(jumps[1:])
+    q = [0]
+    for change in jumps:
+        q.append(q[-1]+change-current)
+    assert q[-1] == q[0]
+    shift = -min(q)-min(0, current)
+    return 2*(sum(q)+L*shift)+L*current
+
+
+def phase_checks():
+    # Work in units of b. Enumerate feasible (winding, nonzero phases, cost)
+    # for total cost eight, before imposing the actual jump vectors.
+    options = []
+    for r in range(2, 20, 2):
+        for p in range(4):
+            for k in range(2, 9-2*p, 2):
+                if k*(p+1) > 3*r:
+                    options.append((r, p, k))
+    assert options == [(2, 0, 8), (2, 1, 4), (2, 1, 6), (2, 2, 4), (2, 3, 2)]
+    tested = 0
+    for f in range(5, 19):
+        for e in range(f//2+1, (2*f+2)//3):
+            if gcd(e, f) != 1:
+                continue
+            L, b, d = e+f, f*f-e*e, f-e
+            assert (3*f-e)**2-(3*e-f)**2 == 8*b
+            # Extract jumps directly from shifted copies of p(x)(1+x).
+            z = (f, d, d, f)
+            def jump(h, j):
+                return sum(c*((h+i == j+1)-(h+i == j+2)) for i, c in enumerate(z))
+            assert [(jump(h, 0), jump(h, 3)) for h in range(3)] == [(0, 0), (e, f), (-f, -e)]
+            for t in range(L):
+                for u in range(L):
+                    for x, y in ((e, f), (f, e)):
+                        # Opposite copies, including a single off-zero event.
+                        cost = arcs(L, 2, [(t, x), (u, -x)]) + arcs(L, 0, [(t, y), (u, -y)])
+                        assert cost >= L*(2*L-x) > 4*b
+                        # Adjacent shifts, with index zero carrying positive current.
+                        cost = arcs(L, 1, [(t, -x), (u, -y)]) + arcs(L, -1, [(t, -y), (u, -x)])
+                        assert cost > 4*b
+                        tested += 2
+    print(tested, "cyclic phase comparisons passed")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("assertions required")
@@ -77,3 +127,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    phase_checks()

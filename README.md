@@ -25,6 +25,8 @@ Among $N\le X$ with $N\equiv2\pmod4$, the number of realizable counts has a thre
 
 [A fourth term for the census](research/2026-12-13/global/GAPS.md) identifies the leading correction to these three terms for the accepted counts. It comes from $9d$ with $d$ squarefree and only W at scale three left. The same argument gives an asymptotic for the number of distinct integers excluded by the new beta bound. Whether the remaining W counts are attainable is open.
 
+At [W scale three](research/2026-12-13/global/W_REMAINDER.md), any tiling for $1/2<e/f<2/3$ must change the initial cuts of the known construction. The remaining region cannot be tiled even with unrestricted directions. The [two-direction criterion](research/2026-12-13/global/W_NOTCH.md) applies at every scale.
+
 ## Double-angle triangles
 
 [Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_BAND.md) · [Count comparison](research/2026-12-13/global/winding.txt)

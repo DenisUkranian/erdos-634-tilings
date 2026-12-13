@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 20553,
-      "sha256": "aed90dddcd9c402f71577b556b7ea6534a3386a6c9d222ffc1a71b893d2262b2"
+      "bytes": 20867,
+      "sha256": "5203d6478ec51f1a6750c516e5af9a6cee22fc5500c7caee9abd11619f96fb67"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 9428,
-      "sha256": "16e5a642de6d573f3d1218fbd7c5e5c126fc54ebd05279bff6d295535b61ba8f"
+      "bytes": 9516,
+      "sha256": "a6460b654907cbb96709d5c0a32ae2763c80905c42e8e7bcaf0a266840769c0e"
     },
     "research/2026-12-13/beta2/APEX.md": {
       "bytes": 14370,
@@ -6959,8 +6959,8 @@
       "sha256": "fdb9f820182a7c5092f5ce765f838257d60ac8c708572f908387dd36520fa67a"
     },
     "research/2026-12-13/global/EXTERNAL.md": {
-      "bytes": 11098,
-      "sha256": "9af70b76d44ca9c827acc4e71de3800f939d21fdfdd36a4f803bb875a2aeac9d"
+      "bytes": 11213,
+      "sha256": "591f94c8bd89d42fe06b18caaac5267fdc564470719ab9e098bf7d515808a855"
     },
     "research/2026-12-13/global/F2.md": {
       "bytes": 10866,
@@ -6971,8 +6971,8 @@
       "sha256": "8b16a27bba01604d22c63a63feacdf359a226d1aa73461f660af6f86831f740c"
     },
     "research/2026-12-13/global/GAPS.md": {
-      "bytes": 22760,
-      "sha256": "1d6efd686cff7299da595e546afe14c32717089140f7411b6bd96a0b600d3a06"
+      "bytes": 22764,
+      "sha256": "334a055ce32e44476b9bcf74c0360694ff7be68a44f65579500bbebfb3abdc13"
     },
     "research/2026-12-13/global/GROUP1.md": {
       "bytes": 10140,
@@ -6995,8 +6995,8 @@
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 15578,
-      "sha256": "343b468705889579174acdf07ebcd0171be883316172b1b8427953152082cf60"
+      "bytes": 15802,
+      "sha256": "ae12f6f08c3e1fb37c2478f05c6a75cc7dea8dce508d202ef18c46f3d8f7c39e"
     },
     "research/2026-12-13/global/SPECTRUM.md": {
       "bytes": 12240,
@@ -7011,8 +7011,12 @@
       "sha256": "a1b112648ccef79387f4759a4f418d093fa2ba6cc1b6a74c906153e0d19dd133"
     },
     "research/2026-12-13/global/W_NOTCH.md": {
-      "bytes": 7026,
-      "sha256": "951e929f2d663d980646b4e9c939aec2fcdcd430a7435556784a6679a14e9892"
+      "bytes": 7210,
+      "sha256": "a14b7182f37225f69ce1963341931f1c877fb0e7e6a750e454d1c6f53e909fba"
+    },
+    "research/2026-12-13/global/W_REMAINDER.md": {
+      "bytes": 14963,
+      "sha256": "74ecf69a93b0b6c583348c04160f8830417e8a72b91479bde7f478e4c5218bfd"
     },
     "research/2026-12-13/global/alpha_counts.py": {
       "bytes": 1859,
@@ -7071,8 +7075,8 @@
       "sha256": "766c247327c089cb9d33fb7f9fb99e913cd7060e889e9173ff62cd6d459b68a1"
     },
     "research/2026-12-13/global/w_notch_check.py": {
-      "bytes": 2596,
-      "sha256": "a527c192afd7ec63360e1947f6fc5d39e73cdd3544b58de2f092b0ec04d9fa49"
+      "bytes": 4654,
+      "sha256": "9e1d32c71f700f38f53963b74bb5837f9e3a4d23841e99f42b5f971938e9b3e3"
     },
     "research/2026-12-13/global/winding.txt": {
       "bytes": 2137,

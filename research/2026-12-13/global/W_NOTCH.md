@@ -4,6 +4,8 @@
 
 At the first undecided scale of W one might try keeping the first two cuts of [Bonfioli's layout](https://github.com/ElVec1o/erdos634_primes_and_N200/blob/3680042ed966dd9b1ad052950b1e971fb2236e95/paper/erdos634_v3W2.tex) and completely rearranging the other pieces. We prove a limitation valid for any number of pieces, with arbitrary T-junctions. It applies when every remaining tile has its $a,c$ edges parallel to the two axes of the remaining region, in either order. The criterion also gives a direct construction.
 
+**Scale three.** The [component argument](W_REMAINDER.md) removes the restriction on tile directions at this scale for $1/2<e/f<2/3$, as long as the two initial regions are retained.
+
 ## 1. Two triangles in oblique coordinates
 
 Let $0<e<f$ be coprime integers, $a=ef,\ b=f^2-e^2,\ c=f^2$. Choose coordinate vectors of length $f$ meeting at angle $\beta$ opposite $b$ in the tile $(a,b,c)$. For integers $v>0,\ s\ge0$ with $fs\le ev$ take
