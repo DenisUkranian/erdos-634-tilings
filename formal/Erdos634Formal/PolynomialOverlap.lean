@@ -98,5 +98,36 @@ theorem positive_product_coefficient_iff_common_word
   rw [product_coefficient_eq_collision_count b m hb P Q]
   exact positive_collision_iff_common_accepted_word b m hb P Q hP hQ
 
+
+/-- Criterion §3.5, the bound preventing carries in a base-(K+1)
+integer product. The coefficient of X^n in a product of two 0/1
+polynomials has at most n+1 contributing pairs. -/
+theorem binary_polynomials_product_coeff_le
+    (p q : Polynomial ℕ)
+    (hp : ∀ n, p.coeff n ≤ 1) (hq : ∀ n, q.coeff n ≤ 1)
+    (n : ℕ) :
+    (p * q).coeff n ≤ n + 1 := by
+  rw [Polynomial.coeff_mul]
+  calc
+    (∑ ij ∈ Finset.Nat.antidiagonal n,
+        p.coeff ij.1 * q.coeff ij.2)
+      ≤ ∑ _ij ∈ Finset.Nat.antidiagonal n, (1 : ℕ) := by
+          apply Finset.sum_le_sum
+          intro ij hij
+          exact (Nat.mul_le_mul (hp ij.1) (hq ij.2)).trans_eq (by norm_num)
+    _ = n + 1 := by simp
+
+/-- Every coefficient below the requested position K is strictly
+smaller than the chosen base K+1, so ordinary integer evaluation
+has no carry into these positions. This is the arithmetic reason the
+two floor divisions in Criterion Theorem 1 work. -/
+theorem binary_product_coeff_lt_encoding_base
+    (K : ℕ) (p q : Polynomial ℕ)
+    (hp : ∀ n, p.coeff n ≤ 1) (hq : ∀ n, q.coeff n ≤ 1)
+    (n : ℕ) (hn : n < K) :
+    (p*q).coeff n < K + 1 := by
+  have h := binary_polynomials_product_coeff_le p q hp hq n
+  omega
+
 end PolynomialOverlap
 end Erdos634
