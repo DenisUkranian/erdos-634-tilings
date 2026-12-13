@@ -69,7 +69,7 @@ theorem period_multiples (H : ℕ) (flag : ℕ → Bool) :
   intro k
   induction k with
   | zero =>
-      simpa using (Generated.zero H flag)
+      simpa using (show Generated H flag 0 from Generated.zero)
   | succ k ih =>
       simpa [Nat.mul_succ] using
         (Generated.addPeriod ih)
@@ -80,7 +80,7 @@ theorem residue_progression (H : ℕ) (flag : ℕ → Bool)
     ∀ k : ℕ, Generated H flag (generator H flag r + H*k) := by
   have hstart : Generated H flag (generator H flag r) := by
     simpa using (Generated.addResidue r hr hrH
-      (Generated.zero H flag))
+      (show Generated H flag 0 from Generated.zero))
   intro k
   induction k with
   | zero =>
@@ -97,7 +97,7 @@ theorem window_implies_generated
   intro t ht
   by_cases hzero : t = 0
   · subst t
-    exact Generated.zero H flag
+    exact Generated.zero
   have hpos : 0 < t := Nat.pos_of_ne_zero hzero
   have hrepr := (positive_iff_progression H flag hH t hpos).mp ht
   rcases hrepr with ⟨k, hk⟩ | ⟨r, k, hr, hrH, hk⟩
