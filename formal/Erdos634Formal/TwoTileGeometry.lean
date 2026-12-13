@@ -111,7 +111,7 @@ theorem interior_left_strict (a b : ℝ) (p : Point)
   have hmono := interior_mono hsub hp
   have hproj : p ∈
       (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Iic a) :=
-    (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
+    (isOpenMap_fst.interior_preimage_subset_preimage_interior) hmono
   simpa using hproj
 
 /-- Points in the topological interior of the right triangle lie
@@ -126,7 +126,7 @@ theorem interior_right_strict (a b : ℝ) (p : Point)
   have hmono := interior_mono hsub hp
   have hproj : p ∈
       (Prod.fst : Point → ℝ) ⁻¹' interior (Set.Ici a) :=
-    (interior_preimage_subset_preimage_interior isOpenMap_fst) hmono
+    (isOpenMap_fst.interior_preimage_subset_preimage_interior) hmono
   simpa using hproj
 
 /-- Full topological interior-disjointness of the two congruent
