@@ -39,8 +39,8 @@
       "sha256": "4cb30c8ed16e88c67311dc8ef068fdcfe0436ddf04cec20a4a2d61547db3fcfd"
     },
     "README.md": {
-      "bytes": 17859,
-      "sha256": "968ff82008bd538d23c9647d85818651eca4cfad71ca8733635d5b92466a0bc5"
+      "bytes": 18237,
+      "sha256": "62ed8b7f9483283d72c4a7f82ab8ad77db190132d8a971ee7458cf3daf726652"
     },
     "REPRODUCIBILITY.md": {
       "bytes": 45308,
@@ -6639,8 +6639,8 @@
       "sha256": "7aecc939bf586f735e656cbb1882fffb1a0262cfd25181efcec4af3fa0afd659"
     },
     "research/2026-12-13/SHA256SUMS.txt": {
-      "bytes": 6311,
-      "sha256": "5e3b46df3a6f958df75e79ba06e14c6139cf76d8632c7ee2b0eec89baad03223"
+      "bytes": 6490,
+      "sha256": "6f720e8eeb214766ea957737e6b6dd42ed62c16ae05750bc6e3daf4d0bcec278"
     },
     "research/2026-12-13/beta2/APEX.md": {
       "bytes": 14370,
@@ -6826,6 +6826,10 @@
       "bytes": 6921,
       "sha256": "304a664526b6805e4240dedda6daccafaa0680ce9ee0a59b00238b7d5bc2fbca"
     },
+    "research/2026-12-13/global/DIRECTIONS.md": {
+      "bytes": 11773,
+      "sha256": "a2e702ad4f29516e6f5796009a9be7391c01413485b9c660252e6576d1e08ca5"
+    },
     "research/2026-12-13/global/DOUBLE_FIVE.md": {
       "bytes": 9547,
       "sha256": "4208ad85d4e98f930658dd133a385c2783dbc983720046ba4e6f747b777179c4"
@@ -6890,13 +6894,17 @@
       "bytes": 8543,
       "sha256": "cfcb1d517e47108dd1bff0e53acaab46f0a949557b431538ab244501c7e5dbc7"
     },
+    "research/2026-12-13/global/NORM_DIRECTIONS.md": {
+      "bytes": 10262,
+      "sha256": "0cb25c4e4e34a1fd01103cf7486307d9afe163842fe5ab40ec126a37e937144a"
+    },
     "research/2026-12-13/global/POLYNOMIAL.md": {
       "bytes": 4856,
       "sha256": "05cd312b71dfc437303effa77bf5f6967de01b728ed81dfbe3a0e6414d610eaf"
     },
     "research/2026-12-13/global/README.md": {
-      "bytes": 10823,
-      "sha256": "5fe2ff7597f9624bb8ea4bd88b40139131557309cbdf4f07cf3ce30cbd022b22"
+      "bytes": 11567,
+      "sha256": "77e9ddc141b9c6a62e1d27cac33551d39b63c195419b33ea92fd54c5b27fa448"
     },
     "research/2026-12-13/global/census.py": {
       "bytes": 13822,
@@ -6927,8 +6935,8 @@
       "sha256": "9468de752b5d39480337aff884e87a8633ff4baef48f3826696c6917f9645907"
     },
     "research/2026-12-13/global/group1_check.py": {
-      "bytes": 1924,
-      "sha256": "fafb9d022be06c14695fe469e1da19e392a9ad73fbb32912e6a67cef8bf85dcf"
+      "bytes": 6515,
+      "sha256": "595cd09254b1863cfd138574fdd80babddfb11f9e776906edcbaf86e9d3e9dfc"
     },
     "research/2026-12-13/global/winding.txt": {
       "bytes": 1884,
