@@ -180,5 +180,119 @@ theorem row_right_pythagorean_identity (t : ℝ) :
     (2*t)^2 + (1-t^2)^2 = (1+t^2)^2 := by
   ring
 
+
+/-! ## Converse statements: the seven chart ranges are *exact*. -/
+
+/-- The 120-degree polynomial chart is nondegenerate precisely on
+the interval (1/2,1). -/
+theorem row_120_iff_triangle (t : ℝ) :
+    StrictTriangle (1-t^2) (2*t-1) (1+t^2-t) ↔
+      (1/2:ℝ) < t ∧ t < 1 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    have hgt : (1/2:ℝ) < t := by linarith
+    refine ⟨hgt, ?_⟩
+    by_contra hn
+    have htle : 1 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (2*t-1)*(t-1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_120_is_triangle t hl hu
+
+/-- The second chart's interval is also necessary. -/
+theorem row_three_two_iff_triangle (t : ℝ) :
+    StrictTriangle t (1-t^2) 1 ↔ 0 < t ∧ t < 1 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    refine ⟨ha, ?_⟩
+    by_contra hn
+    have hge : 1 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (t-1)*(t+1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_three_two_is_triangle t hl hu
+
+/-- The cubic chart also has exactly the claimed triangle range. -/
+theorem row_quarter_iff_triangle (t : ℝ) :
+    StrictTriangle (1-t^2) (2*t-t^3) 1 ↔ 0 < t ∧ t < 1 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    have h2 : 0 < 2-t^2 := by linarith
+    have hpos : 0 < t := by
+      by_contra hn
+      have hnonpos : t ≤ 0 := le_of_not_gt hn
+      have hp : t*(2-t^2) ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg hnonpos h2.le
+      nlinarith [hp]
+    refine ⟨hpos, ?_⟩
+    by_contra hn
+    have hge : 1 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (t-1)*(t+1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_quarter_is_triangle t hl hu
+
+/-- The double-angle chart's interval is exact. -/
+theorem row_double_angle_iff_triangle (t : ℝ) :
+    StrictTriangle 1 (t^2-1) t ↔ 1 < t ∧ t < 2 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    have h1 : 1 < t := by
+      by_contra hn
+      have hle : t ≤ 1 := le_of_not_gt hn
+      have hp : 0 ≤ (1-t)*(t+1) :=
+        mul_nonneg (by linarith) (by linarith)
+      nlinarith [hp]
+    refine ⟨h1, ?_⟩
+    by_contra hn
+    have hge : 2 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (t-2)*(t+1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_double_angle_is_triangle t hl hu
+
+/-- Pythagorean chart's interval is exact. -/
+theorem row_right_angle_iff_triangle (t : ℝ) :
+    StrictTriangle (2*t) (1-t^2) (1+t^2) ↔
+      0 < t ∧ t < 1 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    have hp0 : 0 < t := by linarith
+    refine ⟨hp0, ?_⟩
+    by_contra hn
+    have hge : 1 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (t-1)*(t+1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_right_angle_is_triangle t hl hu
+
+/-- The 60-degree polynomial chart is nondegenerate precisely on
+(-1/2,1). -/
+theorem row_60_iff_triangle (t : ℝ) :
+    StrictTriangle (1-t^2) (2*t+1) (1+t^2+t) ↔
+      (-1/2:ℝ) < t ∧ t < 1 := by
+  constructor
+  · intro h
+    rcases h with ⟨ha, hb, hc, hab, hba, hca⟩
+    have hgt : (-1/2:ℝ) < t := by linarith
+    refine ⟨hgt, ?_⟩
+    by_contra hn
+    have hge : 1 ≤ t := le_of_not_gt hn
+    have hp : 0 ≤ (2*t+1)*(t-1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hp]
+  · rintro ⟨hl, hu⟩
+    exact row_60_is_triangle t hl hu
+
 end RankOneSideCharts
 end Erdos634
