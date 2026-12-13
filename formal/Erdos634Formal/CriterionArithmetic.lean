@@ -110,5 +110,68 @@ theorem evalWord_complement (b : ℕ) (hb : 0 < b)
                 congrArg (fun z : ℕ => b * z) heq
         _ = b ^ rest.length * b := by ring
 
+
+/-- The first position of a valid positional word is its residue modulo b. -/
+theorem evalWord_mod (b a : ℕ) (rest : List ℕ) (ha : a < b) :
+    evalWord b (a :: rest) % b = a := by
+  simp [evalWord, Nat.add_mod, Nat.mod_eq_of_lt ha]
+
+/-- Positional encoding is injective among words of the same length with
+digits strictly below the base. Equality of lengths is essential, because
+trailing zeroes do not change the encoding. -/
+theorem evalWord_injective_fixed_length (b : ℕ) (hb : 0 < b) :
+    ∀ xs ys : List ℕ, xs.length = ys.length →
+      (∀ a ∈ xs, a < b) → (∀ a ∈ ys, a < b) →
+      evalWord b xs = evalWord b ys → xs = ys := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro ys hlen _ _ _
+      cases ys with
+      | nil => rfl
+      | cons y ys => simp at hlen
+  | cons a xs ih =>
+      intro ys hlen hxs hys heq
+      cases ys with
+      | nil => simp at hlen
+      | cons a' ys =>
+          have ha : a < b := hxs a (by simp)
+          have ha' : a' < b := hys a' (by simp)
+          have hmod := congrArg (fun z : ℕ => z % b) heq
+          rw [evalWord_mod b a xs ha, evalWord_mod b a' ys ha'] at hmod
+          have hmul : b * evalWord b xs = b * evalWord b ys := by
+            simp only [evalWord] at heq
+            rw [hmod] at heq
+            omega
+          have htail : evalWord b xs = evalWord b ys :=
+            Nat.mul_left_cancel hb hmul
+          have hlen' : xs.length = ys.length := by simpa using hlen
+          have hxs' : ∀ x ∈ xs, x < b := by
+            intro x hx
+            exact hxs x (by simp [hx])
+          have hys' : ∀ x ∈ ys, x < b := by
+            intro x hx
+            exact hys x (by simp [hx])
+          have hrest := ih ys hlen' hxs' hys' htail
+          simp [hmod, hrest]
+
+/-- A pair of complementary word exponents sums to b^length - 1
+if and only if the underlying valid words are identical.
+This is the arithmetic heart of the two-bracketing encoding. -/
+theorem complementary_exponents_match (b : ℕ) (hb : 0 < b)
+    (xs ys : List ℕ) (hlen : xs.length = ys.length)
+    (hx : ∀ a ∈ xs, a < b) (hy : ∀ a ∈ ys, a < b) :
+    evalWord b xs + evalWord b (complementWord b ys) + 1 =
+      b ^ xs.length ↔ xs = ys := by
+  constructor
+  · intro heq
+    have hcomp := evalWord_complement b hb ys hy
+    rw [← hlen] at hcomp
+    have hword : evalWord b xs = evalWord b ys := by omega
+    exact evalWord_injective_fixed_length b hb xs ys hlen hx hy hword
+  · intro hxy
+    subst ys
+    exact evalWord_complement b hb xs hx
+
 end CriterionArithmetic
 end Erdos634
