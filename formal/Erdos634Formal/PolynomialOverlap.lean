@@ -20,11 +20,11 @@ namespace PolynomialOverlap
 open CriterionArithmetic CriterionSupport
 
 /-- Formal generating polynomial for the words accepted by the first test. -/
-def directPolynomial (b : ℕ) (P : Finset (List ℕ)) : Polynomial ℕ :=
+noncomputable def directPolynomial (b : ℕ) (P : Finset (List ℕ)) : Polynomial ℕ :=
   ∑ p ∈ P, (Polynomial.X : Polynomial ℕ) ^ (evalWord b p)
 
 /-- The second test uses the digitwise complements. -/
-def complementaryPolynomial (b : ℕ) (Q : Finset (List ℕ)) : Polynomial ℕ :=
+noncomputable def complementaryPolynomial (b : ℕ) (Q : Finset (List ℕ)) : Polynomial ℕ :=
   ∑ q ∈ Q, (Polynomial.X : Polynomial ℕ) ^
     (evalWord b (complementWord b q))
 
@@ -41,11 +41,16 @@ theorem product_coefficient_eq_collision_count
     (((∑ p ∈ P, (Polynomial.X : Polynomial ℕ) ^ (evalWord b p)) *
         (∑ q ∈ Q, (Polynomial.X : Polynomial ℕ) ^
           evalWord b (complementWord b q))).coeff (b ^ m - 1))
-      = ∑ p ∈ P, ∑ q ∈ Q,
+      = ∑ q ∈ Q, ∑ p ∈ P,
           (((Polynomial.X : Polynomial ℕ) ^ evalWord b p) *
             (Polynomial.X : Polynomial ℕ) ^
                 evalWord b (complementWord b q)).coeff (b ^ m - 1) := by
-          simp only [Finset.sum_mul, Finset.mul_sum, Polynomial.coeff_sum]
+          simp only [Finset.sum_mul, Finset.mul_sum, Polynomial.finsetSum_coeff]
+    _ = ∑ p ∈ P, ∑ q ∈ Q,
+          (((Polynomial.X : Polynomial ℕ) ^ evalWord b p) *
+            (Polynomial.X : Polynomial ℕ) ^
+                evalWord b (complementWord b q)).coeff (b ^ m - 1) := by
+          rw [Finset.sum_comm]
     _ = ∑ p ∈ P, ∑ q ∈ Q,
           if ExponentsCoincide b m p q then 1 else 0 := by
           apply Finset.sum_congr rfl
