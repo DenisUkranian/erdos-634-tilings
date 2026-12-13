@@ -87,13 +87,13 @@ theorem no_double_membership (P : ι → Set α) (T : Set α)
 winding argument in Criterion §1, conditional only on its key identity. -/
 theorem interiors_do_not_overlap
     [TopologicalSpace α] (P : ι → Set α) (T : Set α)
-    (h : UnitCountIdentity (fun i => Set.interior (P i)) (Set.interior T))
+    (h : UnitCountIdentity (fun i => interior (P i)) (interior T))
     (i j : ι) (hij : i ≠ j) :
-    Disjoint (Set.interior (P i)) (Set.interior (P j)) := by
+    Disjoint (interior (P i)) (interior (P j)) := by
   rw [Set.disjoint_left]
   intro x hi hj
   exact no_double_membership
-    (fun k => Set.interior (P k)) (Set.interior T) h i j hij x hi hj
+    (fun k => interior (P k)) (interior T) h i j hij x hi hj
 
 
 /-- The manuscript's "taking closures gives exact coverage" step:
@@ -103,19 +103,19 @@ CLOSED pieces. The finite union is closed automatically. -/
 theorem regular_closed_cover
     [TopologicalSpace α]
     (P : ι → Set α) (T : Set α)
-    (h : UnitCountIdentity (fun i => Set.interior (P i)) (Set.interior T))
-    (hPregular : ∀ i, closure (Set.interior (P i)) = P i)
-    (hTregular : closure (Set.interior T) = T) :
+    (h : UnitCountIdentity (fun i => interior (P i)) (interior T))
+    (hPregular : ∀ i, closure (interior (P i)) = P i)
+    (hTregular : closure (interior T) = T) :
     (⋃ i, P i) = T := by
   have hInt (x : α) :
-      x ∈ Set.interior T ↔
-        ∃ i, x ∈ Set.interior (P i) :=
-    unit_count_mem_iff (fun i => Set.interior (P i))
-      (Set.interior T) h x
+      x ∈ interior T ↔
+        ∃ i, x ∈ interior (P i) :=
+    unit_count_mem_iff (fun i => interior (P i))
+      (interior T) h x
   have hIntoT : (⋃ i, P i) ⊆ T := by
     apply Set.iUnion_subset
     intro i
-    have hSubset : Set.interior (P i) ⊆ Set.interior T := by
+    have hSubset : interior (P i) ⊆ interior T := by
       intro x hx
       exact (hInt x).mpr ⟨i, hx⟩
     have hClosedSubset := closure_mono hSubset
@@ -127,7 +127,7 @@ theorem regular_closed_cover
   have hUnionClosed : IsClosed (⋃ i, P i) :=
     isClosed_iUnion_of_finite hPclosed
   have hFromT : T ⊆ ⋃ i, P i := by
-    have hSubset : Set.interior T ⊆ ⋃ i, P i := by
+    have hSubset : interior T ⊆ ⋃ i, P i := by
       intro x hx
       obtain ⟨i, hi⟩ := (hInt x).mp hx
       exact Set.mem_iUnion.mpr ⟨i, interior_subset hi⟩
@@ -140,12 +140,12 @@ and regular closedness, with no geometric-overlap loophole at edges. -/
 theorem exact_dissection_from_indicator
     [TopologicalSpace α]
     (P : ι → Set α) (T : Set α)
-    (h : UnitCountIdentity (fun i => Set.interior (P i)) (Set.interior T))
-    (hPregular : ∀ i, closure (Set.interior (P i)) = P i)
-    (hTregular : closure (Set.interior T) = T) :
+    (h : UnitCountIdentity (fun i => interior (P i)) (interior T))
+    (hPregular : ∀ i, closure (interior (P i)) = P i)
+    (hTregular : closure (interior T) = T) :
     (⋃ i, P i) = T ∧
       ∀ i j : ι, i ≠ j →
-        Disjoint (Set.interior (P i)) (Set.interior (P j)) := by
+        Disjoint (interior (P i)) (interior (P j)) := by
   constructor
   · exact regular_closed_cover P T h hPregular hTregular
   · intro i j hij
