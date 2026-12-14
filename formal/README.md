@@ -41,6 +41,7 @@ below remain pending, regardless of the output of the legacy Python audit.
 | [TwoTileGeometry](Erdos634Formal/TwoTileGeometry.lean) | Explicit covering by two reflected right triangles; squared-distance isometry; intersection on median | General N tiling classification |
 | [RankOneCatalogue](Erdos634Formal/RankOneCatalogue.lean) | Finite enumeration of 7 primitive rank-one vectors up to sign/permutation among all bounded triples | Geometric argument imposing the bounded, balanced rows |
 | [RankOneSideCharts](Erdos634Formal/RankOneSideCharts.lean) | Positivity/triangle inequalities on 7 parametric charts, selected cosine and Pythagorean identities | Full analytic necessity and converse for arbitrary angle rows |
+| [ActualIndicatorBridge](Erdos634Formal/ActualIndicatorBridge.lean) | Unit interior-indicator identity, with explicit regularity, interior-identification, congruence and cardinality assumptions, implies the genuine geometric `IsTriangleTileCount N` predicate | Deriving the indicator identity from the port certificates and discharging geometric regularity lemmas |
 | [NumericalSemigroupGeneration](Erdos634Formal/NumericalSemigroupGeneration.lean) | Formal generation of every cofinite finite-prefix scale set by `H` and residue generators, under explicit prefix-additivity assumption | Geometric proof of closure and tails for each tile family |
 
 All conditional inputs are **explicit theorem hypotheses**. None is
