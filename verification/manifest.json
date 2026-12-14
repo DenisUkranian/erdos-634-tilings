@@ -507,8 +507,8 @@
       "sha256": "8da6741a0b62e34e0ddaf04d065633287786a1a3d74d5ed5ef52715dc4ed106f"
     },
     "formal/Erdos634Formal/ActualIndicatorBridge.lean": {
-      "bytes": 2558,
-      "sha256": "ad4ecaaeaa90ed6a82fccbb44e53e0aca0709f86a04711c6cedbe94145720e31"
+      "bytes": 2570,
+      "sha256": "94ea3239e8248556afe871f1c967f6b7960e79f2698a6146614e4a4a2a27c1fe"
     },
     "formal/Erdos634Formal/AngleDictionaries.lean": {
       "bytes": 2839,
