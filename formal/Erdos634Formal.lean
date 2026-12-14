@@ -24,4 +24,5 @@ import Erdos634Formal.PortPermutations
 import Erdos634Formal.InteriorCoverage
 import Erdos634Formal.GeometricTarget
 import Erdos634Formal.ClassificationAsActualGeometry
+import Erdos634Formal.BoundaryFreeCoverage
 import Erdos634Formal.ActualIndicatorBridge
