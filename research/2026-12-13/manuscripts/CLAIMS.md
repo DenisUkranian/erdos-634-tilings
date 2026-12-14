@@ -7,7 +7,7 @@ assertion and its future fully typed Lean formulation. "Pending" means
 | ID | Document / section | Obligation | Status |
 |---|---|---|---|
 | C1 | Criterion §1 | Actual dissection ⇒ connected port certificate, including T-junctions | Pending: geometry |
-| C2 | Criterion §1 | Port certificate + positive side/angle solution ⇒ geometric dissection and disjoint coverage | Pending: topological development/winding |
+| C2 | Criterion §1 | Port certificate + positive side/angle solution ⇒ geometric dissection and disjoint coverage | Partial Lean: an exact unit interior-indicator identity now implies genuine triangular tiling (given explicitly stated simplex-regularity and interior-identification hypotheses); the port-to-winding implication remains unproved |
 | C3 | Criterion §2.1–2.3 | Exact elimination of side and angle variables by rational kernels, seven charts and cyclotomic test | Partial Lean: strict triangle gap variables and four dictionary soundness; converses, rational kernels and cyclotomic test pending |
 | C4 | Criterion §3.1–3.3 | Dyck-word matching gives spherical, connected port maps and conversely | Partial Lean: finite P/Q bracket parser, N=2 involution and cycle witnesses; general map-to-word equivalence pending |
 | C5 | Criterion §3.4–3.5 | Complementary base-96 exponents agree iff letters/words agree | Partial Lean: exact word-overlap and polynomial coefficient equality proved; recurrence correctness remains unproved |
