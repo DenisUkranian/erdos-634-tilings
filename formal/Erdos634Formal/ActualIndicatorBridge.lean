@@ -43,6 +43,7 @@ theorem tile_count_of_unit_indicator
     (hinterior : ∀ t : tiles,
       t.1.interior = interior t.1.closedInterior) :
     IsTriangleTileCount N := by
+  classical
   let P : tiles → Set (EuclideanSpace ℝ (Fin 2)) :=
     fun t => t.1.closedInterior
   have hsplit :=
