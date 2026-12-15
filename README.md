@@ -1,104 +1,31 @@
-# Erdős Problem 634 — How many congruent triangles can tile a triangle?
+# Erdős Problem 634
 
-[Erdős problem 634](https://www.erdosproblems.com/634) asks which integers $N$ can occur when a triangle is cut into $N$ congruent triangles. The pieces may be reflected, and one edge may meet several shorter edges.
+[Angle classification (PDF)](paper/EP634_Angle_Classification.pdf) · [Integer criterion (PDF)](paper/EP634_Bivariate.pdf) · [Lean proofs](lean/) · [280-tile example](#a-dissection-into-280-tiles)
 
-[Project page with the 280-triangle dissection](https://denisukranian.github.io/erdos-634-tilings/).
+For which positive integers $N$ can a triangle be cut into exactly $N$ congruent triangles? Both shapes may vary. Reflections and T-junctions are allowed.
 
-## How many shapes can one count admit?
+**When are there infinitely many shapes?** The [classification theorem](lean/angles/EP634/FanFinal.lean) gives the same answer for tile shapes, outer triangles and pairs of shapes, up to similarity.
 
-[Infinitely many shapes](research/2026-12-13/global/INFINITE.md) occur exactly for squares and twice squares. For every other count there are at most $O(N^3)$ possible tile shapes up to similarity. Each [map of whole sides](research/2026-12-13/global/SHAPES.md) needs at most two side equations and two angle equations. A [separator argument](research/2026-12-13/global/SEPARATOR.md) gives a theoretical decision bound of $2^{O(\sqrt N)}$ without a prior shape classification. These manuscript results leave the general existence question open.
-
-## Beta triangles at every scale
-
-[**Height bound**](research/2026-12-13/beta2/HEIGHT_BOUND.md) · [Results](research/2026-12-13/beta2/README.md) · [First feasible scale](research/2026-12-13/beta2/SCALES.md)
-
-For the beta tile $(ef,f^2-e^2,f^2)$ a tiling at scale $M$ requires $M(f^2-e^2)\ge f^2$. At scale two the [border case](research/2026-12-13/beta2/EXACT_HEIGHT.md) sharpens this to **$2(f^2-e^2)\ge f(f+1)$**. For $2e>f$ [both exterior legs](research/2026-12-13/beta2/SHIFT_ALL.md) have to start with $f$ identical edges of length $f^2$. Together with earlier bounds and constructions this gives the order $\Theta(f/\min(e,f-e))$ for the first feasible scale.
-
-The [scale-two bound](research/2026-12-13/beta2/QUARTIC.md) improves $3e<2f$ to
 $$
-4e^4-11e^2f^2+4f^4>f(2f^2-e^2),\qquad
-e/f<\sqrt{(11-\sqrt{57})/8}=0.656712\ldots .
+\boxed{N=k^2\quad\text{or}\quad N=2k^2,\qquad k\in\mathbb{Z}_{>0}.}
 $$
-The [equality case for the interval bound](research/2026-12-13/beta2/SATURATION.md) limits how many tiles can share a direction and a label. The new condition removes [208 more integers](research/2026-12-13/beta2/quartic_check.txt) from the residual set through one million. For [four times a prime](research/2026-12-13/beta2/FOUR_PRIME.md) the improvement excludes infinitely many counts. The scale-two classification is incomplete.
 
-## Counting distinct integers
+A triangular grid realizes every tile shape at $k^2$. Reflecting a right triangle across a leg and subdividing gives the second family. After removing these families, the number of candidate pairs to test for any $N$ is at most
 
-[Three terms for actual counts](research/2026-12-13/global/SPECTRUM.md) · [Divisor test and residual size](research/2026-12-13/global/DIVISOR.md) · [Checks through one million](research/2026-12-13/global/divisor_check.txt)
+$$
+58\,387+1\,025(N+1)^2.
+$$
 
-Among $N\le X$ with $N\equiv2\pmod4$, the number of realizable counts has a three-term expansion. Its leading term is $C X/\sqrt{\log X}$ with $C\approx0.24463$. The full spectrum still has two unknown contributions in this expansion. A separate result gives matching upper and lower bounds on the size of the unresolved set of the census. Scale five alone already has that order of growth.
+**Which counts occur?** The [angle criterion](lean/angles/EP634/FanFinal.lean) checks the remaining pairs by a finite placement test. The [second proof](lean/bivariate/EP634/TwoGrid.lean) gives an equivalent Boolean test using integer arithmetic. The quadratic bound counts shapes before placement. The search can still be exponential, and these papers give no verdict for $N=2875$.
 
-[A fourth term for the census](research/2026-12-13/global/GAPS.md) identifies the leading correction to these three terms for the accepted counts. It comes from $9d$ with $d$ squarefree and only W at scale three left. The same argument gives an asymptotic for the number of distinct integers excluded by the new beta bound. Whether the remaining W counts are attainable is open.
+## A dissection into 280 tiles
 
-At [W scale three](research/2026-12-13/global/W_REMAINDER.md), any tiling for $1/2<e/f<2/3$ must change the initial cuts of the known construction. The remaining region cannot be tiled even with unrestricted directions. The [two-direction criterion](research/2026-12-13/global/W_NOTCH.md) applies at every scale.
+An isosceles triangle with sides $90,90,140$ splits into 280 copies of a triangle with sides $5,6,9$.
 
-## Double-angle triangles
+[![The 280 triangles, colored by the direction of their shortest side.](paper/tiling_280.svg)](paper/checks/tiling_280.csv)
 
-[Scale three](research/2026-12-13/global/DOUBLE_THREE.md) · [Scale four](research/2026-12-13/global/DOUBLE_FOUR_FINISH.md) · [Scale five](research/2026-12-13/global/DOUBLE_FIVE_CUT.md) · [Count comparison](research/2026-12-13/global/winding.txt)
+The two areas are $2800\sqrt{2}$ and $10\sqrt{2}$. To check that the pieces also fit, one program tests [all 39,060 pairs](paper/checks/verify.py). A second checks [208 vertical strips](paper/checks/verify_slices.py) using the same [exact coordinates](paper/checks/tiling_280.csv).
 
-For coprime $u<v<2u$, put $b=v^2-u^2$. The double-angle triangle has legs $mub$ and base $mvb$, and the tile has sides $u^2,b,uv$. A tiling requires **$m\ge5$**, with $2v\ge3u$ at $m=5$. The refined scale-five test removes 408 further integers through one million. The [isolated divisor theorem](research/2026-12-13/global/ISOLATED.md) shows that the removed set and the remaining set have the same order of growth.
+[Problem statement](https://www.erdosproblems.com/634) · [Papers and sources](paper/) · [Verification logs](lean/#verification) · [Earlier work and credits](PRIORITY.md)
 
-These results are manuscript proofs with reproducible arithmetic checks. Their geometric arguments have no Lean verification or external peer review.
-
-## Theta and alpha triangles
-
-[The first scale in Bonfioli’s band construction](research/2026-12-13/global/THETA_FRAME.md) has a closed formula. For coprime $1\le e<f$ with $f>e^2$, at most one scale remains undecided for the theta tile. A [free product obstruction](research/2026-12-13/global/BRICKS.md) gives the exact limit of a wider class of fillings. The construction also applies to alpha. It adds 1,457 positive integers to the filters through one million, including previously published examples.
-
-[Counting the remaining alpha parameters](research/2026-12-13/global/ALPHA_COUNTS.md) gives a three-term asymptotic with powers $5/11$, $3/7$ and $2/5$. At every scale $g\ge2$ and gap $d=f-e\ge2$ the two constructions cover every pair with $e\le2(g-1)d^2$. The count measures the limits of two constructions. Other tilings may exist.
-
-## All thirteen families
-
-[**Global reduction and proofs**](research/2026-12-13/global/README.md) · [Single-count test](research/2026-12-13/global/criterion.py) · [Census through one million](research/2026-12-13/global/census.txt)
-
-There are direction bounds for all thirteen rows. In the [first six](research/2026-12-13/global/DIRECTIONS.md) the exponent span is at most $3(\lfloor N/(2b)\rfloor+E)$ with $E\le2$. In the [other seven](research/2026-12-13/global/NORM_DIRECTIONS.md) every occupied cell except possibly one contains at least $2c$ tiles, even for composite $c$. These are necessary conditions.
-
-[Two families of tests](research/2026-12-13/global/NORM_COUNTS.md) cover 25,654 of the 35,487 integers left by the chosen filters through one million. A uniform estimate bounds the number outside these two tests for arbitrary cutoffs.
-
-The [F2 and F3 constructions](research/2026-12-13/global/F2.md) work at every integral scale $h\ge3$. For fixed squarefree $d$, [a divisor test across all families](research/2026-12-13/global/FIXED.md) differs from actual existence for at most $O_{d,\varepsilon}(X^\varepsilon)$ multipliers $m\le X$ in $N=dm^2$. These are manuscript results. The structural classification remains open.
-
-## Earlier results and individual counts
-
-**An off-path charged lift needs at least 149 or 171 unmatched tiles** on the 3431 and 5063 boards, respectively. At equality only two positioned boundary paths survive on either board. Each fixes the number of tiles remaining outside the middle lift. In the minimum odd-population regimes of 111 and 215 tiles, the respective unmatched floors are 175 and 217. [Minimum-layer proof](research/2026-11-26/semiprimes/charge-variation/MINIMUM_ODD_BANKS.md). Both numbers remain open. [Three-cut proof and exact boundary replay](research/2026-11-26/semiprimes/charge-variation/CHARGED_SEAM.md).
-
-**Odd charge variation is at most 45 at 3431 and 63 at 5063.** Each nonzero gate outside the odd charge subtree requires at least two extra blocks of tiles. [Branch reserve and replay](research/2026-11-26/semiprimes/charge-variation/OFF_HULL.md). These bounds count charged lifted cells and the actual even tiles reaching their long-side gates. Every ordinary 86-tile cell at 5063 must have exactly 43 tiles of each sign. At 3431 at most three ordinary monochromatic lifts of size 74 or 111 can occur on the whole board. Both original counts remain open. [Proof and exact replay on two complete 143 tilings](research/2026-11-26/semiprimes/charge-variation/README.md).
-
-**Unsigned joint-cell populations and the 215-tile case.** In any tiling of either remaining F2 board, every ordinary Euclidean joint cell has positive and negative populations separately divisible by the long side $c$. A single tree records the charge and the physical long-edge contacts between lifted cells. At 5063 this eliminates every split of 215 odd tiles: all 215 must lie in the one native height-one lift. The earlier 218,905 phase and sign schemes reduce to one. The native case and larger odd populations remain open, as does 3431. [Proofs, independent area argument and exact replay](research/2026-11-26/semiprimes/joint-cell-tree/README.md).
-
-**At least 109 unmatched tiles at 3431.** At the former lower endpoint of 107, both possible first-cut angular inventories contradict the positioned second-cut path. On either target an exterior-free terminal cut needs at least 16 unmatched owners. If either prime tree has an occupied exterior-free short node, the total unmatched population rises to at least 123 at 3431 or 165 at 5063. An exact 5063 local polygon realizes the 16-owner cut with two parent tiles. Both original counts remain open. [Proofs, coordinates and independent checks](research/2026-11-26/semiprimes/terminal-contact/README.md).
-
-**Nested cuts bound the unmatched population.** A full 3431 or 5063 tiling needs at least 107 or 149 tiles without a whole-long-side half-turn mate. If either prime tree has an occupied exterior-free short node, the respective floors rise to 117 and 161. At the 3431 equality case the height-two cell is restricted to eight populations from 925 to 1443. Both original counts remain open. [Proof, equality cases and exact replay](research/2026-11-26/semiprimes/boundary-word/README.md).
-
-**Whole contacts and an unrestricted polygon budget.** Complete side and through-contact catalogues now use globally shared whole triangles, including T-junctions and reflections. A single theorem couples their geometry with the remaining odd/even charges, separate phase-node costs, and common physical-height capacities. The same reserve localizes to any supported polygon; an exact five-tile 5063 patch traps a hole of area `86/13` and gives transferable forbidden patterns. The genuine 143 tiling passes the combined model, rebuilding, and restart. Independent semantic audits verify the target formulas, but the searches are inconclusive: **3431 and 5063 remain open**. [Theorem, exact controls, proof checker, and restartable searches](research/2026-11-21/semiprimes/through-contact-closure/README.md).
-
-**Native boundary costs and whole-gate integrality.** At 3431, an exact full-endpoint certificate excludes the entire minimal-odd native profile `(-4,41)` with zero remote currents. For the surviving profile `(22,15)`, integer gate populations and a new geometric visibility theorem allow at most 34 actually occupied remote even cells. The visibility proof rules out an invisible cell by producing a forbidden supported mesh cycle. Retaining the exceptional core's exterior current gives native core floors 212, 397, and 582. At 5063, actual emptiness of every remote even node in the native 215 mode leaves only profile `(20,23)`, which still has an exact strictly positive rational witness in the strengthened whole-pair periodic model. A separate signed integer witness has negative coefficients. These results and a revised charge-budget table narrow specific cases; **both original counts remain open**. [Proofs, certificates, rigid countercontrols, and eight exact replays](research/2026-11-21/semiprimes/full-closure-attempt/README.md).
-
-**Whole odd tiles force exact neighbors.** A complete odd packing uniquely determines the net long edges of neighboring even tiles. Each mandatory edge has two possible whole neighbors; exact containment and nonoverlap give a 2-SAT test. Every other even tile belongs to an opposite-sign pair on an identical whole long side, giving `N=n_odd+B+2P` and a new global pair reserve from both phase trees and height transport. The resulting unrestricted charge-variation bounds are 53 at 3431 and 77 at 5063. Exact certificates also prove that the full periodic signed integer image has no hidden modular obstruction beyond charge divisibility. These results strengthen the physical model and identify arithmetic limits; **neither target is closed**. [Theorem, proofs, exact certificates, and independent audits](research/2026-11-21/semiprimes/integer-closure/README.md).
-
-**A global physical completion reserve.** Real supporting-line incidences force a unit-charge cell to contain at least 41 tiles at 3431 and 53 at 5063. A new theorem combines that geometric cost with complete physical contact rows, the locations of retained positive tiles, and the remaining odd/even charge budget. Independent integer searches exclude balanced cell sizes 2, 4, 8, 10, and 14; the remaining 5063 four-cell list consequently falls from 296,521 to 218,905 containing schemes. Exact rational witnesses also show that both two-cell native roles survive every linear inequality of the full continuous periodic endpoint model. These results identify stronger constraints and precise method limits; **3431 and 5063 remain open**. [Theorem, exact certificates, rigid controls, and replay](research/2026-11-21/semiprimes/continued-rigidity/README.md).
-
-**Rigid tiles and the next 5063 mode.** At 5063, a tiling with exactly 215 odd-height tiles must put all of them at height one; every short height is then 0, 1, or 2. A fresh exact enumeration excludes 9,112,001 profiles from the two other height alternatives. Balanced two-block nodes further reduce the remaining middle layer to one, two, or four Euclidean classes. At 3431, an exact fractional witness survives the full cylinder contact model even inside the convex hull of actual nonoverlapping 111-tile packings: the contact and charge conditions hold in the average, not in each packing. A physical charge-budget theorem states the integer global obstruction still required. **Both original counts remain open.** [Proofs, audits, and the precise role of integrality](research/2026-11-21/semiprimes/global-closure-next/README.md).
-
-**A global charge and contact theorem.** The two prime trees can be coupled in one graph with an edge for each unmatched physical tile. Signed charges and enclosed areas must use the same contacts and fit one exact centroid budget; each active height band is connected. The theorem applies beyond the minimal odd mode. Its exact controls reconstruct two complete 143-tile tilings. A separate rational lifting result identifies a limit of first positional moments at 3431. The original counts 3431 and 5063 remain open. [Theorem, proof, checks, and remaining gap](research/2026-11-21/semiprimes/global-closure-next/README.md).
-
-**What happens if you keep the tile?** Fix any triangular tile and let the outside triangle vary. Apart from finitely many exceptions, every possible count belongs to one of finitely many families $Ck^2$, and every member of those families occurs. The proof builds large triangles from two smaller tilings of the same shape. The remaining problem is to describe the counts when the tile can vary too. [Proof and example](https://github.com/DenisUkranian/erdos-634-tilings/blob/a837eb58e837132734342a53b889aade5cad723b/research/2026-11-19/structural/FIXED_SHAPES.md).
-
-**Products of two primes.** Each prime above three has at most one possible partner in the mixed-residue case. For a concrete complete row, $1031q$ tiles exactly for $q=631,1009,1031,1607$ among primes. The original counts 3431 and 5063 remain open. Their boards have certified packings of 3427 and 5059 complete tiles, respectively. [Coordinates and geometric proofs](research/2026-11-20/semiprimes/continuation/packing/README.md). For each one, attaching a single tiled parallelogram gives a convex trapezoid with an explicit tiling. Recovering the board requires a tiling that respects their entire common side. [Partner theorem and classifier](research/2026-11-20/semiprimes/continuation/partners/README.md) · [Trapezoid construction](research/2026-11-20/semiprimes/continuation/signed/PADDING.md) · [Earlier geometric results](research/2026-11-20/semiprimes/README.md).
-
-**The entire minimal odd mode at 5063 is excluded.** Every complete tiling of the specified 5063 board needs at least **215 odd-height tiles**. The new proof excludes all `n_odd=129` charge profiles, including charged remote branches: 65 exact endpoint certificates, 1,442,220 independently checked integer column inequalities, and a fresh exhaustive enumeration with no survivors. Larger odd populations and the original counts 3431 and 5063 remain open. [Full proof, certificates, independent audit and replay](research/2026-11-21/semiprimes/README.md).
-
-**Unrestricted semiprime search.** A new endpoint-current method can check a proposed global obstruction by enumerating at most 24 placements per supported row, with arbitrary orientations and T-junctions included. An integer version completes selected rows and uses temporary assumptions only to guide expansion. Both have exact independent positive controls; neither has decided 3431 or 5063. A separate census records seven residual mixed F2 products through one million and explicitly separates the distant cases dependent on geometric manuscripts. [Proof, checkers, searches and precise status](research/2026-11-20/semiprimes/continuation/global-endpoints/README.md).
-
-**Stronger phase and corner restrictions.** Exterior-free ancestors of occupied phase nodes cannot be vacant on either target board. Separate direction-sign populations and height parity limit the total occupied ordinary nodes to 45 at 3431 and 58 at 5063; within one specified remote subtree the limits are 43 and 56. Complete local corner fans and shared height capacities strengthen the unrestricted search. The exact 143-tiling survives the combined solver and independent controls. Both target questions remain open; the two unguarded probes timed out without a decision. [Proofs, internal audits, finite replays and restartable checkpoints](research/2026-11-20/semiprimes/continuation/vertex-phase/README.md).
-
-**A common obstruction route for 3431 and 5063.** Joint prime-phase charges now require additional blocks of both signs, small exterior-free terminal nodes occupy one Euclidean translate, and every occupied exterior-free node has unmatched long sides. Exact bounds of 555 and 731 height-one tiles hold under explicitly stated native two-height hypotheses. Exact partial packings show why mixed-height cycle exclusion and automatic removal of terminal branches need additional global arguments. Neither count is decided. [Theorems, limits and exact controls](research/2026-11-20/semiprimes/continuation/common-obstruction/README.md).
-
-**Odd charge on actual contact boundaries.** Exact phase-cut identities now connect signed populations with real crossing long sides, including partial contacts and exterior terms. A balanced nonempty exterior-free cut still costs at least four boundary-carrying tiles; costs over distinct edges of one prime tree can be added without repetition. The smallest odd population is confined to a specific three-height configuration. An exact abstract axis-flow model shows why the current count and flow conditions still do not exceed either available budget. Both counts remain open. [Physical transport theorem, conditional geometry, and exact replays](research/2026-11-20/semiprimes/continuation/charge-transport/README.md).
-
-**Global geometric restrictions on the two remaining boards.** Every tiling either has an occupied exterior-free phase branch or uses three precisely specified Euclidean cells. Exact two-gate certificates prove that the entire latter class needs at least 185 odd tiles at 3431 and 215 at 5063. The full minimal `3c` mode is confined to 75 or 87 explicit cells. The initial 5063 certificate forced a charged even terminal branch; the newer result above excludes those charged profiles as well. A global cell inequality bounds the tiles needed at actual contact gates, and two ordered boundary quotients distinguish every prefix position on an upper median path. Seven exact suites pass; neither original count is decided. [Theorems, proofs, certificates and remaining cases](research/2026-11-20/semiprimes/continuation/global-closure/README.md).
-
-**The 280-tile example.** A triangle with sides 90, 90 and 140 can be tiled by 280 copies of the triangle with sides 6, 5 and 9. This fills the last gap for the counts $70m^2$, which occur exactly when $m≥2$. [Picture, coordinates and both checks](https://github.com/DenisUkranian/erdos-634-tilings/blob/a837eb58e837132734342a53b889aade5cad723b/research/2026-11-19/positive280/README.md).
-
-The project records 141 positive and 142 negative decisions through 283. Its next undecided count is 284. A separate arithmetic result decides an infinite set of inputs with a large prime factor. [Results and sources](https://github.com/DenisUkranian/erdos-634-tilings/blob/a837eb58e837132734342a53b889aade5cad723b/research/2026-11-19/README.md) · [Large-prime theorem](https://github.com/DenisUkranian/erdos-634-tilings/blob/a837eb58e837132734342a53b889aade5cad723b/research/2026-11-19/structural/PROOF.md) · [Earlier work](RESULTS_INDEX.md).
-
-Denis Paliy, with ChatGPT assistance. The new results are shared for review. [Reproduction guide](REPRODUCIBILITY.md) · [Status](STATUS.md) · [Citation](CITATION.cff) · [Software license](LICENSE) · [Documentation license](LICENSE-DOCUMENTATION.md).
-
-See also Denis Paliy’s work on [Erdős Problem 506, the minimum number of circles determined by planar points](https://github.com/DenisUkranian/erdos-506-circles).
+Denis Paliy · AI-assisted preprints for independent review

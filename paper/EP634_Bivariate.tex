@@ -1,0 +1,738 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor,titlesec}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\definecolor{Ink}{HTML}{152C41}\definecolor{Teal}{HTML}{006859}
+\definecolor{Edge}{HTML}{CFDFDD}\definecolor{Tint}{HTML}{EAF5F1}
+\usepackage[colorlinks=true,linkcolor=Teal,urlcolor=Teal,pdftitle={Congruent triangle dissections via bivariate polynomials}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Teal}ERD\H OS 634\quad\color{Ink} CONGRUENT TRIANGLE DISSECTIONS}
+\fancyhead[R]{\sffamily\small 15 December 2026}
+\fancyfoot[L]{\sffamily\small\color{Teal}Formal proof in Lean 4.19\quad\color{Ink} Research draft for review}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Ink}}{\color{Teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{7pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\claim}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{Tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Ink}#1}}\par\endgroup}
+\newcommand{\proofref}[1]{\par{\small\sffamily\color{Teal}Lean\quad\color{Ink}\texttt{#1}}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}\newcommand{\calA}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\ind}{\mathbf1}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\ds}{\displaystyle}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{Ink}Congruent triangle dissections\\[2pt]via bivariate polynomials\par}
+{\sffamily\color{Teal}Version 4\quad An arithmetic criterion and restrictions on the shape pairs\par}
+\medskip
+
+For which positive integers $n$ can some triangle be dissected into $n$ congruent triangles [1]? Write $\T$ for this set. Targets and tiles are closed and nondegenerate in the Euclidean plane. The tiles cover the target and have disjoint interiors. The two shapes may differ. Reflections and T-junctions are allowed.
+
+\claim{\textbf{Theorem A.} From $n\ge1$ alone, construct the integer polynomials $P_{n,M,i}(s,t)$ of Sections 16--17. The index $M$ runs through the finite set $\mathcal M_n$ of Section 11 and $0\le i<a_n=12^n\binom{3(n+1)}n$. Then
+\[
+\begin{aligned}
+ n\in\T
+ &\iff \exists M,i\ \exists(s,t)\in\R^2\quad P_{n,M,i}(s,t)=0\\
+ &\iff \sum_{M\in\mathcal M_n}\sum_{i=0}^{a_n-1} C_2(P_{n,M,i})>0 .
+\end{aligned}
+\]
+The second test uses only bounded integer arithmetic. Put $N=n+1$. There are at most $4\binom{n+11}{9}81^n$ indices. Each polynomial has degree at most $9\,500\,000N^2$. For $n\le 2^k$, the sum of its absolute coefficients is at most $2^{(11\,476\,149+777\,624k)N^2}$.
+
+For nonsquare $n$, each polynomial is nonzero and nonnegative on $\R^2$. For each $M$, a single nonzero integer polynomial of degree at most \textbf{24} vanishes on the real zero sets of \emph{all} $P_{n,M,i}$.}
+
+\subsection*{What the boundary determines}
+The matrix $M$ counts entire exposed tile edges. Its entries sum to at most $n+2$. Heron's formula yields a quartic in the tile lengths. Either the quartic is an identity induced by integer dilation and relabelling, or it restricts the possible shape pairs to a curve. A simultaneous parametrization of those pairs and a finite classification for isosceles tiles follow in Sections 12--15.
+
+The proof starts with equality of marked endpoint multisets. This gives a global coverage test and a traversal that reconstructs every tile. Two quadratic eliminations then remove all continuous variables except two. A separate argument supplies a bounded integer witness of at most $C N^{15}$ bits, with an explicit constant in Section 19.
+
+\proofref{EP634.Structure.classification\quad EP634.Structure.shape\_iff\\
+EP634.Structure.two\_iff\quad EP634.Structure.certificate}
+\newpage
+\section*{Results and scope}
+\claim{\textbf{Theorem B.} Fix $n\ge1$ and normalize the area of a tile to $1/2$. Record both ordered side triples, multiplied by $\sqrt2$. The set of realizable pairs is the union of the following disjoint parts.
+\begin{enumerate}
+\item For $n=k^2$, every normalized tile and its $k$-fold dilation as target, allowing all side permutations.
+\item The pairs on the lists $\mathcal L_n(u)$, $0<u<1$, of Section 13. Each pair has a unique parameter $u$. Each list has at most $4\binom{n+11}{9}$ pairs, obtained by solving quartics and applying a finite test at the resulting lengths.
+\end{enumerate}
+For nonsquare $n$ the lists alone give the entire set of pairs. The bound is per value of $u$.}
+
+\subsection*{Consequences for a prescribed tile}
+For a fixed normalized tile there are at most $2\binom{n+7}{6}$ ordered target triples. For a fixed pair of triples, at most $2a_n$ normalized arrangements are possible under the conventions of Section 13. For isosceles tiles, the set of possible base-to-leg ratios is $(0,2)$ when $n$ is a positive square. Otherwise it has at most $4\binom{n+8}{6}$ elements. Each is a root of a nonzero integer polynomial of degree at most four.
+
+A tile with sides $1,2^{1/m},2^{5/m}$, $m\ge21$, admits precisely the positive square counts. Section 15 also gives an explicit family of rational tiles with an arbitrarily long initial interval in which only squares occur.
+
+\subsection*{Relation to earlier results}
+Beeson [2, Section 14] discusses a finite search in principle. Decidability also follows by writing a first-order formula over the reals and applying quantifier elimination. We claim no priority for decidability. Beeson and Zhang [5, Theorem 1.2] prove commensurability of tile sides under specific hypotheses on similarity, right angles and angle commensurability. The proofs here use no external triangle classification or rationality theorem.
+
+The contribution offered for review is the explicit reduction, the geometry of the allowable shape pairs, the size estimates and the proof in Lean. The criterion has no unresolved geometric cases. It does not give a short list of number-theoretic families or a practical way to test a large input such as $2875$. We do not claim a determination of that particular count or an accepted resolution of [1].
+
+\proofref{EP634.Structure.interval\_iff\quad EP634.Structure.slice\_card\\
+EP634.Structure.isosceles\_infinite\_iff\quad EP634.Code.all\_layouts}
+\newpage
+\section{Recovering a dissection from endpoint data}
+Orient the target and every tile counterclockwise. In the combined list of directed sides, reverse the target. There are $m=3(n+1)$ occurrences. Write $a_i,b_i$ for the start and end of occurrence $i$ and $\ell_i$ for its full supporting line.
+
+\claim{\textbf{Endpoint lemma.} For positively oriented triangles the covering and disjoint-interior conditions are equivalent to the multiset equality
+\[
+            \{\!\{(a_i,\ell_i)\}\!\}_{i=1}^m
+            =\{\!\{(b_i,\ell_i)\}\!\}_{i=1}^m .
+\]
+The multiplicity at a point is measured separately on every line through it.}
+
+\subsection*{Necessity}
+For a triangle $U$, point $p$, direction $d\ne0$ and $w$ with $\det(d,w)\ne0$, put $V_U(d,w)$ equal to the eventual interior indicator at $p+\epsilon d+\epsilon^2w$ as $\epsilon$ decreases to zero through positive values. A determinant testing a side has three coefficients, with at least one nonzero since $d,w$ are independent. Its first nonzero coefficient decides its sign. Thus all four choices of signs give points off all the finitely many edge lines for sufficiently small $\epsilon$. Choose $[d,w]>0$ and form the mixed difference
+\[
+       V_U(d,w)-V_U(d,-w)-V_U(-d,w)+V_U(-d,-w).
+\]
+Off the vertices this is zero. Away from the boundary the four tests agree. In the relative interior of a side, a transverse $d$ makes the second-order change irrelevant, and a tangent $d$ gives identical changes for the two first-order directions.
+
+At a vertex $p$ the opposite side test is strict. Of the two incident sides, at most one is parallel to $d$. If neither is parallel the difference vanishes. For a parallel outgoing side the other test admits exactly the direction along that side from $p$. The transverse change contributes $+1$ after accounting for the sign of that direction. For an incoming side it contributes $-1$. More explicitly, writing $v$ for the outgoing vector and $u$ for the incoming vector, the determinant identity
+\[
+ [v,d][u,w]-[u,d][v,w]=[v,u][d,w]<0
+\]
+fixes both signs, where $[x,y]=\det(x,y)$. The difference is therefore the number of starts minus ends at $p$ along $p+\R d$. By additivity of the interior indicators at the probe points, these coefficients sum to those of the target.
+
+\subsection*{Sufficiency}
+Take a point $x$ off the edge lines and all vertex horizontals. A ray from $x$ to the right counts upward crossings as $+1$ and downward crossings as $-1$. On each supporting line its contribution is a difference of endpoint values. Use the indicator of being below the ray height when the line crosses the ray, and zero otherwise. The sum for one counterclockwise triangle is its interior indicator, as is seen by intersecting it with the horizontal through $x$.
+
+The multiset equality therefore gives the target indicator as the sum of the tile indicators. An interior overlap would contain a generic point. Each closed triangle is the closure of its generic interior, and finite unions of closed triangles are closed. The two closed unions coincide, including at every junction.
+\proofref{EP634.Plane.covers\_iff\_matched\quad EP634.Plane.covers\_iff\_perm}
+\newpage
+\section{One polynomial with no permutation variables}
+Use seven real variables per triangle, the six coordinates of $a,b,c$ and a scalar $\lambda$. Let $\Delta=[b-a,c-a]$. The term $(\Delta \lambda^2-1)^2$ enforces positive orientation exactly. A positive triangle permits $\lambda=1/\sqrt{\Delta}$. The reversal of the target is used only in the edge list.
+
+For each tile $i$ let $l_i$ be the triple of squared side lengths. For each ordered pair of tiles set
+\[
+     E_{ij}=\prod_{\pi\in S_3}\sum_{h=1}^{3}
+             \big((l_j)_h-(l_i)_{\pi(h)}\big)^2 .
+\]
+This vanishes exactly at congruence by the side-side-side criterion, with either handedness.
+
+\subsection*{The line key}
+For edge $i$ let $(u_i,v_i)=b_i-a_i$, $L_i=u_i^2+v_i^2$, and put
+\[
+ K_i(p;t)=p_x+p_y t+(u_i^2/L_i)t^2+(u_i v_i/L_i)t^3.
+\]
+The last two coefficients are the first row of the orthogonal projection onto the edge direction. Its trace is one, so they determine the whole projection, including for vertical edges. The first two coefficients determine the marked point. Two such keys at endpoints are equal precisely when the point and the full supporting line agree.
+
+Use only products with cleared denominators. Set
+\[
+  A_i(p;t,z)=L_i(z-p_x-p_y t)-u_i^2t^2-u_i v_i t^3,\qquad
+  D(t,z)=\prod_{i=1}^m A_i(a_i;t,z)-\prod_{i=1}^m A_i(b_i;t,z).
+\]
+\claim{The original polynomial is
+\[
+ q_n=\sum_{\text{all triangles}}(\Delta \lambda^2-1)^2+
+       \sum_{i,j\ \text{tiles}} E_{ij}^{\,2}+
+       \sum_{t=0}^{3m}\sum_{z=0}^m D(t,z)^2 .
+\]}
+
+If $q_n=0$ every $L_i$ is positive. Divide both products by $\prod_i L_i$. Their difference has degrees at most $3m$ in $t$ and $m$ in $z$. Vanishing at the indicated rectangular array implies polynomial equality by univariate interpolation twice. Unique factorization, or successively cancelling equal monic factors $z-K_i$, gives multiset equality of the keys. Section 1 supplies the exact dissection. Conversely any dissection gives a zero by the same equalities.
+
+For fixed sample integers $t,z$ each factor $A_i$ has degree at most three in the actual coordinates. Each squared $D$ has degree at most $6m$. The other terms have degrees at most 8 and 48. For $n\le1$ the shape terms vanish identically, yielding the uniform bound $18(n+1)$. Counting the displayed products gives $O(n^3)$ arithmetic operations before expansion. The circuit count is an informal estimate.
+\proofref{EP634.Plane.Poly.tileable\_iff\_cubic\quad EP634.linear\_degree}
+\newpage
+\section{The bounded integer formula}
+Here $q\in\Z[x_1,\ldots,x_r]$ is arbitrary. Set $p=q^2$. In the $r+1$ indeterminates $(s,x)$ form the list $g$ of $r+2$ polynomials defined by
+\[
+ u_i=x_i+s\,\partial_i p,\qquad
+ z=2sp+\sum_{i=1}^{r}(x_i-u_i)^2,\qquad g=(z,s,u_1,\ldots,u_r).
+\]
+Write $\|h\|_1$ for the sum of the absolute values of the coefficients of $h$, and take the degree of the zero polynomial to be zero. All parameters below are integers. First define
+\[
+\begin{aligned}
+ d&=\max_j\degp g_j, & W&=1+\max_j\|g_j\|_1,\\
+ w&=((r+2)d+1)^{r+1}, & J&=(w+1)^{r+2},\\
+ L&=W^{(r+2)w}, & A&=(2JL+1)^J+1,\\
+ D&=(r+2)w, & H&=J A (D+1)^{rw}.
+\end{aligned}
+\]
+Then set
+\[
+\begin{aligned}
+ B&=2+wH,& U&=B+D,\\
+ R&=2U+r(B+2D)^2,& S&=1+w(w+1)H(R+1)^w.
+\end{aligned}
+\]
+Finally expand $P=2S q^2=\sum_\alpha c_\alpha x^\alpha$. With $e=\degp P$ and $|\alpha|=\sum_i\alpha_i$ put
+\[
+ M=1+\sum_\alpha |c_\alpha|(U+1)^{|\alpha|},\qquad
+ P_M(b)=\sum_\alpha c_\alpha M^{e-|\alpha|}\prod_{i=1}^r b_i^{\alpha_i}.
+\]
+Only the support is summed. We use $0^0=1$ for monomial evaluation. The integer $P_M(b)$ is exactly $M^e P(b/M)$.
+\claim{\textbf{Grid lemma.} Define a nonnegative integer by
+\[
+ C(q)=\sum_{b\in\{-UM,\ldots,UM\}^{r}}
+          \big[\,P_M(b)< 2U M^e\,\big].
+\]
+Then $C(q)>0$ if and only if $q$ has a zero in $\R^r$.}
+
+Brackets denote $1$ for a true statement and $0$ otherwise. In the formal implementation each coordinate is indexed from $0$ through $2UM$, with a subsequent subtraction of $UM$. These bounds require no polynomial elimination at evaluation time.
+
+\subsection*{Why a separation estimate is needed}
+A small residual by itself proves little. The polynomial $x^2+(xy-1)^2$ never vanishes on $\R^2$ yet tends to zero along $(x,y)=(1/t,t)$. The proof penalizes escape to infinity and bounds a gap at one explicit scale. The auxiliary centre of the penalty is existential in the proof and disappears from the formula above.
+\proofref{EP634.count\_iff\quad EP634.Opt.hits\_iff\quad EP634.Box.oneGrid\_iff}
+\newpage
+\section{Proof of the integer criterion}
+\subsection*{An integral relation of bounded height}
+Consider the $J$ products $g^\alpha$ with each exponent between $0$ and $w$. Their degrees do not exceed $dw(r+2)$. The number of possible monomials in the $r+1$ input variables is at most
+\[
+   (dw(r+2)+1)^{r+1}\le ((d(r+2)+1)w)^{r+1}
+     =w^{r+2}<(w+1)^{r+2}=J.
+\]
+Thus the coefficient matrix has $h<J$ nonempty rows. Its entries are bounded in absolute value by $L$, by submultiplicativity of the coefficient norm.
+
+Send each vector in $\{0,\ldots,A\}^J$ through this matrix. There are at most $(2JLA+1)^h$ outputs, strictly fewer than $(A+1)^J$ since $(2JL+1)^h<A+1$. A collision gives a nonzero relation $Q(z,s,u)$ with each individual degree at most $w$, total degree at most $D$ and integer coefficients of absolute value at most $A$. It satisfies $Q(g)=0$ identically.
+
+There exists $u\in\{0,\ldots,D\}^r$ such that $F(s,z)=Q(z,s,u)$ is nonzero. Otherwise interpolation in the $u$ coordinates would make every coefficient in $s,z$ vanish. Both surviving degrees are at most $w$ and the coefficients are bounded by $H$, since there are at most $J$ terms and at most $rw$ powers of the specialised coordinates in each term.
+
+\subsection*{A relation for actual global minima}
+Fix such a centre $u$ for the proof. For $s>0$ put
+\[
+         m(s)=\min_{y\in\R^r}
+               \left(2s q(y)^2+\sum_i(y_i-u_i)^2\right).
+\]
+The objective tends to infinity as $\|y\|\to\infty$, so the minimum is attained. It is nondecreasing and continuous in $s$. Indeed, for $0<s\le t$, evaluating at a minimizer for $s$ gives $m(s)\le m(t)\le (t/s)m(s)$.
+
+At a minimizer the first partial derivatives give $u_i=y_i+s\,\partial_i p(y)$. These are precisely the $u_i$ used to define $g$. Substituting the minimizer in the identity $Q(g)=0$ gives
+\[
+                            F(s,m(s))=0\qquad(s>0).
+\]
+No regularity of the real zero set of $q$ has been assumed. In particular singular zeros cause no exception.
+
+The curve $m$ is bounded exactly when $q$ has a zero. A zero provides a fixed comparison point. Conversely, a uniform bound confines all minimizers to one closed box about $u$. If there were no zero, $q^2$ would have a strictly positive minimum there, contradicting the bound for large $s$.
+\proofref{EP634.Box.matrix\_relation\quad EP634.Box.coeff\_uniform\\
+EP634.Opt.critical\quad EP634.Opt.minimum\_relation\quad EP634.Opt.bounded\_iff\_zero}
+\newpage
+\section{One scale and one grid}
+\subsection*{Excluding an entire interval of values}
+Write $F(s,z)=\sum_{i=0}^h f_i(z)s^i$ with $f_h\ne0$. If $z\ge B=2+wH$, the leading coefficient of the integral polynomial $f_h$ dominates all its lower terms, giving $|f_h(z)|\ge1$. Indeed, the leading term has magnitude at least $z^k$ for degree $k>0$, while the others together have magnitude at most $wH z^{k-1}$. For $k=0$ use integrality directly.
+
+For $B\le z\le R$, the sum $\sum_{i<h}|f_i(z)|$ is at most $w(w+1)H(R+1)^w=S-1$. The same dominance argument in $s$ gives
+\[
+           F(s,z)\ne 0\quad\text{for }s\ge S,\quad B\le z\le R.
+\]
+If $m$ is bounded and $m(S)\ge B$, replace $R$ by an integer upper bound for the whole curve, enlarged if necessary. The leading coefficient argument still holds for every $z\ge B$. For sufficiently large $s$, monotonicity then contradicts $F(s,m(s))=0$. Conversely if $m(S)<R$ and $m$ is unbounded, continuity forces the value $R$ at a later scale, which is impossible. We obtain
+\[
+  q\text{ has a real zero}\Longrightarrow m(S)\le B,\qquad
+  m(S)<R\Longrightarrow q\text{ has a real zero}.
+\]
+\subsection*{Removing the centre and clearing denominators}
+If $q$ vanishes, a minimizer $y$ at scale $S$ satisfies $P(y)\le B$ and $|y_i|\le \sqrt B+D\le U$. Round each coordinate down to the grid of step $1/M$ in $[-U,U]$, obtaining $y'$. For a monomial of degree $k\ge1$ the telescoping product estimate gives
+\[
+   |y^\alpha-(y')^\alpha|\le kU^{k-1}/M\le (U+1)^k/M.
+\]
+The constant monomial does not change. Hence $|P(y)-P(y')|\le1$, so $P(y')\le B+1< 2U$. This yields a positive summand of $C(q)$.
+
+Conversely a positive summand gives $y'=b/M$ with $P(y')<2U$. The same centre satisfies $|u_i|\le D$, so $|y_i'-u_i|\le B+2D$ and
+\[
+      m(S)\le P(y')+\sum_i(y_i'-u_i)^2
+                    < 2U+r(B+2D)^2=R .
+\]
+The previous implication proves a real zero. This proves the grid lemma. In particular $n\in\T$ iff $n>0$ and $C(q_n)>0$. A grid point is a certificate for the inequality. Its coordinates need not themselves describe a dissection.
+\proofref{EP634.Opt.uniform\_gap\quad EP634.Opt.uniform\_threshold\\
+EP634.Opt.uniform\_mesh\_complete\quad EP634.Opt.uniform\_mesh\_sound}
+\newpage
+\section{Euclidean geometry and normalization}
+\subsection*{The precise statement checked in Lean}
+A filled triangle $S$ is a subset of Euclidean two-space with nonempty interior such that $S=\operatorname{conv}\{a,b,c\}$ for three points. A dissection consists of a filled triangle $T$ and filled triangles $P_i$, indexed by $\mathrm{Fin}\,n$, with
+\[
+ T=\bigcup_i P_i,\qquad
+ \operatorname{int} P_i\cap\operatorname{int} P_j=\varnothing\ (i\ne j),\qquad
+ \forall i,j\ \exists e\text{ a plane isometry onto itself},\ e(P_i)=P_j.
+\]
+For $n=0$ the union is empty, so this formulation rules out zero directly.
+
+The equivalence with the coordinate model is proved in both directions. In positive vertex order the three signed subareas divided by the determinant are barycentric coordinates. Nonnegativity is membership in the convex hull. Strict positivity gives its interior, since moving a boundary point away from the opposite vertex leaves the hull. A collinear triple has empty interior. Swapping the last two vertices reverses a negative orientation.
+
+For congruence, matched side lengths determine all distances in affine coordinates by the polarization identity. This gives an ambient isometry. Conversely every surjective Euclidean isometry is affine. The vertices are precisely the extreme points of a nondegenerate triangular hull, so the isometry permutes them. The formalization also verifies transport between coordinate pairs and the Euclidean normed plane.
+
+\subsection*{Eliminating the orientation witnesses}
+Write $[a,b]$ for the determinant of two vectors. Let $\delta>0$ be the double area of a tile. Congruence gives the same $\delta$ for all tiles by Heron's identity. On each edge line $\ell$ choose one point $p_\ell$. For each edge $a b$ on this line,
+\[
+  [a,b]=[a,p_\ell]-[b,p_\ell].
+\]
+The endpoint lemma cancels the combined sum, proving that the target has double area $n\delta$. Translate, rotate and scale by $1/\sqrt{\delta}$ to get the target $(0,0),(b,0),(c,d)$ and tile determinants one.
+
+In $q_n$, fix the three zero coordinates as above, the target orientation variable at $0$ and every tile orientation variable at $1$. Call this substitution $\sigma$. Put
+\[
+   \widetilde q_n=\sigma(q_n)-1+(bd-n)^2.
+\]
+The removed term is exactly the target's constant residual. All surviving terms are squares. For $n>0$ a zero forces positive orientations, congruence and endpoint balance. The normalization gives the reverse direction. Substitution leaves $6n+3$ variables and preserves the degree bound.
+\proofref{EP634.ordinary\_iff\quad EP634.Plane.normal\_form\quad EP634.Slim.tileable\_iff\_slim}
+\newpage
+\section{A factorial saving in the relation}
+Use the notation of Section 3. Assume $r\ge5$, let $m=r+1$ denote the number of variables in $g$, and put $b=(m+1)wd$. The system includes the polynomial $s$, so $d\ge1$. Let $h$ be the number of distinct monomials occurring among the $J$ products of Section 4.
+
+\claim{\textbf{Row bound.} The coefficient matrix for this system satisfies $m!\,h<J$. In particular its integer kernel contains a nonzero vector with all components bounded by
+\[
+  T=\left\lfloor(2JL+1)^{1/(m!-1)}\right\rfloor.
+\]
+The implementation computes this integer root by a terminating binary search.}
+
+To count the rows, append a slack coordinate to each monomial exponent vector, making the sum of the $m+1$ coordinates equal to $b$. Stars and bars gives $h\le\binom{m+b}{m}$. Since $w=((m+1)d+1)^m\ge m$,
+\[
+ m!\,h\le (b+m)(b+m-1)\cdots(b+1)
+ \le(b+m)^m\le\bigl(((m+1)d+1)w\bigr)^m=w^{m+1}<J.
+\]
+The Lean relation lemma treats arbitrary polynomial lists too. When $d=0$, we have $w=1$, $h\le1$ and $J=2^{m+1}$. Its root index is then chosen as $J-2$.
+
+\subsection*{A collision with smaller entries}
+Let $k=m!-1$ in the positive-degree case. For the constant case use $k=J-2$. In either case $(k+1)h<J$. Set $A_1=2JL+1$ and $T=\lfloor A_1^{1/k}\rfloor$. Thus $T\ge1$ and $2JL<(T+1)^k$. Every component of a matrix image of a vector in $\{0,\ldots,T\}^J$ lies between $-JLT$ and $JLT$. Hence
+\[
+ (2JLT+1)^h\le (T+1)^{(k+1)h}<(T+1)^J.
+\]
+Two inputs have the same image. Subtracting them produces an integral relation $Q$ as in Section 4 with coefficient bound $T$.
+
+\subsection*{The new test}
+In Section 3 replace $A$ by $T$ and recompute $H,B,U,R,S,P,M$ and $P_M$. Denote the resulting sum by $C_*(q)$. The specialization and separation arguments use only the indicated coefficient bound, so the grid lemma holds with $C_*$ in place of $C$. The Lean proof constructs this relation before invoking those arguments. Both $q_n$ and $\widetilde q_n$ meet $r\ge5$ whenever $n\ge1$.
+For $r=2$ use $T_0=2JL+1$ instead of the integer root. Indeed $2h<J$ since $m=3$. The collision proof works with $k=1$ and $T=T_0$. Denote this specialization of Section 3 by $C_2(q)$. It is the one used in the final test.
+\proofref{EP634.Box.factorial\_rows\_lt\quad EP634.Box.root\_relation\\
+EP634.Box.short\_relation\quad EP634.Box.shortGrid\_iff}
+\newpage
+\section{A finite traversal of every dissection}
+Adopt Section 6's normalization. Write the target as $A=(0,0), B=(x,0), C=(y,z)$, so $xz=n$. Let $s_0,s_1,s_2$ be the squared lengths opposite the ordered vertices of one tile. Cyclically rotate the vertices of every tile so its corresponding triple is $(s_0,s_1,s_2)$ or $(s_0,s_2,s_1)$. Record the alternatives by a flag $f=0$ or $1$. This works for all permutations, including ties. Set
+\[
+            s_3=|B-C|^2,\quad s_4=|C-A|^2,\quad s_5=|A-B|^2 .
+\]
+Give every face three directed slots numbered $0,1,2$. The target has slots $AC,CB,BA$, in that order, with squared-length indices $(4,3,5)$. Using local vertex names $A,B,C$ on a tile, its slots are $AB,BC,CA$ with indices $(2,0,1)$ for $f=0$ or $(1,0,2)$ for $f=1$.
+
+\subsection*{Reachability from the target}
+The multiset equality of Section 1 gives a permutation $\pi$ of all slots taking each start to a matching end on the same supporting line. Draw an arrow from the owner of $e$ to the owner of $\pi(e)$ for each slot $e$. Let $S$ be the set of faces reached from the target, including the target. The slots owned by $S$ are forward invariant. Finiteness and bijectivity make their complement invariant as well.
+
+\claim{The determinant identity of Section 6 now cancels all edge contributions from the complement alone. Each face there is a tile of positive double area one. Their sum can vanish only if the complement is empty.}
+
+This argument holds for every choice of matching permutation. In particular no connectivity assumption on the graph of full shared edges is needed.
+
+\subsection*{A first encoding}
+Take a directed spanning tree rooted at the target. Its depth-first traversal has $n$ discoveries and $n$ returns. Record a $1$ on a discovery and a $0$ on a return. For each discovery record the parent slot $p$, the child flag $f$, the matching child slot $c$ and a sign bit $s$ specified in Section 9. Store these as a digit
+\[
+        12p+6f+2c+s\ \in\{0,\ldots,35\}.
+\]
+The $2n$ bits occupy the low part of $i_0$, earliest bit first from the right. Read the quotient $\lfloor i_0/2^{2n}\rfloor$ in base 36, earliest digit least significant. Pad both fields with leading zeros. There are exactly $2^{2n}36^n=144^n$ such codes, including invalid traversals. An ordinary stack restores both the triangle and its flag on each return.
+
+\proofref{EP634.Plane.no\_closed\_pack\quad EP634.Code.canonical\quad EP634.Code.walk\_ticket\\
+EP634.Code.travel\_small\quad EP634.Code.card\_ticket\quad EP634.Code.ticketAt\_bijective}
+\newpage
+\section*{An ordered traversal with fewer choices}
+The first encoding records the number of the parent slot on each discovery. We can deduce that number from the traversal itself. Each directed slot has just one image under $\pi$. Consequently, at any vertex of a directed spanning tree, distinct children use distinct parent slots.
+
+\subsection*{Three positions per face}
+Visit each face's slots in the order $0,1,2$. Write a blank if the slot has no child in the chosen tree. Otherwise write the digit $6f+2c+s$ from Section 8, visit that child's three slots recursively, then resume at the next slot of the parent. A complete record has $3(n+1)$ entries and exactly $n$ digits in $\{0,\ldots,11\}$. Its support is the set of occupied positions.
+
+To see existence constructively, start with the three blanks at the target. As long as the visited set is proper, reachability gives an arrow to a new tile from some visited face. Its slot is blank, since any previously inserted child there would be that same tile. Insert the digit and three new blanks for the child. This maintains a valid traversal, with every face appearing once. After $n$ steps all tiles have been included. Reading in slot order restores the corresponding discoveries and returns of the first encoding.
+
+\subsection*{Direct indexing and total decoding}
+\claim{Use $0\le i<a_n=\binom{3(n+1)}{n}12^n$. The quotient $\lfloor i/12^n\rfloor$ is the zero-based lexicographic rank of the increasing list of occupied positions. The remainder is read in base 12 with the least significant digit first.}
+
+With $m$ positions left and $k>0$ still to be occupied, the first $\binom{m-1}{k-1}$ ranks occupy the next position. For higher ranks skip it and subtract this number. Stop selecting when $k=0$. Pascal's identity proves the bijection. This takes polynomial bit time using factorials or Pascal's triangle.
+
+For any such record, process slots until the root is completed or the input is exhausted. Ignore unused entries. Popping a completed non-root face emits a return. Pad the first encoding with returns to $2n$ moves and with zero digits to $n$ labels. There are at most $n$ discoveries and at most one return per discovery. These conventions leave all properly encoded trees unchanged.
+
+\subsection*{Counting the indices}
+The term $\binom{3(n+1)}n 2^{2n+3}$ in the binomial expansion is at most the whole sum $(1+2)^{3(n+1)}$. Thus $8a_n\le27\cdot81^n$. In particular $a_n\le144^n$ by checking $n<3$ separately, and $100a_n<144^n$ for every $n\ge11$ since $400\cdot81^{11}<144^{11}$. At $n=2875$ Lean verifies $10^{717}a_n<144^n$. These are reductions in index count alone.
+\proofref{EP634.Code.slots\_build\quad EP634.Code.unroll\_eq\quad EP634.Code.planAt\_bijective\\
+EP634.Code.walk\_plan\quad EP634.Ordered.count\_bound\quad EP634.Ordered.gain\_2875}
+\newpage
+\section{Reconstruction from seven variables}
+For a normalized dissection put $r_i=1/\sqrt{2s_i}$ for $0\le i\le5$ and $h=x/(r_0r_1r_2r_3r_4)$. In the polynomial construction $r=(r_0,\ldots,r_5,h)$ ranges freely over $\R^7$. Define
+\[
+ X=h\prod_{j<5}r_j,\qquad
+ S_i=\left(hr_5\!\!\prod_{\substack{j<5\\j\ne i}}\!\!r_j\right)^2\quad(0\le i<5),
+ \qquad Y=(X^2+S_4-S_3)r_5^2X,\quad Z=2nr_5^2X .
+\]
+For genuine data, $X=x$ and $2x^2r_5^2=1$, hence $2S_i r_i^2=1$ and $S_i=s_i$. The equalities $x^2+s_4-s_3=2xy$ and $xz=n$ recover $Y=y$ and $Z=z$. Initialize the stack traversal with the triangle $(0,0),(X,0),(Y,Z)$.
+
+\subsection*{One step of the traversal}
+Let the chosen parent slot be $a\to b$ with length index $P$. The matching child slot runs from a new point $c'$ to $a$. In cyclic order the child is $(c',a,d)$. Read the three squared lengths $u,v,w$ from $S_0,S_1,S_2$ using its flag and starting at slot $c$. Write $U$ for the index of $u$, $D=b-a$ and $JD=(-D_y,D_x)$. Use $K=r_P r_U$ when $s=1$, and $K=-r_P r_U$ when $s=0$. Set
+\[
+       c'=a+2uKD,\qquad d=a+K\big((u+v-w)D-2JD\big).
+\]
+Indeed, for actual data $t=D\cdot(c'-a)$ satisfies $t^2=s_P u$ by collinearity. Choose $s$ so $2tK=1$. The first formula follows by projection. The second follows from $(c'-a)\cdot(d-a)=(u+v-w)/2$ and $[c'-a,d-a]=-1$ by expansion along $D,JD$. For $c=0,1,2$ store respectively $(c',a,d)$, $(d,c',a)$ or $(a,d,c')$. Output that tile and descend to it.
+
+Use the ordered record at index $i$, expanded as above. A return at the root does nothing. Pad a short output list to $n$ entries with the root triangle.
+
+\claim{\textbf{Definition of $Q_{n,i}$.} Evaluate the normalized polynomial $\widetilde q_n$ of Section 6 on the reconstructed target and the $n$ output triangles. Every step uses integer polynomial operations.}
+
+A dissection yields a code and seven numbers reproducing it up to reordering, so its polynomial vanishes. Conversely a zero passes the entire normalized test, including every endpoint equality. Even arbitrary parameters or a malformed code can only pass by yielding an actual dissection. This proves the intermediate seven-variable equivalence.
+\proofref{EP634.Plane.hinge\_exists\quad EP634.Code.one\_letter\quad EP634.Code.exists\_seven\\
+EP634.Code.eval\_sevenPoly\quad EP634.Code.plan\_real\quad EP634.Ordered.real\_iff}
+\newpage
+\section{Size and the cost of recognition}
+Write $N=n+1$. In Section 9 temporarily treat the three target coordinates $X,Y,Z$, the three tile squares $S_0,S_1,S_2$ and the six edge factors as twelve independent variables. Each new coordinate is linear in parent coordinates with multipliers of degree at most three. There are at most $n$ discoveries. Hence each output coordinate has degree at most $3n+1$ in these variables. The seven-variable substitution has degree at most 20. Composing with Section 6 gives
+\[
+  d_n=360(3n+1)N,\qquad
+  \deg Q_{n,i}\le d_n,\qquad
+  \#\operatorname{supp} Q_{n,i}\le \binom{d_n+7}{7}.
+\]
+The last inequality counts monomials by adding a slack exponent.
+
+\subsection*{Coefficient growth}
+Write $L(P)=\|P\|_1$. The norm is subadditive and submultiplicative. The three initial coordinates have norm at most $2^{n+2}$. The other nine entries of the substitution are monomials of norm one. If parent coordinates have norm at most $b$, the formula for $d$ gives $b+(3+2)2b=11b$ as an upper bound, which works for $c'$ too. Stack returns cannot increase the maximum. For $n\ge1$ every output is therefore bounded by $2^{n+2}11^n\le 2^{8n}$.
+
+For explicit accounting let $l=10N$. All input coordinates, constants and sample values in Section 2 have norm at most $2^l$. For exponents bounding the norm by $2^a,2^b$, use $a+b$ for a product and $a+b+1$ for a sum or difference. For a sum of $j$ terms each bounded by $2^a$ use $a+j$. The resulting exponents are at most $8l+5$ for squared distances, $10l+6$ for an orientation residual, $72(8l+5)+48$ for $E_{ij}$ and $25l+13$ per projection factor. Each bank has $3N$ factors. Squaring and summing gives at most $18000N^2$ for the original residual. Subtracting one and adding $(XZ-n)^2$ gives the uniform bound $k_n=21000N^2$ for the exponent. For $n=0$ the only remaining term is $(XZ)^2=0$.
+
+\subsection*{Bit complexity as a separate corollary}
+For fixed $i$, produce $Q_{n,i}$ by evaluating Sections 9, 6 and 2 directly in the ring of seven-variable integer polynomials, retaining intermediate results. There are $O(N^3)$ ring operations. The same degree and norm estimates bound intermediate arrays by polynomially many entries with polynomially many bits. Even direct convolution takes polynomial bit time. Renegar's Theorem 1.1 [3] decides one existential equation in a fixed number of real variables in polynomial bit time in these bounds. Testing successive indices gives deterministic $81^n N^{O(1)}$ bit time and polynomial space in $N$. This is exponential in $n$, which itself can be exponential in the binary input length. For unary input, the index alone gives a certificate of at most $8n$ bits checkable in polynomial time by this method. The integer verifier of Section 19 avoids any reliance on [3].
+\proofref{EP634.Code.degree\_seven\_poly\quad EP634.Code.weight\_seven\_poly\_quadratic\\EP634.Ordered.bounds}
+\newpage
+\section{The boundary matrix}
+For the rest of the paper let $x=(x_0,x_1,x_2)$ be the ordered tile lengths and $b=(b_0,b_1,b_2)$ the target lengths, both multiplied by $\sqrt2$ after Section 6's normalization. The target order is $BC,CA,AB$. Label equal lengths individually. Use the two cyclic labellings in Section 8 to handle reflections.
+
+\claim{\textbf{Boundary lemma.} Define $\mathcal M_n$ to be the set of nonnegative integer $3\times3$ matrices with all row sums in $[1,n]$, all column sums at most $n$ and total sum at most $n+2$. Every dissection has $b=Mx$ for some $M\in\mathcal M_n$. In particular $|\mathcal M_n|\le\binom{n+11}{9}$.}
+
+A tile side on a target supporting line lies in the target side and has its forward orientation. Indeed the opposite tile vertex lies strictly in the inner half-plane. Call this side exposed. Let $M_{ij}$ count the exposed edges labelled $j$ on side $i$. For a fixed target line evaluate Section 1's endpoint balance on the negative unit coordinate along that line, setting the test to zero on other lines. This gives $b_i=\sum_j M_{ij}x_j$. A single tile contributes at most one edge per row and column. Each row is nonempty by positivity of $b_i$.
+
+\subsection*{Why there are at most $n+2$ exposed edges}
+Choose a linear coordinate $g$ separating the vertices of each face, avoiding finitely many directions. At a boundary point $p$, choose the target side through $p$ which does not end there. Reverse the sign of $g$ locally if necessary so that it increases along this side. Mark its supporting line. For any other line through $p$, mark it if its ray into the inner half-plane decreases in the local coordinate. At points away from the boundary mark nothing. Denote the zero-one mark by $V(L,p)$.
+
+For cyclic tile vertices $z,p,y$ write $py$ and $zp$ for their supporting lines. Then
+\[
+ [p\to y\text{ exposed}]\le V(py,p)-V(zp,p)
+       +[g(p)\text{ lies between }g(z)\text{ and }g(y)].
+\]
+An exposed outgoing edge is marked. A marked incoming edge means that the local coordinate increases from $z$ to $p$, also in the tangent case. If the outgoing edge is exposed or unmarked, it increases from $p$ to $y$ as well. These implications prove the inequality. Being between the two values is independent of the local sign.
+
+Sum over all tile vertices. Each tile has exactly one middle vertex. The remaining differences sum by endpoint balance to the corresponding differences on the target. All three outgoing lines there are marked, as is the incoming line at the middle vertex. Thus the total is at most $n+3-1$. Adding one slack variable gives the stated count of matrices.
+\proofref{EP634.Code.boundary\_sharp\quad EP634.Structure.card\_bound}
+\newpage
+\section{What a vanishing quartic implies}
+Put
+\[
+ H(x)=(x_0+x_1+x_2)(-x_0+x_1+x_2)(x_0-x_1+x_2)(x_0+x_1-x_2).
+\]
+Heron's identity, or expansion of the squared determinant, gives $H(x)=16$ and $H(b)=16n^2$. Conversely any positive $x$ with $H(x)=16$ gives a normalized triangle. Write
+\[
+ F_{n,M}(x)=H(Mx)-n^2H(x).
+\]
+By Section 11 any realizable pair has $F_{n,M}(x)=0$ for its boundary matrix.
+
+\claim{\textbf{Rigidity.} Let $n>0$. For an integer matrix $M$ taking some positive triple to another positive triple, $F_{n,M}$ vanishes identically if and only if $n=k^2$ and $M=k\Pi$ for a positive integer $k$ and a permutation matrix $\Pi$.}
+
+To see this, use the four linear forms
+\[
+ f_0= x_0+x_1+x_2,\quad f_1=x_0-x_1-x_2,\quad
+ f_2=-x_0+x_1-x_2,\quad f_3=-x_0-x_1+x_2 .
+\]
+Their sum is zero, the only linear relation up to scale, and $H=-\prod_i f_i$. When the identity holds, none of the $f_i\circ M$ vanishes identically. On the plane $f_i=0$ their product vanishes. A plane over $\R$ cannot be covered by finitely many proper linear subspaces. Thus some $f_{\pi(i)}\circ M$ is proportional to $f_i$. The four planes are different, so $\pi$ is a permutation. Summing shows that all proportionality factors agree. This common value $c$ is integral by evaluation at $(1,0,0)$.
+
+The product yields $c^4=n^2$, hence $n=|c|^2$. Each coordinate is half the sum of $f_0$ and one other form. The six possible pair sums are precisely $\pm 2x_j$. Thus $M$ is $|c|$ times a signed coordinate permutation. Positivity on one triple removes the minus signs. Conversely the displayed matrices give identities by symmetry and homogeneity.
+
+Call $(x,b)$ \emph{standard} at $n$ if $n=k^2$ and $b=k\Pi x$. For normalized positive $x$ and $k>0$ these pairs always occur. Take a $k$-by-$k$ triangular grid and choose the desired order of the target sides. Tile labels may be adjusted by cyclically rotating vertices and choosing the appropriate handedness. The definition refers only to the two shapes. It does not assert uniqueness of the dissection.
+\proofref{EP634.Heron.identity\_iff\_permutation\quad EP634.Structure.dichotomy\\
+EP634.Structure.standard\_valid\quad EP634.Structure.all\_proper}
+\newpage
+\section{One parameter for all nonstandard pairs}
+Discard the identically zero forms from the list in Section 12. A homogeneous quartic is zero identically exactly when it vanishes at all 25 points $(-1,t,s)$ with $1\le t,s\le5$, by interpolation. With $m$ forms left, choose the first pair $1\le t,s\le4m+1$ in lexicographic order for which none vanishes there. Such a pair exists. For each form, fix a value of $s$ giving a nonzero polynomial in $t$. Avoid at most $4m$ roots to select $t$, then avoid at most $4m$ roots to select $s$.
+
+For $0<u<1$, use the following procedure for $\mathcal L_n(u)$. For each remaining $M$, solve
+\[
+ F_{n,M}(w)=0,\qquad w=\big(-v,1+tv,u/(1-u)+sv\big),\qquad -1<v<0.
+\]
+The coefficient of $v^4$ is $F_{n,M}(-1,t,s)\ne0$. Keep $H(w)>0$, put $x=(16/H(w))^{1/4}w$ and $b=Mx$. Keep only positive nonstandard pairs passing the fixed-shape test below, with
+\[
+ u=\frac{x_2+s x_0}{x_1+t x_0+x_2+s x_0}.
+\]
+Take the set of the resulting pairs, suppressing duplicates. For a genuine nonstandard pair use its matrix, the displayed $u$ and $v=-x_0/(x_1+t x_0)$. Then $w=x/(x_1+t x_0)$, so the normalization recovers $x$. This proves Theorem B and the bound $4m$ per list. At $n=15$ the table $\mathrm{diag}(7,5,3)$ passes the row, column and total bounds. Its defect is zero at $(-1,1,1)$ but $3456$ at $(-1,1,2)$. Fixing a direction carelessly can lose the leading term.
+
+\subsection*{An exact test at fixed lengths}
+Try every ordered plan and both signs in Section 9 with $r_j=1/V_j$ and $h=\pm\sqrt{(\prod_j V_j)^2/2}$, $V=(x,b)$. Require Section 6's test and compare each recovered tile triple and the recovered target with the specified lengths. The test is necessary by reconstruction and sufficient by coverage. There are at most $2a_n$ normalized arrangements, counting the ordered target and the set of canonically labelled tiles. Fixing the positive direction of $AB$ halves the bound.
+
+For fixed $x$ alone, the first two rows use at most $n+1$ edges together, giving at most $\binom{n+7}{6}$ row pairs. Given $b_0,b_1$,
+\[
+ b_2^2=b_0^2+b_1^2\pm\sqrt{4b_0^2b_1^2-16n^2}.
+\]
+Test both possibilities, retaining real positive lengths. Thus there are at most $2\binom{n+7}{6}$ target triples and $4\binom{n+7}{6}a_n$ arrangements.
+\proofref{EP634.Heron.search\_pencil\quad EP634.Structure.slice\_iff\quad EP634.Structure.slice\_card\\
+EP634.Code.fixed\_shapes\quad EP634.Code.prescribed\_tile\quad EP634.Code.targets\_bound}
+\newpage
+\section{Isosceles tiles at every count}
+The isosceles condition in this section applies to the \emph{tile}. The target is arbitrary. Let $I_n$ consist of the ratios of base to equal side for such tiles. Include $1$ for the equilateral case.
+\claim{For $n=k^2$ with $k>0$ we have $I_n=(0,2)$. Otherwise $I_n$ has at most $4\binom{n+8}{6}$ elements. Every element in the finite case is a root of a nonzero integer polynomial of degree at most four. The following finite test recovers the set exactly.}
+
+After relabelling, $x$ is proportional to $(1,1,t)$. Add the first two columns of the table to form $A$ and keep its last column $B$. Enumerate nonnegative integral vectors $A,B$ of combined entry sum at most $n+2$. The resulting $\binom{n+8}{6}$ or fewer polynomials are
+\[
+ G(t)=H(A+tB)-n^2t^2(4-t^2).
+\]
+For each nonzero $G$, take the real roots in $(0,2)$. Multiply $(1,1,t)$ and $A+tB$ by the common factor $(16/H(1,1,t))^{1/4}$. Filter by Section 13's test and discard standard pairs. This procedure also finds the nonstandard isosceles pairs when $n$ is a square.
+
+\subsection*{Why a polynomial identity contributes no extra pairs}
+Suppose $G$ is zero identically and $n>0$. Then $H(A)=0$. If all entries of $A$ were positive, one would equal the sum of the other two, say $a=b+c$. Write $B=(u,v,w)$. The coefficient of $t$ is $8abc(-u+v+w)$, so $u=v+w$. The same factor vanishes along the whole line, contradicting $n>0$.
+
+Hence one coordinate is zero. After a permutation $A=(0,m,m)$ by $H(A)=0$. Cancelling $t^2$ in the identity now gives
+\[
+ \big[u^2-(v-w)^2\big]\big[(2m+(v+w)t)^2-u^2t^2\big]=n^2(4-t^2).
+\]
+Its constant term forces $m>0$ and the first bracket to be nonzero. The linear coefficient gives $v+w=0$, hence $v=w=0$. The remaining coefficients give $u=m$ and $n=m^2$. Thus the target is the standard dilation up to permutation.
+
+Conversely, every $0<t<2$ gives a positive triangle and a square grid realizes it for each positive square. At $n=0$ there is no target. The formula concerns possible ratios. A given pair may have multiple arrangements.
+\subsection*{A sharp boundary example}
+Join $(1,1)$ to $(1,0)$ in the triangle with vertices $(0,0),(2,0),(1,1)$. The two tiles are congruent. In the notation of Section 11,
+\[
+ x=(\sqrt2,\sqrt2,2),\qquad
+ M=\begin{pmatrix}0&0&1\\0&0&1\\1&1&0\end{pmatrix},\qquad Mx=(2,2,2\sqrt2).
+\]
+The four exposed sides attain the bound $n+2$. Here $G(t)=H(t,t,2)-4H(1,1,t)=4(t^4-4)$, whose only positive root is $\sqrt2$. The identity matrix also passes the counting bounds for $n=2$, but fails the area test for every nondegenerate tile.
+\proofref{EP634.Structure.isosceles\_iff\quad EP634.Structure.isosceles\_list\\
+EP634.Structure.isoRatios\_square\quad EP634.Structure.isosceles\_infinite\_iff}
+\newpage
+\section{An arithmetic obstruction in the side ratios}
+Write $y=x_1/x_0$, $z=x_2/x_0$. If a pair is nonstandard, some table gives the nonzero polynomial
+\[
+ R(Y,Z)=F_{n,M}(1,Y,Z),\qquad
+ R(y,z)=0,\qquad \deg R\le4,\qquad
+ \|R\|_1\le(n+2)^4+81n^2.
+\]
+Indeed the norm of each signed linear factor on the transformed triple is at most the total of the table, and the corresponding original factors each have norm at most three. Homogeneity ensures that the dehomogenization remains nonzero.
+
+\claim{If the fifteen numbers $y^i z^j$ with $i,j\ge0$ and $i+j\le4$ are linearly independent over $\mathbb Q$, then all admissible pairs for this tile are standard. Its possible counts are exactly the positive squares.}
+
+\subsection*{An explicit algebraic family}
+Take $m\ge21$, $t=2^{1/m}$ and tile sides $1,t,t^5$. These are triangular since $1<t<t^5<2$. The ratios are algebraically dependent, but satisfy the displayed independence condition. In fact $R(T,T^5)$ has degree at most 20 and is nonzero because the exponents $i+5j$ are distinct in this range. Eisenstein's criterion at 2 gives irreducibility of $T^m-2$. No nonzero polynomial of degree at most 20 over $\mathbb Q$ can vanish at $t$.
+
+Consequently a count admits \emph{every} tile shape if and only if it is a positive square. One member of the explicit family already tests this universal property. Positive squares work for every tile by the parallel grid.
+
+\subsection*{An effective obstruction for rational ratios}
+Suppose instead that $t=a/d>0$ is in lowest terms and $1,t,t^5$ are sides of a tile. For a nonstandard dissection $R(T,T^5)$ is a nonzero integer polynomial vanishing at $a/d$. The denominator divides its leading coefficient by the rational root theorem. Therefore
+\[
+ d\le(n+2)^4+81n^2.
+\]
+For example, take an integer $B\ge10$ and $t=B/(B+1)$. Then $1-t\le1/11<t^5$, so there is a triangle with integer sides $(B+1)^5,B(B+1)^4,B^5$. For every $n$ with $(n+2)^4+81n^2\le B$, it admits exactly the positive square counts within this range. This restriction is for the specified tile. It cannot exclude another tile at the same count.
+\proofref{EP634.Structure.nonstandard\_relation\quad EP634.Structure.generic\_counts\\
+EP634.Structure.power\_counts\quad EP634.Structure.rational\_denominator\\
+EP634.Structure.rat\_counts\quad EP634.Structure.universal\_iff}
+\newpage
+\section{Eliminating the target and four variables}
+We now derive the count criterion of Theorem A. For $M\in\mathcal M_n$ and index $i$, fix $Q=Q_{n,i}$ from Section 9. For a triple $x$ of variables put
+\[
+ V=(x,Mx),\qquad L=\prod_{j=0}^5 V_j,\quad T=2L^2,\quad
+ h_1=H(x)-16,\quad h_2=H(Mx)-16n^2.
+\]
+Introduce a fourth variable $d$. Use the integer polynomials
+\[
+ r_j=2d^2 L\prod_{k\ne j} V_k\quad(0\le j<6),\qquad
+ r_6=dL^2,\qquad
+ q_4(x,d)=Q(r)^2+(Td^2-1)^2+h_1^2+h_2^2.
+\]
+If $Td^2=1$, then $r_j V_j=1$ and $2r_6^2=L^2$. Conversely every normalized dissection with these lengths yields one of these substitutions, taking $d=r_6/L^2$. Both signs of the base are allowed. A zero of $q_4$ gives a zero of $Q$ and therefore an actual dissection, even without positivity hypotheses on the formal variables.
+
+\subsection*{Quadratic elimination}
+In the next two sections total degrees refer to all variables in the input polynomial. Write $q_4=\sum_e c_e(x)d^e$ and $D=\lfloor\deg q_4/2\rfloor$. Form
+\[
+ E_j(x)=\sum_{e\equiv j\ (2)} c_e(x) T^{D-\lfloor e/2\rfloor},\qquad
+ q_3(x)=(TE_0^2-E_1^2)^2+h_1^2+h_2^2.
+\]
+When $Td^2=1$ we have $T^D q_4=E_0+dE_1$. The equation $TE_0^2=E_1^2$ tests both possible signs, provided $T>0$. At a zero of $q_3$ and $n>0$, $H(x)$ and $H(Mx)$ are strictly positive. A zero coordinate would give $H(0,b,c)=-(b^2-c^2)^2\le0$ up to permutation. Thus $T>0$, and
+\[
+ q_3(x)=0\iff\exists d\in\R\quad q_4(x,d)=0.
+\]
+This extra check is essential at vanishing denominators. For positive $x$ and a specified pair $(x,Mx)$, the reconstruction in Section 13 gives an index $i$ passing $q_3$ whenever the pair is realizable. In the other direction the count test only needs existence of a dissection. The explicit side checks of Section 13 are retained when testing a prescribed pair.
+\proofref{EP634.Four.q\_iff\quad EP634.Four.exists\_q\quad EP634.Three.q3\_iff\\
+EP634.Structure.valid\_to\_three\quad EP634.Structure.three\_sound}
+\newpage
+\section{The bivariate equation}
+For arbitrary real $s,t$ define
+\[
+ A=1+s^2,\quad z=2+t^2,\quad W=((z-1)A^2,(z-1)z,A^2+z),
+\]
+\[
+ K=(z-1)z A W_2,\qquad U=(W_1+W_2,W_0+W_2,W_0+W_1).
+\]
+Since $\sum W_j=z W_2$, we have $H(U)=16 K^2$ and $K>0$ for every real input.
+
+\subsection*{One chart suffices}
+For a positive normalized triple $x$, let $w_i=(\sum x_j)/2-x_i>0$. Relabel so that $w_0$ is maximal, then choose
+\[
+ z=(w_0+w_1+w_2)/w_2,\qquad A=\sqrt{z w_0/w_1}.
+\]
+Here $z\ge2$ and $A\ge1$, so real $s,t$ exist. Substitution gives $W_0/W_1=w_0/w_1$ and $W_2/W_1=w_2/w_1$. Thus $x=\lambda U$ and $K\lambda^2=1$. The relabelling is performed \emph{before} choosing the matrix and traversal. Section 12 justifies the change for every tile, including reflected copies.
+
+Write $q_3=\sum_\alpha c_\alpha x^\alpha$, $D=\lfloor\deg q_3/2\rfloor$ and
+\[
+ B_j=\sum_{|\alpha|\equiv j\ (2)} c_\alpha U^\alpha K^{D-\lfloor |\alpha|/2\rfloor}.
+\]
+\claim{\textbf{Definition.} Set $P_{n,M,i}=KB_0^2-B_1^2$. For $\lambda=1/\sqrt K$ this is
+\[
+ K^{2D+1} q_3(\lambda U) q_3(-\lambda U).
+\]
+It is nonnegative, and either sign giving a zero suffices.}
+The chart and Section 16 give a zero for some $M,i$ from any dissection. Conversely either zero yields a dissection by Sections 16 and 9. There are no inequalities on $s,t$.
+
+\subsection*{An obstruction shared by every plan}
+Let $G_{n,M}=F_{n,M}(U)$. Its degree is at most 24. Each $q_3(\pm\lambda U)$ is at least $G_{n,M}^2/K^4$ by its $h_2^2$ term. Thus $P=0$ implies $G=0$. If $G$ vanished identically, homogeneity and the chart would force $F$ to vanish on an open set. Explicitly, for any vector $y$, the five points $a+jy$, $0\le j\le4$, lie in the chart up to scaling for $a$ a sufficiently large multiple of $(2,5,5)$. Interpolation forces the leading quartic coefficient $F(y)$ to be zero. For nonsquare $n$ this contradicts Section 12. Both $G$ and $P$ are then nonzero polynomials.
+\proofref{EP634.Two.cover\quad EP634.Two.q2\_iff\quad EP634.Structure.two\_iff\\
+EP634.Two.residual\_bound\quad EP634.Structure.obstruction\_spec}
+\newpage
+\section{Size of the bivariate family}
+Put $N=n+1$ and choose any nonnegative integer $k$ with $n\le2^k$. Record the pair $(d,h)$ for a polynomial of total degree at most $d$ and coefficient norm at most $2^h$. For multiplication add the pairs. For addition or subtraction use the larger degree and one plus the larger exponent.
+
+\subsection*{Substitution and parity}
+Section 10 gives $(1080N^2,21000N^2)$ for $Q$. Each entry of $V$ has degree one or less. Only the last three entries can have norm above one, and each has norm at most $2^{k+4}$. Thus each substituted coordinate $r_j$ has pair $(13,6k+25)$. Substituting into $Q$ gives exponent at most $(48000+6480k)N^2$. The remaining residuals of Section 16 fit these same pre-square bounds. Squaring and adding gives the first row.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Polynomial & Degree divided by $N^2$ & Norm exponent divided by $N^2$\\
+\midrule
+$q_4$ & $28\,080$ & $96\,003+12\,960k$\\
+$q_3$ & $790\,000$ & $1\,788\,066+388\,812k$\\
+$P_{n,M,i}$ & $9\,500\,000$ & $11\,476\,149+777\,624k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are upper bounds. Put $D_0=14\,040N^2$ and $B=(96\,003+12\,960k)N^2$. Since $T$ has pair $(12,6k+25)$, each parity part of $q_4$ has pair $(14D_0,B+(6k+25)D_0)$. This uses the sum of absolute coefficients of the input only once. Substitution in the formula for $q_3$ gives the second row.
+
+For the last step $U_j$ has pair $(6,5)$ and $K$ has pair $(10,8)$, directly from Section 17 using $z-1=1+t^2$. Let $D'=\deg q_3$, $l=|\alpha|$ and $e=\lfloor D'/2\rfloor-\lfloor l/2\rfloor$. Since $2e\le D'-l+1$, the monomial multiplier has degree at most $6D'+5$ and norm at most $2^{5D'+4}$. Hence
+\[
+ \deg P\le12D'+20,\qquad \|P\|_1\le 2^{10D'+17}\|q_3\|_1^2.
+\]
+There are at most $\binom{2+9\,500\,000N^2}2$ nonzero terms per $P$. The matrix count and Section 8 give the number of indices in Theorem A. The transformations in fixed dimension use polynomially many bit operations per index by direct polynomial expansion. As in Section 10, the separate time bound using [3] is $81^n N^{O(1)}$. This estimate concerns an implementation with a real feasibility algorithm, not the integer grid.
+\proofref{EP634.Four.bounds\_sharp\quad EP634.Three.bounds\_sharp\quad EP634.Two.size\\
+EP634.Structure.eq\_sharp\quad EP634.Structure.terms\quad EP634.Structure.number}
+\newpage
+\section{A single bounded integer}
+Apply Section 3 with $r=2$, $q=P_{n,M,i}$ and $A=2JL+1$, the short bound justified in Section 7. This gives $C_2(q)$ and the second equivalence in Theorem A. In this section $M$ as a table is distinct from the mesh denominator $M_{\rm grid}$.
+
+For degree $d$ and norm at most $2^k$, define $b(d,k)$ by the local recurrence
+\begingroup\small
+\[
+\begin{aligned}
+ W_0&=(16(d+1)+1)^3,& w_0&=3(d+8),\\
+ v&=4+2k+2(1+d+2k),& a&=2+4(w_0+1)+4W_0v,\\
+ e_0&=4+w_0,& h_0&=4(w_0+1)+a+2W_0(e_0+1),\\
+ b_0&=2+w_0+h_0,& u&=b_0+e_0+1,\\
+ c&=6+u+2(b_0+e_0+2),& s&=2w_0+2+h_0+W_0(c+1),\\
+ m&=2+s+2k+2d(u+1),& b(d,k)&=2+u+m.
+\end{aligned}
+\]
+\endgroup
+The grid radix $2UM_{\rm grid}+1$ is at most $2^{b(d,k)}$. Indeed the graph polynomials have degree at most $4(d+1)$ and maximum norm plus one at most $2+2\|q\|_1^2+(2d\|q\|_1^2)^2$, by summing derivative norms monomial by monomial. Thus Section 3's $w$ is at most both $W_0$ and $2^{w_0}$, and $W\le2^v$. Using the sum and product rules of Section 10 gives successive exponents $a,e_0,h_0,b_0,u,c,s,m$ for $A,D,H,B,U,R,S,M_{\rm grid}$. Here $M_{\rm grid}\le1+2S\|q\|_1^2(U+1)^{2d}$.
+
+Set $D_*=9\,500\,000$, $K_*=11\,500\,000$, $b_n=b(D_* N^2,K_* N^3)$ and $L_n=2^{b_n}$. These bounds follow from Section 18 with $k=n$. Write a natural number $j<(n+1)^9 a_n L_n^2$ in mixed radix. From the least significant end take two digits of radix $L_n$, one plan index of radix $a_n$ and nine entries of radix $n+1$ in row-major order. Reject out-of-range inputs, tables outside $\mathcal M_n$ and grid digits above $2UM_{\rm grid}$. Subtract $UM_{\rm grid}$ from each grid digit and use Section 3's integer inequality. Call this test $V(n,j)$.
+
+\claim{For all $n\ge0$, membership is equivalent to $n>0$ and some $j$ in the specified range passing $V(n,j)$. Its bit budget satisfies
+\[
+ B_2(n)=17n+2b_n\le(17+2b(D_*,K_*))N^{15}.
+\]}
+Indeed $(n+1)^9\le 2^{9n}$ and $a_n\le 2^{8n}$. In the recurrence give $d,k$ weights 2 and 3. Then $W_0$ has weight 6, $h_0$ and $c$ at most 9, and $s$ at most 15. The coefficients are nonnegative. 
+For comparison put $B_7=8n+7b_7(360(3n+1)N,21000N^2)$. In the recurrence for $b_7$ take $W_0=(36(d+1)+1)^8$, $w_0=8(d+8)$, change each $4$ in $a,h_0$ to $9$ and replace $2W_0$ in $h_0$ by $7W_0$. Then $b_7(d,k)\ge W_0^2 k\ge (36d)^{16}k$. For $n>0$ we have $360(3n+1)N\ge720N^2$. Since $7(36\cdot720)^{16}\cdot21000\ge10^{17}(17+2b(D_*,K_*))$, it follows that $10^{17}N^{19}B_2\le B_7$. This compares padded bit budgets only.
+\proofref{EP634.Box.radix\_bits\_two\quad EP634.Structure.width\_gain\\
+EP634.Structure.sum\_iff\quad EP634.Structure.certificate}
+\newpage
+\section{The least set of square generators}
+Let $F(n)$ be the Boolean membership test from Section 19 with $F(0)=0$. The seven-variable implementation used for the progression lemmas has the same truth value at every $n$. Define
+\[
+ \calA=\{d\ge1:F(d)=1,\quad F(d/k^2)=0
+              \text{ for every }2\le k\le d\text{ with }k^2\mid d\}.
+\]
+Then $\T=\bigcup_{d\in\calA}\{dk^2:k\ge1\}$. Every set of bases generating exactly $\T$ contains $\calA$, and $\calA$ is infinite. Representations of an individual $n$ can overlap.
+
+\textbf{Amplification.} A triangular dissection into $n$ pieces gives one into $nk^2$ for every $k\ge1$. Use a triangular grid in a copy of the target enlarged by $k$. Each row $j$ contains $j$ translates and $j-1$ half-turns of the original triangle. Insert the original tiling in every copy. The endpoint identity telescopes along each interior seam, even when its subdivisions disagree. There are $\sum_{j=1}^k(2j-1)=k^2$ copies.
+
+\textbf{Descent.} If $n\in\T$ and $n\notin\calA$, then $n=e j^2$ for some $e\in\T$ and $j\ge2$. Iterating strictly decreases the positive base until it is primitive. Conversely every $dk^2$ with $d\in\calA$ is attainable by amplification. Any other set generating exactly $\T$ must contain each primitive number, since representing one using a factor $k>1$ contradicts primitivity.
+
+\textbf{Infinitude.} For $a,b>0$ take the right triangle with vertices $(-b^2,0),(a^2,0),(0,ab)$. Its altitude to the horizontal side cuts it into two similar right triangles with legs proportional to $(a,b)$ at scales $b$ and $a$. Their square grids give $a^2+b^2$ congruent tiles. If a parameter vanishes, use one square grid. Every prime $1\bmod 4$ is therefore attainable by the two-square theorem and primitive by squarefreeness. There are infinitely many such primes. Separate centroid and midpoint constructions give $3$ and $6$, hence $3k^2$ and $6k^2$.
+
+\subsection*{A smaller search for the elementary families}
+For $n>0$ first check $3k^2=n$ and $6k^2=n$ using integer square roots. A sum of two squares cannot have residue $3,6,7$ modulo $8$. In the remaining classes, order the pair as $a\le b$. For each $0\le a\le\lfloor\sqrt{\lfloor n/2\rfloor}\rfloor$, only $b=\lfloor\sqrt{n-a^2}\rfloor$ needs to be checked. The order of the scan does not affect the answer. The verified trial count $t(n)$ satisfies
+\[
+  t(n)\le\lfloor\sqrt{\lfloor n/2\rfloor}\rfloor+3,\qquad
+  1000\,t(n)\le(n+1)^2\quad(n\ge100).
+\]
+The comparison is with the full square of candidate pairs. It excludes evaluation of the general grid. The shortcut accepts $634=3^2+25^2$ and returns inconclusive after two trials for $2875$.
+\proofref{EP634.Ordered.square\_progressions\quad EP634.Ordered.least\quad EP634.Ordered.infinite\\
+EP634.quick\_eq\quad EP634.quick\_trials\_thousand\quad EP634.Ordered.check\_iff}
+\newpage
+\section{An exact example with two T-junctions}
+Take the triangle with vertices $(0,0),(8,0),(0,4)$. Use right triangles with legs 2 and 1. Inside the lower left $2\times2$ square put the long legs vertically. Elsewhere put them horizontally. The two green points mark T-junctions in the interior of the target.
+
+\begin{center}
+\setlength{\unitlength}{1.20mm}
+\begin{picture}(92,46)(-5,-3)
+\color{Ink}
+\linethickness{0.65pt}
+\put(0,0){\line(1,0){80}}\put(0,0){\line(0,1){40}}\put(0,40){\line(2,-1){80}}
+\put(0,20){\line(1,0){40}}\put(0,30){\line(1,0){20}}\put(20,10){\line(1,0){40}}
+\put(10,0){\line(0,1){20}}\put(20,0){\line(0,1){30}}\put(40,0){\line(0,1){20}}\put(60,0){\line(0,1){10}}
+\put(0,20){\line(1,-2){10}}\put(10,20){\line(1,-2){10}}
+\put(0,30){\line(2,-1){60}}\put(20,10){\line(2,-1){20}}
+\color{Teal}\put(10,20){\circle*{1.65}}\put(20,10){\circle*{1.65}}
+\end{picture}
+
+{\small\color{Ink}Sixteen congruent triangles. The highlighted points are $(1,2)$ and $(2,1)$.}
+\end{center}
+
+Scaling by $1/\sqrt2$ gives tile double area one and target double area 16. The file \texttt{examples/ordered.py} derives a traversal from the unscaled configuration. For the normalized target, its output gives the following data for Section 9.
+\[
+\begin{split}
+ i&=126804855947108045405532826007,\\
+ r&=\left(\sqrt5/5,\ 1,\ 1/2,\ \sqrt5/20,\ 1/4,\ 1/8,\ 640\sqrt2\right).
+\end{split}
+\]
+The subset has rank $685860747177$ among $\binom{51}{16}$ choices. In particular $X=4\sqrt2$, $Y=0$ and $Z=2\sqrt2$. The first three squared lengths are $5/2,1/2,2$. Reconstruction uses exact operations in $\mathbb Q(\sqrt2,\sqrt5)$. The test compares the unordered collection of all 16 output triangles with the input and checks coverage by endpoint matching.
+
+\subsection*{Deliberately corrupted inputs}
+\begingroup\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Input at the displayed parameters}&\textbf{Areas}&\textbf{Congruence}&\textbf{Endpoint balance}\\
+\midrule
+Original code & Pass & Pass & Pass\\
+First sign reversed & Pass & Pass & Fail\\
+Root with three empty slots & Fail & Pass & Fail\\
+Only one reachable child & Fail & Fail & Fail\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+An empty root makes all outputs padded copies of the target, hence congruent. The failures concern the displayed parameters only. They do not exclude another root of a modified polynomial. The archive also includes \texttt{examples/fingerprint.py}, which computes the three sums of Section 2 directly for a rotated, rescaled copy and checks that translating one tile changes the last sum. These tests illustrate the formulas independently of the formal proof.
+\newpage
+\section{Formal verification and scope}
+\claim{The theorem \texttt{EP634.Structure.classification} takes the single argument $n:\N$. The input predicate \texttt{OrdinaryTiling} is stated on subsets of Euclidean space. No table of possible shapes, rationality result or unverified classification is supplied as a premise.}
+
+\subsection*{Where to inspect the proof}
+\begingroup\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.33\linewidth}p{.635\linewidth}@{}}
+\toprule
+\textbf{Obligation} & \textbf{Principal Lean source files under EP634/}\\
+\midrule
+Euclidean geometry & \texttt{Ordinary, EuclideanHull, RigidHull}\\
+Endpoint balance & \texttt{Equivalence, Local, Sufficient, Finite}\\
+Polynomial test & \texttt{ExecCubic, Normalize, SlimIff}\\
+Grid existence and gap & \texttt{Thin, Minimum, Threshold, ShortGrid}\\
+Traversal and coding & \texttt{Reach, TernaryBuild, TernaryPlan, Ordered}\\
+Boundary budget & \texttt{BoundaryMatrix, Tables, ShapeTables}\\
+Quartics and fibres & \texttt{HeronSimilarity, PencilSearch, Chart, Fibres}\\
+Fixed shapes & \texttt{FixedShapes, Layouts, IsoscelesRatios}\\
+Explicit tile families & \texttt{GenericShapes, PowerShapes, RationalShapes}\\
+Elimination & \texttt{Four, Three, Two, TwoShape, Bivariate}\\
+Shared curve & \texttt{TwoOpen, TwoCurve, TwoLocus}\\
+Sizes and verifier & \texttt{TwoBounds, BitTwo, TwoGrid, PackTwo, WidthGain}\\
+Main theorem & \texttt{Spectrum}\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\subsection*{Scope of the kernel replay}
+\begingroup\small\raggedright All 161 modules were built into an empty project output directory with Lean 4.19.0. Starting with just the external dependencies, the same Lean kernel replayed 2,607 logical declarations, including 1,932 theorem declarations. The 1,790 project declarations reached from \texttt{Structure.classification}, including itself, are marked in \texttt{logs/dependencies.tsv}. The axiom audit of all safe declarations found only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par\endgroup
+
+Replay excludes compiler-generated unsafe or partial objects. The external time estimate, Python examples and performance of compiled code are outside the Lean proof. The integer verifier is a mathematical bound. Its exhaustive evaluation on large inputs is impractical.
+
+\subsection*{References}
+{\small
+[1] T. F. Bloom, \href{https://www.erdosproblems.com/634}{Erd\H os Problem 634}, problem statement.
+
+[2] M. Beeson, \href{https://arxiv.org/abs/1206.1974}{Tilings of an Isosceles Triangle}, Section 14, p.~62. Historical context.
+
+[3] J. Renegar, \href{https://doi.org/10.1016/S0747-7171(10)80003-3}{On the computational complexity and geometry of the first-order theory of the reals, Part I}, J. Symbolic Computation 13 (1992), 255--299, Theorem 1.1.
+
+[4] \href{https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b}{Mathlib for Lean 4.19.0}, exact revision pinned in the accompanying package.
+
+[5] M. Beeson and Y. X. Zhang, \href{https://arxiv.org/abs/2604.01314}{Rationality of certain triangle tilings}, arXiv:2604.01314, Theorem 1.2.
+}
+\end{document}

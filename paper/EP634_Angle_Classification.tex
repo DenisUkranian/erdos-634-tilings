@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,fancyhdr,xcolor,titlesec}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\definecolor{Ink}{HTML}{152C41}\definecolor{Teal}{HTML}{006859}
+\definecolor{Edge}{HTML}{CFDFDD}\definecolor{Tint}{HTML}{EAF5F1}
+\usepackage[colorlinks=true,linkcolor=Teal,urlcolor=Teal,pdftitle={Angle inventories and a quadratic list for triangle dissections}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{Teal}ERD\H OS 634\quad\color{Ink} CONGRUENT TRIANGLE DISSECTIONS}
+\fancyhead[R]{\sffamily\small 15 December 2026}
+\fancyfoot[L]{\sffamily\small\color{Teal}Formal proof in Lean 4.19\quad\color{Ink} Research draft for review}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{Ink}}{\color{Teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{Teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{7pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\claim}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{Tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{Ink}#1}}\par\endgroup}
+\newcommand{\proofref}[1]{\par{\small\sffamily\color{Teal}Lean\quad\color{Ink}\texttt{#1}}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathcal T}\newcommand{\calA}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\ind}{\mathbf1}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\ds}{\displaystyle}
+\raggedbottom
+\begin{document}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\perm}{\operatorname{Perm}}
+\newcommand{\norm}[1]{\mathcal N(#1)}
+\newcommand{\ad}{\operatorname{Check}}
+\newcommand{\one}{\boldsymbol 1}
+{\LARGE\sffamily\bfseries\color{Ink}Angle inventories and a quadratic list\\[2pt]for congruent triangle dissections\par}
+{\sffamily\color{Teal}Erd\H os problem 634\quad A structural criterion with a Lean proof\quad Version 5\par}
+\medskip
+
+Which positive integers $n$ occur as the number of congruent triangles in a dissection of some triangle [1]? Let $\T$ denote this set. All triangles are closed and nondegenerate in the Euclidean plane. A dissection means exact union with pairwise disjoint interiors. Reflections, split edges and T-junctions are allowed.
+
+Normalize the common tile area to one. A \emph{pair} $(x,b)$ gives the tile and target side triples, respectively, in the same units. Independent permutations of the triples describe the same two shapes. Let $\cP_n$ be the set of realized pairs and put
+\[
+  E=\{k^2,\,2k^2:k=1,2,\ldots\}.
+\]
+\claim{\textbf{Main theorem.} From $n$ alone one can form a list $R_n$ of at most
+\[
+                 \boxed{58\,387+1\,025(n+1)^2}
+\]
+pairs before testing a single placement. For a prescribed pair $z$ the exact test $\ad_n(z)$ has at most $2\binom{3(n+1)}{n}12^n$ discrete choices. Then
+\[
+ n\in\T \quad\Longleftrightarrow\quad n\in E\quad\text{or}\quad
+          \exists z\in R_n\ \ \ad_n(z).
+\]
+More precisely, $\cP_n$ consists of the two explicit families of Section 1, when applicable, together with all independent relabellings of the passing pairs in $R_n$.}
+
+\subsection*{A consequence about all shapes}
+Infinitely many tile shapes occur for a fixed $n$ if and only if $n\in E$. The same statement holds for target shapes and for pairs. Outside the explicit families the bound above applies even for $n\in E$. The count is up to similarity and concerns shapes, not the number of arrangements.
+
+\subsection*{What makes the list small}
+The total corner inventory either gives a common angle denominator at most $33$ or reduces to similarity and fourteen angle patterns. In each pattern a single exterior side and the area ratio give an integer polynomial of degree at most six. At most one of three side counts can exceed $\sqrt{3n}$. A separate argument for similar triangles uses a sparse row of the square of an integral matrix.
+
+This gives a finite algorithmic characterization. The exponential factor in the placement stage remains. Section 10 discusses previous algorithms and the scope of the formal proof.
+\proofref{EP634.Fan.result\quad EP634.Fan.erdos634\quad EP634.Fan.all\_pairs}
+\newpage
+\section{The families and the finite test}
+For $X=(A,B,C)$ put
+\[
+ H(X)=(A+B+C)(-A+B+C)(A-B+C)(A+B-C),\qquad
+ \norm{X}=\left(\frac{16}{H(X)}\right)^{1/4}X .
+\]
+For a positive triple, $H>0$ is equivalent to the strict triangle inequalities. By Heron's formula the normalization gives area one. For each actual pair, $H(x)=16$ and $H(b)=16n^2$. A projective tile triple $X$ and a projective target triple $Y$ therefore give the unique pair
+\[
+                         (\norm X,\sqrt n\,\norm Y).
+\]
+Discard nonpositive or degenerate triples. In Lean, the coordinates have tile determinant one and the recorded lengths include a factor $\sqrt2$. They are exactly the lengths in the area-one convention used here.
+
+\subsection*{The two families $\cF_n$}
+Allow all permutations and take $k$ to be a positive integer.
+\begin{itemize}\setlength\itemsep{3pt}
+\item For $n=k^2$ take any normalized tile $x$ and $b=kx$. Drawing parallels to the three sides through the $k$-division points gives the usual grid of $k^2$ congruent triangles.
+\item For $n=2k^2$, choose any $U,V>0$ with $UV=2$, and set $C=\sqrt{U^2+V^2}$. Take $x=(C,U,V)$ and $b=k(C,C,2U)$. Reflect the right triangle in its leg of length $V$ and apply the grid construction to the resulting isosceles triangle. Each of the $k^2$ copies splits into two tiles.
+\end{itemize}
+In the second case one may put $U=\sqrt2\,s$ and $V=\sqrt2/s$ for any $s>0$. Both triples vary through infinitely many values. In the first case even the tile shape is arbitrary. Permutations have finite orbits, so both projections remain infinite after passing to similarity classes.
+
+\subsection*{How to use the theorem}
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source of pairs&Data used&Upper bound\\
+\midrule
+Common angle denominator & Two partitions of $d\le33$ & $58\,387$\\
+Short corner patterns & One row and one real root & $1\,008(n+1)^2$\\
+Similar pair, $n$ nonsquare & Two types of boundary data & $17(n+1)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take the union, retaining one specified labelling per input. Repetitions are harmless. Test the resulting pairs by Section 8. For the exact finite remainder discard the two displayed families among the successes. Family membership is a finite test since $s$ can be read from one tile side after a relabelling.
+\proofref{EP634.Code.ordinary\_shapes\quad EP634.Structure.standard\_valid\\
+EP634.Fan.twice\_shapes\quad EP634.Fan.remainder\_iff\quad EP634.Fan.filtered}
+\newpage
+\section{A bounded denominator from vertex angles}
+Label the tile angles $\theta=(a,b,c)$, distinguishing equal angles by position. Write $y$ for the target angles. At a target corner, all incident tiles have a vertex there. Their angles add to that corner angle. At any other tile vertex, count only angles of tiles having a vertex there. Their sum is $\pi$ or $2\pi$. Indeed a small circle at the point partitions the available directions into sectors. At an interior point there may be one additional straight sector from a passing edge. Two such sectors leave no room for a vertex. At a boundary point away from the corners the available angle is $\pi$.
+
+Merge the three target corners into one record. For each record of total angle $k\pi$, let $v$ count its three labels and set $p=v-k\one$. Thus
+\[
+ p\cdot\theta=0,\qquad p_i\ge-2,\qquad \sum_{\rm records}p=0.
+\]
+The last equality follows because there are $n$ occurrences of each angle and $\sum k=n$. For the merged record $C$ the lower bound is $-1$.
+
+\claim{\textbf{Inventory lemma.} Either each tile label occurs at most three times in total at the target corners, or the six angles of the two triangles are positive integral multiples of $\pi/d$ for the same $d\le33$.}
+
+Suppose some $C_i\ge3$. Then $\sum C_j>0$, so some other row $p$ has negative sum. It has a positive entry by orthogonality to $\theta>0$. The other entries are at least $-2$, so its largest entry is at most $3$. Also $C$ and $p$ are independent. If $C=\lambda p$, their sums force $\lambda<0$. At a positive entry of $p$ we get $\lambda\ge-1$, so no entry of $C$ exceeds $2$.
+
+Let $P$ be the sum of positive entries of $p$ and $Q$ the absolute sum of negative entries. Give negative, positive and zero entries weights $P,Q,1$, respectively. Then $w\cdot p=0$. Write $W=\sum w_i$ and $D=(p_2-p_1,p_0-p_2,p_1-p_0)$. Direct substitution gives
+\[
+                   (2W-1)|D_i|\le33w_i .
+\]
+Here is the entire check up to permutation. The last column is the largest ratio $(2W-1)|D_i|/w_i$.
+\begin{center}\small
+\begin{tabular}{@{}ccr@{\qquad\qquad}ccr@{}}
+\toprule
+$p$ & $w$ & max & $p$ & $w$ & max\\\midrule
+$(-2,-2,1)$ & $(1,1,4)$ & $33$ & $(-2,-1,2)$ & $(2,2,3)$ & $26$\\
+$(-2,-2,2)$ & $(2,2,4)$ & $30$ & $(-2,0,1)$ & $(1,1,2)$ & $21$\\
+$(-2,-2,3)$ & $(3,3,4)$ & $95/3$ & $(-1,-1,1)$ & $(1,1,2)$ & $14$\\
+$(-2,-1,1)$ & $(1,1,3)$ & $27$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+\proofref{EP634.Plane.Turn.balance\quad EP634.Plane.Turn.inventory\\
+EP634.Fan.evidence\quad EP634.Fan.weight\_spec\quad EP634.Fan.transverse}
+\newpage
+\section{The rational list and the short corner patterns}
+If $w\cdot C\le0$, take $q=C$ and $s=1$. Otherwise balance produces a local row $q$ with $w\cdot q<0$. Take $s=2$ in that case. In either case $q$ and $p$ are independent, $q+s\one\ge0$, and $w\cdot(q+s\one)\le2W-1$ by integrality. Hence
+\[
+ d=\big|\one\cdot(p\times q)\big|=|D\cdot(q+s\one)|
+ \le\frac{33}{2W-1}w\cdot(q+s\one)\le33.
+\]
+The nonzero integral vector $p\times q$ is parallel to the positive angle triple. After changing sign if necessary it has positive entries summing to $d$. Since the angles sum to $\pi$, this proves the inventory lemma. Target angles are sums of tile angles.
+
+For every $3\le d\le33$, take two independent nondecreasing triples of positive integers summing to $d$. Multiply them by $\pi/d$, take sines entrywise and normalize as in Section 1. With $i$ the smallest part, the second part ranges from $i$ to $\lfloor(d-i)/2\rfloor$. The total is bounded by
+\[
+ \sum_{d=3}^{33}\left(\sum_{i=1}^{\lfloor d/3\rfloor}
+      \big(\lfloor(d-i)/2\rfloor+1-i\big)\right)^2=58\,387 .
+\]
+\subsection*{When the three corner totals are at most three}
+If all labels occur, positivity forces one occurrence of each, giving similarity. Otherwise write the present labels as $a,b$, allowing the second count to be zero. Let their totals be $A\ge B$. A corner $ua+vb$ is denoted by the two digits $uv$. Sort the three nonzero rows in decreasing order of $4u+v$. Here is the full enumeration, with spaces separating rows and commas separating records.
+\begin{center}\footnotesize
+\begin{tabular}{@{}cl@{}}
+\toprule
+$(A,B)$ & Records\\\midrule
+$(2,1)$ & \texttt{10 10 01}\\
+$(2,2)$ & \texttt{10 10 02, 11 10 01, 20 01 01}\\
+$(3,0)$ & \texttt{10 10 10}\\
+$(3,1)$ & \texttt{11 10 10, 20 10 01}\\
+$(3,2)$ & \texttt{11 11 10, 12 10 10, 20 10 02, 20 11 01, 21 10 01, 30 01 01}\\
+$(3,3)$ & \texttt{11 11 11, 12 11 10, 13 10 10, 20 10 03, 20 11 02, 20 12 01,}\\
+         & \texttt{21 10 02, 21 11 01, 22 10 01, 30 02 01, 31 01 01}\\
+\bottomrule
+\end{tabular}
+\end{center}
+One can generate the table by choosing the first two rows and subtracting them from $(A,B)$. The five records of the form $uv,10,01$ give similarity since $ua+vb=c$. Exchanging $a,b$ where appropriate leaves the fourteen representatives in Section 4. In the single-label case we rename the repeated angle $c$.
+\proofref{EP634.Fan.corner\_bound\quad EP634.Fan.plainRat\_le\quad EP634.Fan.partition}
+\newpage
+\section{Fourteen patterns and one side equation}
+The tile angles are $a,b,c$ with sum $\pi$. For each row let $T=(T_0,T_1,T_2)$ be the indicated target angles. The first table supplies a projective tile triple $X(t)$ and the second supplies $T$, two polynomials $g,h$ and a test point $\tau$. Use
+\[
+ v=1-t^2,\quad u=2t-1,\quad w=1+t^2-t,\quad
+ d=2u+v,\quad e=u+2v,\quad D=2-t^2,\quad F=3-t^2 .
+\]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Chart & Relation & $X(t)$ & Parameter from sides $(A,B,C)$\\\midrule
+S & $3c=\pi$ & $(2t+1,v,1+t^2+t)$ & $(C-B)/A$\\
+T & $3(a+b)=\pi$ & $(u,v,w)$ & $(C-B)/A$\\
+G & $3a+2b=\pi$ & $(t,v,1)$ & $A/C$\\
+J & $3a+b=\pi$ & $(1,t^2-1,t)$ & $C/A$\\
+R & $2(a+b)=\pi$ & $(2t,v,1+t^2)$ & $(C-B)/A$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lllrll@{}}
+\toprule
+Type & Chart & $T$ & $g$ & $h$ & $\tau$\\\midrule
+E60 & S & $(c,c,c)$ & $(2t+1)v$ & $1$ & $2$\\
+E120 & T & $(a+b,a+b,a+b)$ & $uv$ & $1$ & $0$\\
+F1 & T & $(2a+b,b,a+b)$ & $u(u+v)$ & $1$ & $1/3$\\
+I120 & T & $(3a+b,b,b)$ & $ud$ & $1$ & $1/3$\\
+F2 & T & $(2a,2b,a+b)$ & $u^2e$ & $d$ & $0$\\
+F3 & T & $(3a,b,2b)$ & $3u^2(u+v)$ & $d$ & $1/4$\\
+F4 & T & $(2a,b,a+2b)$ & $u^2e$ & $u+v$ & $-1/4$\\\midrule
+W & G & $(a+b,b,2a)$ & $1$ & $D$ & $2$\\
+Beta & G & $(b,b,3a)$ & $1$ & $F$ & $2$\\
+Theta & G & $(a+b,a+b,a)$ & $v$ & $1$ & $2$\\
+Alpha & G & $(a,a,a+2b)$ & $v$ & $D$ & $5/4$\\
+Other & G & $(2a,a,2b)$ & $D$ & $F$ & $3/2$\\\midrule
+Double & J & $(a,a,a+b)$ & $t^2-1$ & $1$ & $0$\\
+Fold & R & $(a,a,2b)$ & $(1+t^2)^2$ & $2$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the charts, the cosine rule gives $C^2=A^2+B^2+\sigma AB$ with $\sigma=-1,1,0$ for S, T, R. Substituting $C=B+tA$ gives $A(1-t^2)=B(2t-\sigma)$. Since $|C-B|<A$, the scale is positive. For G and J, use
+\[
+ \sin^2 c-\sin^2 a=\sin(c+a)\sin(c-a).
+\]
+In G, $c-a=\pi-c$, so $C^2-A^2=BC$. In J, $c=2a$, so $C^2-A^2=BA$. This proves the other two formulas. The relations themselves follow by summing the three target angles in each row.
+\proofref{EP634.Fan.partition\quad EP634.Fan.side\_relation\quad EP634.Fan.parameter\\
+EP634.Fan.model\quad EP634.Fan.target\quad EP634.Fan.gh}
+\newpage
+\section{Why one polynomial recovers both shapes}
+Work at a scale where the tile sides equal $X$. Let $X_j=r\sin\theta_j$ and $Y_j=r\sin T_j$ with the same $r$. The target sides are $\lambda Y_j$ for some $\lambda>0$. The area of a triangle is the product of its sides divided by twice its circumdiameter. Thus
+\[
+              \lambda^2Y_0Y_1Y_2=nX_0X_1X_2.
+\]
+Each exterior side is partitioned by whole tile edges. Indeed, a supporting line of the target meets each contained tile in a vertex, a side or the empty set. The side intervals cover the target side since isolated points cannot fill a gap. Two overlapping intervals of positive length would force interior overlap on the same side of the line. Each tile contributes at most one edge to that line. In particular
+\[
+       \lambda Y_0=L(t)=m_0X_0+m_1X_1+m_2X_2,\quad
+       m_j\in\Z_{\ge0},\quad \sum m_j\le n.
+\]
+\claim{The table satisfies $hX_0X_1X_2Y_0=gY_1Y_2$. Consequently the realized parameter is a zero of the integer polynomial
+\[
+                       P_{n,K,m}(t)=h(t)L(t)^2-n g(t)
+\]
+for its type $K$. This follows by multiplying the area equation by $hY_0$ and cancelling the positive factor $Y_1Y_2$.}
+
+\subsection*{Verification of the table}
+Write $S(z)=r\sin z$. On chart T, $S(a+b)=w$, $2w\cos a=e$, $2w\cos b=d$ by the addition formula and $a+b=\pi/3$. Doubling and tripling give
+\[
+ \begin{aligned}
+ S(2a)&=ue/w,& S(2b)&=vd/w,\\
+ S(2a+b)&=S(a+2b)=u+v,& S(3a+b)&=S(2b),\\
+ S(3a)&=3uv(u+v)/w^2.&&
+ \end{aligned}
+\]
+For the last identity use $e^2-w^2=3v(u+v)$. On G, $S(a+b)=1$, and adding $S(2a+b)$ to $S(b)$ gives $2\cos a=1+v=D$. Thus
+\[
+       S(2a)=S(a+2b)=tD,\qquad S(3a)=S(2b)=tvF .
+\]
+On R, $S(2b)=2X_0X_1/X_2$. On S all three target values are $X_2$, and on J they are $(1,1,t)$. Substitution verifies each row. For example, F3 gives $X_0X_1X_2Y_0/(Y_1Y_2)=3u^2(u+v)/d$.
+
+\proofref{EP634.Code.boundary\_sharp\quad EP634.Fan.area\_ratio\quad EP634.Fan.fan\_factor\\
+EP634.Fan.area\_gate\quad EP634.Fan.boundary\_root}
+\newpage
+\section{A quadratic bound for the angle patterns}
+Since $\deg L,\deg h\le2$ and $\deg g\le4$, the degree of $P$ is at most six. For each nonfold row, direct substitution of the listed test point gives $g(\tau)h(\tau)<0$. An identity $hL^2=ng$ is therefore impossible when $n>0$. At a fold, evaluating a polynomial identity at zero gives $n=2(m_1+m_2)^2$. The tile is right and the angles $(a,a,2b)$ force the target to be similar to its reflection pair. The area ratio now puts the pair in Section 1. This explains exactly why it is safe to ignore zero polynomials.
+
+\subsection*{The restriction on multiplicities}
+Let $i\ne j$ and $M=\max(X_i,X_j)$ at a positive model. The table gives
+\[
+                         h>0,\qquad g/h\le 3M^2 .
+\]
+For S, $X_0X_1\le X_2^2$ by $(X_0-X_1)^2\ge0$, and the estimate also holds if the pair is $X_0,X_1$. On T, $w$ dominates $u,v$, so $M\ge\max(u,v)$. The three nonconstant denominators use $e/d\le2$, $(u+v)/d\le1$ and $e/(u+v)\le2$. The remaining T rows follow directly. On G all ratios are at most one, while $M\ge\max(t,1-t^2)$ and $3M^2\ge1$. Indeed $t<1/\sqrt3$ implies $1-t^2>2/3$. On J use $t>1$ and $t^2-1\le\max(1,t^2-1)^2$. On R use $X_2^2=X_0^2+X_1^2$.
+
+If $X_i=M$, then $m_i^2 M^2\le L^2=ng/h\le3n M^2$. Thus of any two counts at least one is at most $\lfloor\sqrt{3n}\rfloor$. Enumerate only such rows with $\sum m_j\le n$. There are at most
+\[
+ 3(n+1)(\lfloor\sqrt{3n}\rfloor+1)^2\le12(n+1)^2
+\]
+choices since $(\sqrt{3n}+1)^2\le4(n+1)$. The fourteen types use at most $168(n+1)^2$ equations. Each nonzero equation gives at most six real roots.
+
+\subsection*{Reconstruction}
+For each root form $X$, compute its angles by the cosine rule, use the target column and take target sines. Apply Section 1 to both triples. Reject invalid triples. For genuine solutions this restores the pair up to independent permutations. Extraneous pairs are resolved by the placement test. This gives at most $1\,008(n+1)^2$ representatives.
+\proofref{EP634.Fan.gate\_ne\_of\quad EP634.Fan.size\_pair\quad EP634.Fan.short\_index\_bound\\
+EP634.Fan.six\_mem\quad EP634.Fan.plainShort\_le\quad EP634.Fan.folded\_of\_match}
+\newpage
+\section{Similar triangles at nonsquare counts}
+Suppose the shapes are similar, $n$ is nonsquare and $s=\sqrt n$. The scale factor is $s$ by area. Relabelling the target and counting whole exterior edges give a nonnegative integral matrix $M$ with entries at most $n$ and
+\[
+                             Mx=sx,\qquad M^2x=nx.
+\]
+\claim{\textbf{Sparse row lemma.} Some row of $M^2$ has all its off-diagonal entries zero.}
+Otherwise every diagonal entry of $M^2$ is strictly below $n$ since $x>0$. The integral matrix $M^2-nI$ then has negative diagonal and nonnegative off-diagonal entries. Its rank is at least two. Indeed, in rank one all rows would be nonzero multiples of one row, and two would have multipliers of the same sign. Their different negative positions preclude this. Since $x$ lies in the kernel, the rank is exactly two. Its kernel consequently has an integral generator proportional to $x$, making $s$ rational by the first equation. This is impossible.
+
+Choose such a row $j$. If $M_{ji}>0$, row $i$ of $M$ is supported only in column $j$, since every summand of $(M^2)_{jk}$ is nonnegative. We cannot have $i=j$, as that would give an integral eigenvalue $s$. Row $j$ has one or two successors.
+
+\subsection*{Two successors}
+Both corresponding rows point only to $j$. Scale the side $x_j$ to $s$. The other two sides are then integers $A,B\le n$. Enumerate $(A,s,B)$ using at most $(n+1)^2$ choices.
+\subsection*{One successor}
+There are two opposite singleton rows. Relabel and rescale to write the tile as $(A,s,W)$, where $AB=n$ for integers $A\ge B>0$. In particular $A\ge s$. The remaining row gives
+\[
+ W=\frac{pA+qs}{s-d},\qquad p,q,d\in\Z_{\ge0},\qquad d<s.
+\]
+The last inequality follows by positivity and irrationality. From $A-s<W<A+s$ we get $p<2s$ and
+\[
+                 |q-(A-(p+d)A/s)|<s .
+\]
+Put $r=\lfloor s\rfloor$. Choose $B,d\in\{0,\dots,r\}$ and $p,l\in\{0,\dots,2r+1\}$. For actual data $B$ divides $n$ and $A=n/B$. Take $q=\max(0,\lceil A-(p+d)A/s-s\rceil)+l$. This covers the entire required interval. The code may include extra inputs, with natural division by zero set to zero.
+
+Normalize each triple and multiply by $s$ for the target. The combined count is at most $(n+1)^2+4(r+1)^4\le17(n+1)^2$ as $(r+1)^2\le2(n+1)$.
+\proofref{EP634.Structure.Rep.sparse\quad EP634.Structure.Rep.Short.split\_rows\\
+EP634.Structure.Rep.Short.offset\_bound\quad EP634.Structure.Rep.plain\_le}
+\newpage
+\section{The exact placement test}
+A nondegenerate pair passing the preliminary checks has known side lengths. We now specify a finite test with no free coordinates. This part of the argument is shared with the earlier bivariate approach.
+
+\subsection*{Matching at endpoints}
+Orient the tiles counterclockwise and the outer boundary clockwise. For every directed edge $a\to b$ mark its start and end separately by its full unoriented supporting line $\ell$.
+\claim{\textbf{Endpoint lemma.} The triangles give a dissection precisely when the multisets of $(a,\ell)$ and $(b,\ell)$ agree, with all multiplicities.}
+On each line, fix a direction. Give a covering edge weight $+1$ or $-1$ according to orientation. The signed sum is zero far out on the line. Its jump at any point is starts minus ends there, for either orientation of each edge. In a dissection this sum vanishes on every open interval between endpoints. Indeed at a generic point of an internal edge there is one tile on each side, and at a boundary edge the target cancels the tile. Taking jumps gives necessity, including at T-junctions.
+
+Conversely the matching forces every signed sum to vanish away from the endpoints. Take a generic ray from a point off the edges, avoiding all vertices and parallel directions. The signed crossing number of a counterclockwise triangle is its interior indicator, by convexity. Thus the sum of tile indicators equals the target indicator at all generic points. Overlap of interiors would contain a generic point. Taking closures gives equality of the closed union with the closed target, since there are finitely many tiles.
+
+\subsection*{Recovering the positions}
+Match each start to an end with the same mark by a bijection. Draw an arrow from the owner of the start to the owner of the end. Every tile is reachable from the target. Otherwise the slots of the reachable faces are forward invariant and, by bijectivity, so are the complementary slots. The complementary faces alone would have matching endpoints. Their total signed area would vanish by the crossing argument with no target, contradicting positivity.
+
+Take a rooted spanning tree of the arrows. Each face has three ordered outgoing slots, each used at most once. Visit them in depth-first order. Among the $3(n+1)$ positions mark the $n$ that discover a child. At each such position record the child's reflection flag, its matched side and the sign of its direction on the known line. This gives $2\cdot3\cdot2=12$ choices. The flag suffices because a cyclic relabelling can always put a prescribed tile side first.
+
+Place the target with its first vertex at zero and second on the horizontal axis, with either sign. Its remaining vertex follows from its lengths and orientation. At each discovery one child endpoint and the line are known. The child's side length and recorded sign give the other endpoint. The remaining vertex is unique by the two lengths and the positive orientation.
+\proofref{EP634.Plane.covers\_iff\_matched\quad EP634.Plane.no\_closed\_pack\quad EP634.Code.walk\_plan}
+\newpage
+\section{Assembly, exact arithmetic and examples}
+Apply the endpoint test after checking positive orientations, the prescribed lengths and tile count. Reject malformed traversal records, or complete them arbitrarily and apply all final checks. Every genuine dissection has a valid encoding. Every success is a dissection by the endpoint lemma. This proves the exact test with at most
+\[
+                       2\binom{3(n+1)}n 12^n
+\]
+choices. It applies equally to reflected tiles, coincident lengths and split edges.
+
+\subsection*{Two directions of the criterion}
+Let $R_n$ be the union of Section 3's sorted angle pairs, Section 6's pairs from the fourteen patterns and, for nonsquare $n$, Section 7's similar pairs. The inventory lemma and corner enumeration exhaust every dissection. The fold identity and square similarities lie in $\cF_n$. All other possibilities are represented in $R_n$. The test is invariant under relabelling either triple. Conversely the explicit families are realizable and the test is sufficient. This proves, with $\perm$ denoting both independent permutations,
+\[
+ \cP_n=\cF_n\ \cup\!
+     \bigcup_{\substack{z\in R_n\\ \ad_n(z)}}\perm(z).
+\]
+The three size estimates add to the stated bound. Both projections are finite for $n\notin E$ and infinite on $E$ by Section 1. This proves the theorem.
+
+\subsection*{Arithmetic size and effectivity}
+Each entry of $X$ has sum of absolute coefficients at most $3$. Those of $g,h$ are at most $81,6$, respectively, by the table and submultiplicativity. Thus every coefficient of $P$ is bounded in absolute value by $54n^2+81n$. The reduced numerator and positive denominator of a rational root of a nonzero $P$ satisfy the same bound by the rational root theorem, after removing powers of $t$ for a nonzero root.
+
+All comparisons can be made with real algebraic numbers. For rational angles use roots of unity. For each valid chart recover cosines by the cosine rule and positive sines by square roots. The angle sums in the table need only addition and multiplication of these sines and cosines. Real roots of the univariate equations can be isolated exactly. Positions use ordinary arithmetic and square roots. This explains effectivity of the mathematical prescription.
+
+\subsection*{A necessary equation alone does not suffice}
+For E120, $n=3$ and $m=(0,0,1)$ the polynomial is $(t^2+2t-2)^2$. The root $\sqrt3-1$ gives the centroid split of an equilateral triangle. For $n=7$ and $m=(1,0,0)$ it is $(2t-1)(7t^2+2t-8)$. The positive quadratic root is in $(1/2,1)$, yet the indicated equilateral target has side $u<w$, shorter than a tile side. That row fails.
+\proofref{EP634.Code.fixed\_shapes\quad EP634.Code.card\_plan\quad EP634.Fan.restore\\
+EP634.Fan.gate\_height\quad EP634.Fan.gate\_numerator\quad EP634.Fan.gate\_denominator}
+\newpage
+\section{Scope and reproducibility}
+\subsection*{What is proved}
+The input of the main equivalence is the number of tiles. The output criterion involves a list of bounded size and finite arithmetic tests. It also gives the full set of shape pairs. It does not produce a short characterization by prime factors or a practical general search for large counts.
+
+The idea of finite search has a history. Beeson [2, p.~62] describes an algorithm in principle using several classification results. The present argument derives its own exhaustive inventory, a single-side equation, the quadratic bound on all shape representatives and the placement equivalence. Related work concerns the distinct fixed-target question [3] and earlier families of triangle dissections [4]. None of these results is used as a hypothesis. The earlier bivariate construction in this project shares the Euclidean encoding and the fixed-pair test. The angle argument dispenses with its bivariate elimination and sampling bounds.
+
+\subsection*{A concrete limit at 2,875}
+With $n=2875$, Theta and $m=(0,70,0)$ one obtains
+\[
+    P=25(1-t^2)(81-196t^2),\qquad t=9/14 .
+\]
+This is a genuine root. A root gives a candidate and does not by itself resolve the placement problem. We report no yes or no verdict for this count. The package contains checks of the displayed polynomials and an example of placement verification with T-junctions.
+
+\subsection*{What the formal verification covers}
+The entry point is \texttt{EP634/FanFinal.lean}. The underlying predicate in \texttt{Ordinary.lean} uses convex hulls of three points with nonempty interior in the Euclidean plane, ambient isometries, equality of sets and disjoint interiors. The proof makes no imported tiling classification assumption. To inspect the proof run \texttt{bash verify.sh} in the project folder with Lean and the pinned dependencies available.
+
+A fresh build of all 111 project modules with Lean 4.19.0 was followed by kernel replay of 1,657 logical declarations, including 1,204 theorem declarations. The dependency graph reaches 1,110 declarations from \texttt{EP634.Fan.result}, including itself. The axiom audit returned only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Replay excludes compiler artifacts.
+
+The formal lists use mathematical real roots and classical finite sets. An executable root isolation engine is outside this proof. The Python examples and the optional field-degree arguments are separate checks. No claim of independent peer review or priority is made.
+\subsection*{References}
+{\small
+[1] T. F. Bloom, \href{https://www.erdosproblems.com/634}{Erd\H os Problem 634}, problem statement.\\
+{}[2] M. Beeson, \href{https://arxiv.org/abs/1206.1974}{Tilings of an Isosceles Triangle}, Section 14, p.~62.\\
+{}[3] M. Beeson, M. Laczkovich and Y. X. Zhang, \href{https://arxiv.org/abs/2604.03609}{Solution of Erd\H os Problem 633}.\\
+{}[4] D. Paliy, \href{https://github.com/DenisUkranian/erdos-634-tilings}{Triangle tilings and Erd\H os Problem 634}, research repository.
+}
+\end{document}

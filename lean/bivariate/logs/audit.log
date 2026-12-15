@@ -1,0 +1,849 @@
+def EP634.FilledTriangle : Set EPlane → Prop :=
+fun S => (interior S).Nonempty ∧ ∃ a b c, S = (convexHull ℝ) {a, b, c}
+def EP634.OrdinaryTiling : ℕ → Prop :=
+fun n =>
+  ∃ T P,
+    FilledTriangle T ∧
+      (∀ (i : Fin n), FilledTriangle (P i)) ∧
+        (∀ (i j : Fin n), ∃ e, ⇑e '' P i = P j) ∧
+          T = ⋃ i, P i ∧ Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))
+def EP634.Plane.Tileable : ℕ → Prop :=
+fun n =>
+  0 < n ∧
+    ∃ T tiles,
+      T.Pos ∧ (∀ (i : Fin n), (tiles i).Pos) ∧ (∀ (i j : Fin n), (tiles i).Congruent (tiles j)) ∧ Covers T tiles
+def EP634.Plane.Covers : {n : ℕ} → Triangle → (Fin n → Triangle) → Prop :=
+fun {n} T tiles =>
+  (∀ (p : Point), T.Closed p ↔ ∃ i, (tiles i).Closed p) ∧
+    ∀ (i j : Fin n) (p : Point), (tiles i).Inside p → (tiles j).Inside p → i = j
+EP634.classification (n : ℕ) : Tileable n ↔ 0 < n ∧ 0 < score n
+EP634.quadratic (n : ℕ) : Tileable n ↔ ∃ d, generator d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2
+EP634.least_seeds {A : Set ℕ} (h : Generates A) : seeds ⊆ A
+EP634.infinite_seeds : seeds.Infinite
+EP634.check_iff (n : ℕ) : check n = true ↔ Tileable n
+EP634.count_iff {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) :
+  0 < count q ↔ ∃ x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x q = 0
+EP634.variable_count (n : ℕ) : Fintype.card (Poly.Var n) = 7 * (n + 1)
+EP634.linear_degree (n : ℕ) : MvPolynomial.totalDegree (Exec.cubic n) ≤ 18 * (n + 1)
+'EP634.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.least_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.infinite_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.linear_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.variable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.covers_iff_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.Poly.tileable_iff_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Opt.uniform_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.limit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Opt.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.filled_iff (S : Set EPlane) : FilledTriangle S ↔ ∃ t, t.Pos ∧ S = (convexHull ℝ) t.vertices
+EP634.ordinary_iff (n : ℕ) : OrdinaryTiling n ↔ Tileable n
+EP634.Plane.covers_iff_euclid {n : ℕ} {T : Triangle} {tiles : Fin n → Triangle} (ht : T.Pos)
+  (ho : ∀ (i : Fin n), (tiles i).Pos) :
+  Covers T tiles ↔
+    (convexHull ℝ) T.vertices = ⋃ i, (convexHull ℝ) (tiles i).vertices ∧
+      Pairwise fun i j =>
+        Disjoint (interior ((convexHull ℝ) (tiles i).vertices)) (interior ((convexHull ℝ) (tiles j).vertices))
+EP634.Plane.congruent_iff_hullRigid {s t : Triangle} (hs : s.Pos) (ht : t.Pos) : s.Congruent t ↔ s.HullRigid t
+EP634.Plane.inside_eq_interior {t : Triangle} (ht : t.Pos) :
+  {p | t.Inside p} = interior ((convexHull ℝ) {t.a, t.b, t.c})
+EP634.Plane.euclid_nonempty_iff (t : Triangle) : (interior ((convexHull ℝ) t.vertices)).Nonempty ↔ det t.a t.b t.c ≠ 0
+EP634.Plane.covers_iff_matched {n : ℕ} {T : Triangle} {tiles : Fin n → Triangle} (ht : T.Pos)
+  (ho : ∀ (i : Fin n), (tiles i).Pos) : Covers T tiles ↔ Matched T tiles
+EP634.Plane.matched_iff_perm {n : ℕ} (T : Triangle) (tiles : Fin n → Triangle) :
+  Matched T tiles ↔
+    ∃ σ,
+      ∀ (i : Slot n),
+        src T tiles i = dst T tiles (σ i) ∧
+          line (src T tiles i) (dst T tiles i) = line (src T tiles (σ i)) (dst T tiles (σ i))
+EP634.Plane.key_eq_iff {a b c d : Point} (hab : a ≠ b) (hcd : c ≠ d) :
+  key a b a = key c d d ↔ a = d ∧ line a b = line c d
+EP634.Proj.interpolate {ι : Type} [Fintype ι] (f g : ι → Polynomial ℝ) (hf : ∀ (i : ι), (f i).natDegree ≤ 3)
+  (hg : ∀ (i : ι), (g i).natDegree ≤ 3) :
+  (∀ (s : Fin (3 * Fintype.card ι + 1)) (z : Fin (Fintype.card ι + 1)),
+      ∏ i, (↑↑z - Polynomial.eval (↑↑s) (f i)) = ∏ i, (↑↑z - Polynomial.eval (↑↑s) (g i))) ↔
+    ∏ i, (Polynomial.X - Polynomial.C (f i)) = ∏ i, (Polynomial.X - Polynomial.C (g i))
+EP634.Plane.Poly.mismatch_iff {n : ℕ} (x : Poly.Coords n) (ht : (Poly.target x).Pos)
+  (ho : ∀ (i : Fin n), (Poly.tile x i).Pos) :
+  (∀ (s : Poly.Nodes n) (z : Poly.Values n), Poly.mismatch x s z = 0) ↔ Matched (Poly.target x) (Poly.tile x)
+EP634.Plane.Poly.tileable_iff_cubic (n : ℕ) : Tileable n ↔ 0 < n ∧ ∃ x, Poly.cubicR x = 0
+EP634.Plane.equal_det {s t : Triangle} (hs : s.Pos) (ht : t.Pos) (h : s.Congruent t) : det s.a s.b s.c = det t.a t.b t.c
+EP634.Plane.matched_det {n : ℕ} {T : Triangle} {ts : Fin n → Triangle} (h : Matched T ts) :
+  det T.a T.b T.c = ∑ i, det (ts i).a (ts i).b (ts i).c
+EP634.Plane.normal_form {n : ℕ} (h : Tileable n) :
+  ∃ T ts,
+    T.a = (0, 0) ∧
+      T.b.2 = 0 ∧
+        det T.a T.b T.c = ↑n ∧
+          (∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) ∧
+            (∀ (i j : Fin n), (ts i).Congruent (ts j)) ∧ Matched T ts
+EP634.Slim.eval_slim {n : ℕ} (x : Slim.Key n → ℝ) :
+  MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Slim.slimPoly n) = Slim.form x
+EP634.Slim.degree_slim (n : ℕ) : (Slim.slimPoly n).totalDegree ≤ 18 * (n + 1)
+EP634.Slim.card_key (n : ℕ) : Fintype.card (Slim.Key n) = 6 * n + 3
+EP634.Slim.form_iff {n : ℕ} (hn : 0 < n) (x : Slim.Key n → ℝ) :
+  Slim.form x = 0 ↔
+    Slim.area2 (Poly.target (Slim.unpack x)) = ↑n ∧
+      (∀ (i : Fin n), Slim.area2 (Poly.tile (Slim.unpack x) i) = 1) ∧
+        (∀ (i j : Fin n), (Poly.tile (Slim.unpack x) i).Congruent (Poly.tile (Slim.unpack x) j)) ∧
+          Matched (Poly.target (Slim.unpack x)) (Poly.tile (Slim.unpack x))
+EP634.Slim.tileable_iff_slim (n : ℕ) :
+  Tileable n ↔ 0 < n ∧ ∃ x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Slim.slimPoly n) = 0
+EP634.Box.factorial_rows_lt {ι : Type} [Fintype ι] [DecidableEq ι] (g : Option ι → MvPolynomial ι ℤ)
+  (hd : 0 < Box.degree g) : (Fintype.card ι).factorial * (Box.rows g).card < Fintype.card (Box.Col g)
+EP634.Box.root_rows_lt {ι : Type} [Fintype ι] (g : Option ι → MvPolynomial ι ℤ) [DecidableEq ι]
+  (hm : 6 ≤ Fintype.card ι) : (Box.rootIndex g + 1) * (Box.rows g).card < Fintype.card (Box.Col g)
+EP634.Box.floorRoot_spec (B r : ℕ) :
+  Box.floorRoot B r ≤ B ∧ Box.floorRoot B r ^ max 1 r ≤ B ∧ B < (Box.floorRoot B r + 1) ^ max 1 r
+EP634.Box.rootCap_pow_le {ι : Type} [Fintype ι] (g : Option ι → MvPolynomial ι ℤ) :
+  Box.rootCap g ^ Box.rootIndex g ≤ Box.shortCap g
+EP634.Box.rootCap_hundred {ι : Type} [Fintype ι] (g : Option ι → MvPolynomial ι ℤ) (hm : 6 ≤ Fintype.card ι) :
+  100 * Box.rootCap g < Box.shortCap g
+EP634.Box.root_kernel {I J : Type} [Fintype I] [Fintype J] (A : I → J → ℤ) (r T : ℕ)
+  (h : (r + 1) * Fintype.card I < Fintype.card J) (H : ℕ) (ht : 0 < T) (hr : 2 * Fintype.card J * H < (T + 1) ^ r)
+  (ha : ∀ (i : I) (j : J), (A i j).natAbs ≤ H) :
+  ∃ c, (∃ j, c j ≠ 0) ∧ (∀ (j : J), (c j).natAbs ≤ T) ∧ ∀ (i : I), ∑ j, A i j * c j = 0
+EP634.Box.root_relation {ι : Type} [Fintype ι] (g : Option ι → MvPolynomial ι ℤ) [DecidableEq ι]
+  (hm : 6 ≤ Fintype.card ι) :
+  ∃ v,
+    (∀ (j : Box.Col g), (v j).natAbs ≤ Box.rootCap g) ∧ Box.combine v ≠ 0 ∧ (MvPolynomial.bind₁ g) (Box.combine v) = 0
+EP634.Opt.bounded_iff_zero {ι : Type} [Fintype ι] {f : (ι → ℝ) → ℝ} (hc : Continuous f) (hf : ∀ (x : ι → ℝ), 0 ≤ f x) :
+  (∃ B, ∀ (s : ℝ), 0 < s → Opt.minimum f s ≤ B) ↔ ∃ x, f x = 0
+EP634.Opt.minimum_relation {ι : Type} [Fintype ι] [DecidableEq ι] {q : MvPolynomial ι ℤ} {u : ι → ℤ} {Q : Opt.Rel ι}
+  (h : Opt.Valid q u Q) (s : ℝ) (hs : 0 < s) :
+  Polynomial.eval s
+      (Polynomial.map (Polynomial.eval₂RingHom (Int.castRingHom ℝ) (Opt.minimum (Opt.shifted (q ^ 2) u) s))
+        (Opt.specialize u Q)) =
+    0
+EP634.Opt.uniform_threshold {ι : Type} [Fintype ι] {f : (ι → ℝ) → ℝ} (hc : Continuous f) (hf : ∀ (x : ι → ℝ), 0 ≤ f x)
+  {P : Polynomial (Polynomial ℤ)} (hp : P ≠ 0)
+  (hrel :
+    ∀ (s : ℝ),
+      0 < s → Polynomial.eval s (Polynomial.map (Polynomial.eval₂RingHom (Int.castRingHom ℝ) (Opt.minimum f s)) P) = 0)
+  {B S R : ℕ} (hb : Opt.gapB P ≤ B) (hs : 1 + ∑ i ∈ Finset.range P.natDegree, Opt.gapWeight (P.coeff i) R ≤ S)
+  (hr : B ≤ R) : ((∃ x, f x = 0) → Opt.minimum f ↑S ≤ ↑B) ∧ (Opt.minimum f ↑S < ↑R → ∃ x, f x = 0)
+EP634.Box.rootGrid_iff {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (hm : 5 ≤ Fintype.card ι) {A : ℕ}
+  (ha : Box.rootCap (Box.system q) ≤ A) : Box.oneGrid q A = true ↔ ∃ x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x q = 0
+EP634.Opt.hits_iff {ι : Type} [Fintype ι] [DecidableEq ι] (p : MvPolynomial ι ℤ) (B : ℕ) :
+  0 < Opt.hits p B ↔ Opt.gridTest p B = true
+EP634.fineCount_iff {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (h : 5 ≤ Fintype.card ι) :
+  0 < fineCount q ↔ ∃ x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x q = 0
+EP634.Box.cost_card {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (A : ℕ) :
+  Box.cost q A = Fintype.card (Box.Candidates q A)
+EP634.Box.grid_gain {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) {A : ℕ}
+  (ha : A ≤ Box.shortCap (Box.system q)) :
+  2 ^ ((Box.powerIndex q - 3) * Fintype.card ι) * Box.cost q A ≤ Box.cost q (Box.ceilingCap (Box.system q))
+EP634.compare_counts {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (h : 5 ≤ Fintype.card ι) :
+  (0 < fineCount q ↔ 0 < count q) ∧
+    100 * fineCost q < baseCost q ∧ 2 ^ ((Box.powerIndex q - 3) * Fintype.card ι) * fineCost q ≤ baseCost q
+EP634.selected_min (n : ℕ) : selectedCost n = min (fineCost (Slim.slimPoly n)) (fineCost (Exec.cubic n))
+EP634.selected_gain (n : ℕ) :
+  100 * selectedCost n < baseCost (Exec.cubic n) ∧
+    2 ^ ((Box.powerIndex (Exec.cubic n) - 3) * (7 * (n + 1))) * selectedCost n ≤ baseCost (Exec.cubic n)
+EP634.compact_gain {n : ℕ} (hn : 0 < n) : 100 * selectedCost n < baseCost (Slim.slimPoly n)
+EP634.quick_eq (n : ℕ) : quick n = easy n
+EP634.quick_trials_thousand {n : ℕ} (hn : 100 ≤ n) : 1000 * (quickReport n).2 ≤ (n + 1) ^ 2
+EP634.strong_classification (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ 0 < selectedCount n
+EP634.compact_iff (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ 0 < fineCount (Slim.slimPoly n)
+EP634.strongCheck_iff (n : ℕ) : strongCheck n = true ↔ OrdinaryTiling n
+EP634.ordinary_quadratic (n : ℕ) : OrdinaryTiling n ↔ ∃ d, strongSeed d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2
+EP634.ordinary_least {A : Set ℕ} (h : ∀ (n : ℕ), OrdinaryTiling n ↔ ∃ d ∈ A, ∃ k, 0 < k ∧ n = d * k ^ 2) :
+  {d | strongSeed d = true} ⊆ A
+EP634.strongSeed_infinite : {d | strongSeed d = true}.Infinite
+EP634.full_chain (n : ℕ) :
+  (strongCheck n = true ↔ OrdinaryTiling n) ∧
+    (OrdinaryTiling n ↔ 0 < n ∧ 0 < selectedCount n) ∧
+      (OrdinaryTiling n ↔ 0 < n ∧ 0 < fineCount (Slim.slimPoly n)) ∧
+        Fintype.card (Slim.Key n) = 6 * n + 3 ∧
+          (Slim.slimPoly n).totalDegree ≤ 18 * (n + 1) ∧
+            100 * selectedCost n < baseCost (Exec.cubic n) ∧
+              (OrdinaryTiling n ↔ ∃ d, strongSeed d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2)
+'EP634.filled_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.covers_iff_euclid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.congruent_iff_hullRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.inside_eq_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.euclid_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.matched_iff_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.key_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Proj.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.Poly.mismatch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.equal_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.matched_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Plane.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Slim.eval_slim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Slim.degree_slim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Slim.card_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Slim.form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Slim.tileable_iff_slim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.factorial_rows_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.root_rows_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.floorRoot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.rootCap_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.rootCap_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.root_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.root_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Opt.bounded_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Opt.minimum_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.rootGrid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.fineCount_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.cost_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.Box.grid_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.compare_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.selected_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.selected_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.compact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.quick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.quick_trials_thousand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.strong_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.strongCheck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.ordinary_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.ordinary_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.strongSeed_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP634.full_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.exact_budget {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (A : ℕ) :
+  (Opt.hits (Box.scaled q (Box.scale q A)) (Box.radius q A), Box.cost q A) =
+    ({a | passes q A a = true}.card, Finset.univ.card)
+'EP634.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.witness_iff (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ a, passes (Slim.slimPoly n) (Box.rootCap (Box.system (Slim.slimPoly n))) a = true
+'EP634.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.uniform_gain {n : ℕ} (hn : 0 < n) : 2 ^ 917462 * selectedCost n ≤ baseCost (Exec.cubic n)
+'EP634.uniform_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.positive_case {n : ℕ} (hn : 0 < n) :
+  (OrdinaryTiling n ↔ 0 < selectedCount n) ∧ 2 ^ 917462 * selectedCost n ≤ baseCost (Exec.cubic n) ∧ 0 < selectedCost n
+'EP634.positive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+[false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
+  true]
+false
+(25, 0)
+0
+30502764275780772570583432128
+false
+true
+(false, 2)
+5
+4
+true
+EP634.Plane.no_closed_pack {n : ℕ} {T : Triangle} {ts : Fin n → Triangle} (ho : ∀ (i : Fin n), (ts i).Pos)
+  (σ : Equiv.Perm (Slot n))
+  (hσ :
+    ∀ (i : Slot n),
+      src T ts i = dst T ts (σ i) ∧ line (src T ts i) (dst T ts i) = line (src T ts (σ i)) (dst T ts (σ i)))
+  (S : Finset (Option (Fin n))) (h0 : none ∈ S) (hc : ∀ (i : Slot n), i.1 ∈ S → (σ i).1 ∈ S) : S = Finset.univ
+'EP634.Plane.no_closed_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.hinge_exists {a b c d : Point} (hab : a ≠ b) (hl : line a b = line c a) (hd : det c a d = 1) :
+  ∃ s,
+    c = hinge a b (invEdge (dist2 a b)) (invEdge (dist2 c a)) (2 * dist2 c a) 0 s ∧
+      d = hinge a b (invEdge (dist2 a b)) (invEdge (dist2 c a)) (dist2 c a + dist2 a d - dist2 d c) (-2) s
+'EP634.Plane.hinge_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.walk_all {α β : Type} {n : ℕ} (σ : Equiv.Perm (Slot n))
+  (h : ∀ (S : Finset (Option (Fin n))), none ∈ S → (∀ (i : Slot n), i.1 ∈ S → (σ i).1 ∈ S) → S = Finset.univ)
+  (f : Option (Fin n) → β) (trans : α → β → β)
+  (htrans : ∀ (i : Slot n), (σ i).1 ≠ none → ∃ t, f (σ i).1 = trans t (f i.1)) :
+  ∃ l, l.length = 2 * n ∧ ∃ e, ∀ (i : Fin n), (decode trans (f none) l)[↑i]?.getD (f none) = f (some (e i))
+'EP634.Plane.walk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.canonical {n : ℕ} (h : Tileable n) :
+  ∃ T ts z flags,
+    T.a = (0, 0) ∧
+      T.b.2 = 0 ∧
+        det T.a T.b T.c = ↑n ∧
+          (∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) ∧
+            (∀ (i j : Fin n), (ts i).Congruent (ts j)) ∧ Matched T ts ∧ ∀ (i : Fin n), Code.Canon (ts i) z (flags i)
+'EP634.Code.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.one_letter {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool)
+  (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i)) (hd : ∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) (p : Slot n)
+  (hne : src T ts p ≠ dst T ts p) (j : Fin n) (r : Fin 3) (he : src T ts p = dst T ts (some j, r))
+  (hl : line (src T ts p) (dst T ts p) = line (src T ts (some j, r)) (dst T ts (some j, r))) :
+  ∃ l,
+    l.1 = p.2 ∧
+      Code.state F (some j) = some l.2.1 ∧
+        Code.trip (ts j) = Code.step (Code.data T z) (Code.tag (Code.state F p.1) l) (Code.faces T ts p.1)
+'EP634.Code.one_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.walk_ticket {n : ℕ} (σ : Equiv.Perm (Slot n))
+  (h : ∀ (S : Finset (Option (Fin n))), none ∈ S → (∀ (i : Slot n), i.1 ∈ S → (σ i).1 ∈ S) → S = Finset.univ)
+  (f : Option (Fin n) → Code.Tri ℝ) (flags : Option (Fin n) → Option Bool) (hf : flags none = none)
+  (makeTag : Option Bool → Code.Letter → Code.Tag) (trans : Code.Tag → Code.Tri ℝ → Code.Tri ℝ)
+  (htrans :
+    ∀ (i : Slot n),
+      (σ i).1 ≠ none → ∃ t, flags (σ i).1 = some t.2.1 ∧ f (σ i).1 = trans (makeTag (flags i.1) t) (f i.1)) :
+  ∃ w e, ∀ (i : Fin n), (decode trans (f none) (List.ofFn (Code.expand makeTag w)))[↑i]?.getD (f none) = f (some (e i))
+'EP634.Code.walk_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.card_ticket (n : ℕ) : Fintype.card (Code.Ticket n) = 144 ^ n
+'EP634.Code.card_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.travel_small {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool)
+  (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i)) (ht : T.Pos) (ho : ∀ (i : Fin n), (ts i).Pos)
+  (hd : ∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) (hm : Matched T ts) (ha : T.a = (0, 0)) (hb : T.b.2 = 0) :
+  ∃ w e, ∀ (i : Fin n), Code.recover (List.ofFn (Code.expand Code.tag w)) (Code.data T z) i = Code.trip (ts (e i))
+'EP634.Code.travel_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.exists_seven {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool) (hn : 0 < n)
+  (ha : T.a = (0, 0)) (hb : T.b.2 = 0) (hd : det T.a T.b T.c = ↑n)
+  (hu : ∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i)) :
+  ∃ r, Code.seven n r = Code.data T z
+'EP634.Code.exists_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.sevenDirect_eq {n : ℕ} (w : Code.Word n) : Code.sevenDirect w = Code.sevenPoly w
+'EP634.Code.sevenDirect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.eval_sevenPoly {n : ℕ} (w : Code.Word n) (x : Fin 7 → ℝ) :
+  MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Code.sevenPoly w) = Slim.form (Code.raw (List.ofFn w) (Code.seven n x))
+'EP634.Code.eval_sevenPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.seven_iff (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ w x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Code.fromTicket w) = 0
+'EP634.Code.seven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.degree_seven_poly {n : ℕ} (w : Code.Word n) :
+  (Code.sevenPoly w).totalDegree ≤ 20 * ((3 * n + 1) * (18 * (n + 1)))
+'EP634.Code.degree_seven_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.weight_seven_poly_quadratic {n : ℕ} (w : Code.Word n) :
+  Box.weight (Code.sevenPoly w) ≤ 2 ^ (21000 * (n + 1) ^ 2)
+'EP634.Code.weight_seven_poly_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Box.radix_bits_seven {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (hdim : Fintype.card ι ≤ 7)
+  {d k : ℕ} (hd : q.totalDegree ≤ d) (hw : Box.weight q ≤ 2 ^ k) :
+  Box.radix q (Box.rootCap (Box.system q)) ≤ 2 ^ Box.bitSeven d k
+'EP634.Box.radix_bits_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Box.bitSeven_growth (d k : ℕ) : Box.bitSeven d k ≤ Box.bitSeven 1 1 * (d + k + 1) ^ 17
+'EP634.Box.bitSeven_growth' depends on axioms: [propext, Quot.sound]
+EP634.Code.ticketAt_bijective (n : ℕ) : Function.Bijective (Code.ticketAt n)
+'EP634.Code.ticketAt_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.testPoly_real (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ i r, MvPolynomial.eval₂ (Int.castRingHom ℝ) r (Code.testPoly n i) = 0
+'EP634.Code.testPoly_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.testPoly_support {n : ℕ} (i : Code.Index n) :
+  (Code.testPoly n i).support.card ≤ (7 + Code.degBound n).choose 7
+'EP634.Code.testPoly_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.bits_le (n : ℕ) : Code.bits n ≤ Code.c₀ * (n + 1) ^ 34
+'EP634.Code.bits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.eight_integers (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ ∃ i x, Code.accepts n i x = true
+'EP634.Code.eight_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.decide634_iff (n : ℕ) : Code.decide634 n = true ↔ OrdinaryTiling n
+'EP634.Code.decide634_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.certificate (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Code.limit n, Code.verify n j = true
+'EP634.Code.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.polynomial_certificate (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ j < 2 ^ (Code.constant * (n + 1) ^ 34), Code.verify n j = true
+'EP634.Code.polynomial_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.square_progressions (n : ℕ) : OrdinaryTiling n ↔ ∃ d, Code.base d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2
+'EP634.Code.square_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.least {A : Set ℕ} (h : ∀ (n : ℕ), OrdinaryTiling n ↔ ∃ d ∈ A, ∃ k, 0 < k ∧ n = d * k ^ 2) :
+  {d | Code.base d = true} ⊆ A
+'EP634.Code.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.infinite : {d | Code.base d = true}.Infinite
+'EP634.Code.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.quotient {n : ℕ} (j : Fin (Code.limit n)) : ↑((Code.splitIndex n) j).1 = ↑j / (2 ^ Code.bits n) ^ 7
+'EP634.Code.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.digit {n : ℕ} (j : Fin (Code.limit n)) (k : Fin 7) :
+  ↑(((Code.splitIndex n) j).2 k) = ↑j % (2 ^ Code.bits n) ^ 7 / (2 ^ Code.bits n) ^ ↑k % 2 ^ Code.bits n
+'EP634.Code.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.all_counts (n : ℕ) :
+  (OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Code.limit n, Code.verify n j = true) ∧
+    Code.limit n ≤ 2 ^ Code.witnessBits n ∧
+      Code.witnessBits n ≤ Code.constant * (n + 1) ^ 34 ∧
+        (OrdinaryTiling n ↔ 0 < n ∧ ∃ i r, MvPolynomial.eval₂ (Int.castRingHom ℝ) r (Code.testPoly n i) = 0) ∧
+          (∀ (i : Code.Index n),
+              (Code.testPoly n i).totalDegree ≤ Code.degBound n ∧
+                Box.weight (Code.testPoly n i) ≤ 2 ^ Code.coeffBits n ∧
+                  (Code.testPoly n i).support.card ≤ (7 + Code.degBound n).choose 7) ∧
+            (Code.decide634 n = true ↔ OrdinaryTiling n) ∧
+              (OrdinaryTiling n ↔ ∃ d, Code.base d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2)
+'EP634.Code.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+EP634.Code.card_plan (n : ℕ) : Fintype.card (Code.Plan n) = (3 * (n + 1)).choose n * 12 ^ n
+'EP634.Code.card_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.plan_le (n : ℕ) : Fintype.card (Code.Plan n) ≤ 4 * 81 ^ n
+'EP634.Code.plan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.plan_le_ticket (n : ℕ) : Fintype.card (Code.Plan n) ≤ 144 ^ n
+'EP634.Code.plan_le_ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.slots_build {n : ℕ} {β : Type} (σ : Equiv.Perm (Slot n))
+  (h : ∀ (S : Finset (Option (Fin n))), none ∈ S → (∀ (i : Slot n), i.1 ∈ S → (σ i).1 ∈ S) → S = Finset.univ)
+  (f : Option (Fin n) → β) (trans : Code.Letter → β → β)
+  (htrans : ∀ (i : Slot n), (σ i).1 ≠ none → ∃ a, f (σ i).1 = trans (i.2, a) (f i.1)) :
+  ∃ vs l w, Code.Slots σ f trans none 0 vs l w ∧ vs.Perm (List.ofFn some)
+'EP634.Code.slots_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.Slots.sizes {n : ℕ} {β : Type} {σ : Equiv.Perm (Slot n)} {f : Option (Fin n) → β}
+  {trans : Code.Letter → β → β} {x : Option (Fin n)} {k : ℕ} {vs : List (Option (Fin n))}
+  {l : List (Option Code.Branch)} {w : List (Option Code.Letter)} (p : Code.Slots σ f trans x k vs l w) :
+  l.length + k = 3 * (vs.length + 1) ∧ (List.filterMap id l).length = vs.length ∧ w.length = 2 * vs.length
+'EP634.Code.Slots.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.Slots.permute {n : ℕ} {β : Type} {σ : Equiv.Perm (Slot n)} {f : Option (Fin n) → β}
+  {trans : Code.Letter → β → β} {x : Option (Fin n)} {k : ℕ} {vs : List (Option (Fin n))}
+  {l : List (Option Code.Branch)} {w : List (Option Code.Letter)} (p : Code.Slots σ f trans x k vs l w)
+  (hp : vs.Perm (List.ofFn some)) : ∃ e, ∀ (i : Fin n), (decode trans (f x) w)[↑i]?.getD (f x) = f (some (e i))
+'EP634.Code.Slots.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.unroll_eq {n : ℕ} {β : Type} {σ : Equiv.Perm (Slot n)} {f : Option (Fin n) → β} {trans : Code.Letter → β → β}
+  {x : Option (Fin n)} {vs : List (Option (Fin n))} {l : List (Option Code.Branch)} {w : List (Option Code.Letter)}
+  (h : Code.Slots σ f trans x 0 vs l w) : Code.unroll l = w
+'EP634.Code.unroll_eq' depends on axioms: [propext, Quot.sound]
+EP634.Code.signals_surjective {n : ℕ} (l : List (Option Code.Branch)) (hl : l.length = 3 * (n + 1))
+  (hc : (List.filterMap id l).length = n) : ∃ q, Code.signals q = l
+'EP634.Code.signals_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.signals_injective (n : ℕ) : Function.Injective Code.signals
+'EP634.Code.signals_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.walk_plan {n : ℕ} (σ : Equiv.Perm (Slot n))
+  (h : ∀ (S : Finset (Option (Fin n))), none ∈ S → (∀ (i : Slot n), i.1 ∈ S → (σ i).1 ∈ S) → S = Finset.univ)
+  (f : Option (Fin n) → Code.Tri ℝ) (flags : Option (Fin n) → Option Bool) (hf : flags none = none)
+  (makeTag : Option Bool → Code.Letter → Code.Tag) (trans : Code.Tag → Code.Tri ℝ → Code.Tri ℝ)
+  (htrans :
+    ∀ (i : Slot n),
+      (σ i).1 ≠ none →
+        ∃ t, t.1 = i.2 ∧ flags (σ i).1 = some t.2.1 ∧ f (σ i).1 = trans (makeTag (flags i.1) t) (f i.1)) :
+  ∃ p e,
+    ∀ (i : Fin n),
+      (decode trans (f none) (List.ofFn (Code.expand makeTag (Code.planTicket p))))[↑i]?.getD (f none) = f (some (e i))
+'EP634.Code.walk_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.travel_plan {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool)
+  (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i)) (ht : T.Pos) (ho : ∀ (i : Fin n), (ts i).Pos)
+  (hd : ∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) (hm : Matched T ts) (ha : T.a = (0, 0)) (hb : T.b.2 = 0) :
+  ∃ w e,
+    ∀ (i : Fin n),
+      Code.recover (List.ofFn (Code.expand Code.tag (Code.planTicket w))) (Code.data T z) i = Code.trip (ts (e i))
+'EP634.Code.travel_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.plan_real (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ p r, MvPolynomial.eval₂ (Int.castRingHom ℝ) r (Code.planPoly p) = 0
+'EP634.Code.plan_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.planAt_bijective (n : ℕ) : Function.Bijective (Code.planAt n)
+'EP634.Code.planAt_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.count_bound (n : ℕ) : Code.count n ≤ 4 * 81 ^ n
+'EP634.Ordered.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.count_old (n : ℕ) : Code.count n ≤ 144 ^ n
+'EP634.Ordered.count_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.gain {n : ℕ} (hn : 11 ≤ n) : 100 * Code.count n < 144 ^ n
+'EP634.Ordered.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.gain_2875 : 10 ^ 717 * Code.count 2875 < 144 ^ 2875
+'EP634.Ordered.gain_2875' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.real_iff (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ i r, MvPolynomial.eval₂ (Int.castRingHom ℝ) r (Ordered.polynomial n i) = 0
+'EP634.Ordered.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.bounds {n : ℕ} (i : Ordered.Index n) :
+  (Ordered.polynomial n i).totalDegree ≤ Code.degBound n ∧
+    Box.weight (Ordered.polynomial n i) ≤ 2 ^ Code.coeffBits n ∧
+      (Ordered.polynomial n i).support.card ≤ (7 + Code.degBound n).choose 7
+'EP634.Ordered.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.sum_iff (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ 0 < Ordered.total n
+'EP634.Ordered.sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.check_iff (n : ℕ) : Ordered.check n = true ↔ OrdinaryTiling n
+'EP634.Ordered.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.grid_iff (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ ∃ i x, Ordered.accepts n i x = true
+'EP634.Ordered.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.quotient {n : ℕ} (j : Fin (Ordered.limit n)) : ↑((Ordered.splitIndex n) j).1 = ↑j / (2 ^ Code.bits n) ^ 7
+'EP634.Ordered.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.digit {n : ℕ} (j : Fin (Ordered.limit n)) (k : Fin 7) :
+  ↑(((Ordered.splitIndex n) j).2 k) = ↑j % (2 ^ Code.bits n) ^ 7 / (2 ^ Code.bits n) ^ ↑k % 2 ^ Code.bits n
+'EP634.Ordered.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.certificate (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Ordered.limit n, Ordered.verify n j = true
+'EP634.Ordered.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.limit_le (n : ℕ) : Ordered.limit n ≤ 2 ^ Code.witnessBits n
+'EP634.Ordered.limit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.square_progressions (n : ℕ) : OrdinaryTiling n ↔ ∃ d, Ordered.base d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2
+'EP634.Ordered.square_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.least {A : Set ℕ} (h : ∀ (n : ℕ), OrdinaryTiling n ↔ ∃ d ∈ A, ∃ k, 0 < k ∧ n = d * k ^ 2) :
+  {d | Ordered.base d = true} ⊆ A
+'EP634.Ordered.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.infinite : {d | Ordered.base d = true}.Infinite
+'EP634.Ordered.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Ordered.classification (n : ℕ) :
+  (OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Ordered.limit n, Ordered.verify n j = true) ∧
+    Ordered.limit n ≤ 2 ^ Code.witnessBits n ∧
+      Code.witnessBits n ≤ Code.constant * (n + 1) ^ 34 ∧
+        (OrdinaryTiling n ↔ 0 < n ∧ ∃ i r, MvPolynomial.eval₂ (Int.castRingHom ℝ) r (Ordered.polynomial n i) = 0) ∧
+          (∀ (i : Ordered.Index n),
+              (Ordered.polynomial n i).totalDegree ≤ Code.degBound n ∧
+                Box.weight (Ordered.polynomial n i) ≤ 2 ^ Code.coeffBits n ∧
+                  (Ordered.polynomial n i).support.card ≤ (7 + Code.degBound n).choose 7) ∧
+            Code.count n ≤ 4 * 81 ^ n ∧
+              Code.count n ≤ 144 ^ n ∧
+                (11 ≤ n → 100 * Code.count n < 144 ^ n) ∧
+                  (OrdinaryTiling n ↔ 0 < n ∧ 0 < Ordered.total n) ∧
+                    (Ordered.check n = true ↔ OrdinaryTiling n) ∧
+                      (OrdinaryTiling n ↔ ∃ d, Ordered.base d = true ∧ ∃ k, 0 < k ∧ n = d * k ^ 2)
+'EP634.Ordered.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+false
+1326455678290602233875786629120
+[0, 2, 3, 4, 6, 7, 9, 10, 12, 13, 14, 15, 17, 18, 19, 20]
+[11, 9, 6, 1, 3, 1, 2, 1, 3, 1, 0, 1, 2, 0, 0, 6]
+def EP634.Code.ValidShape : ℕ → (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop :=
+fun n x b =>
+  0 < n ∧
+    (∀ (i : Fin 3), 0 < x i) ∧
+      (∀ (i : Fin 3), 0 < b i) ∧
+        ∃ T ts F,
+          T.a = (0, 0) ∧
+            T.b.2 = 0 ∧
+              det T.a T.b T.c = ↑n ∧
+                (∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) ∧
+                  Covers T ts ∧
+                    (∀ (i : Fin n), Code.Canon (ts i) (Code.sqSides x) (F i)) ∧
+                      ∀ (i : Fin 3), b i ^ 2 = 2 * Code.six T (Code.sqSides x) (Fin.natAdd 3 i)
+def EP634.Structure.standard : ℕ → Structure.Shape → Structure.Shape → Prop :=
+fun n x b => ∃ k e, n = k ^ 2 ∧ ∀ (i : Fin 3), b i = ↑k * x (e i)
+def EP634.Structure.slice : ℕ → ℝ → Structure.Shape × Structure.Shape → Prop :=
+fun n u z =>
+  ∃ M ∈ Structure.curves n,
+    ∃ v,
+      -1 < v ∧
+        v < 0 ∧
+          Heron.defect n M (Structure.linePoint n u v) = 0 ∧
+            Structure.point n M u v = z ∧
+              ¬Structure.standard n z.1 z.2 ∧ Structure.proj n z.1 = u ∧ Structure.admissible n z
+EP634.Code.boundary_sharp {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool)
+  (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i)) (ht : T.Pos) (ho : ∀ (i : Fin n), (ts i).Pos) (hm : Matched T ts) :
+  ∃ M,
+    (∀ (i : Fin 3), ∑ j, M i j ≤ n) ∧
+      (∀ (j : Fin 3), ∑ i, M i j ≤ n) ∧
+        ∑ i, ∑ j, M i j ≤ n + 2 ∧
+          (∀ (i : Fin 3), 0 < ∑ j, M i j) ∧ ∀ (i : Fin 3), ∑ j, ↑(M i j) * √(z j) = √(Code.six T z (Fin.natAdd 3 i))
+'EP634.Code.boundary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.shape_lengths {n : ℕ} (T : Triangle) (ts : Fin n → Triangle) (z : Fin 3 → ℝ) (F : Fin n → Bool) (hn : 0 < n)
+  (ha : T.a = (0, 0)) (hb : T.b.2 = 0) (hd : det T.a T.b T.c = ↑n)
+  (hu : ∀ (i : Fin n), det (ts i).a (ts i).b (ts i).c = 1) (hc : ∀ (i : Fin n), Code.Canon (ts i) z (F i))
+  (M : Fin 3 → Fin 3 → ℤ) (hM : ∀ (i : Fin 3), ∑ j, ↑(M i j) * √(z j) = √(Code.six T z (Fin.natAdd 3 i))) :
+  let x := fun i => √(2 * z i);
+  let v := Fin.append x (Heron.act M x);
+  (∀ (i : Fin 3), 0 < x i) ∧
+    Heron.H x = 16 ∧
+      Heron.H (Heron.act M x) = 16 * ↑n ^ 2 ∧
+        (∀ (i : Fin (3 + 3)), v i = √(2 * Code.six T z i)) ∧
+          (∀ (i : Fin (3 + 3)), 0 < v i) ∧
+            ∃ r,
+              Code.seven n r = Code.data T z ∧
+                (∀ (i : Fin 6), r (Fin.castAdd 1 i) * v i = 1) ∧ 2 * r 6 ^ 2 = (∏ i, v i) ^ 2
+'EP634.Code.shape_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.fixed_shapes (n : ℕ) (x b : Fin 3 → ℝ) :
+  Code.ValidShape n x b ↔ ∃ p s, Code.DecodedShape n x b p (Code.shapeR x b s)
+'EP634.Code.fixed_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.ordinary_shapes (n : ℕ) : OrdinaryTiling n ↔ ∃ x b, Code.ValidShape n x b
+'EP634.Code.ordinary_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.fixed_layouts (n : ℕ) (x b : Fin 3 → ℝ) :
+  (Code.layouts n x b).Finite ∧ (Code.layouts n x b).ncard ≤ 2 * Code.count n
+'EP634.Code.fixed_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.targets_bound (n : ℕ) (x : Fin 3 → ℝ) :
+  {b | Code.ValidShape n x b}.Finite ∧ {b | Code.ValidShape n x b}.ncard ≤ 2 * (n + 7).choose 6
+'EP634.Code.targets_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.all_layouts (n : ℕ) (x : Fin 3 → ℝ) :
+  (⋃ b, Code.layouts n x b).Finite ∧ (⋃ b, Code.layouts n x b).ncard ≤ 4 * (n + 7).choose 6 * Code.count n
+'EP634.Code.all_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.all_positive_layouts (n : ℕ) (x : Fin 3 → ℝ) :
+  (⋃ b, Code.rightward n x b).Finite ∧ (⋃ b, Code.rightward n x b).ncard ≤ 2 * (n + 7).choose 6 * Code.count n
+'EP634.Code.all_positive_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.prescribed_tile (n : ℕ) (x : Fin 3 → ℝ) :
+  (∃ b, Code.ValidShape n x b) ↔
+    ∃ a p s,
+      let b := Code.Layout.candidate x a;
+      Code.DecodedShape n x b p (Code.shapeR x b s)
+'EP634.Code.prescribed_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.square_shapes {k : ℕ} (hk : 0 < k) {x : Fin 3 → ℝ} (hx : ∀ (i : Fin 3), 0 < x i) (hH : Heron.H x = 16) :
+  Code.ValidShape (k ^ 2) x fun i => ↑k * x i
+'EP634.Code.square_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.identity_square {n : ℕ} (M : Fin 3 → Fin 3 → ℤ) (hn : 0 < n)
+  (h : ∀ (x : Fin 3 → ℝ), Heron.H (Heron.act M x) = ↑n ^ 2 * Heron.H x) : ∃ s, n = s ^ 2
+'EP634.Heron.identity_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.identity_iff_permutation {n : ℕ} (M : Fin 3 → Fin 3 → ℤ) (hn : 0 < n) {u : Fin 3 → ℝ}
+  (hu : ∀ (i : Fin 3), 0 < u i) (hu' : ∀ (i : Fin 3), 0 < Heron.act M u i) :
+  (∀ (x : Fin 3 → ℝ), Heron.H (Heron.act M x) = ↑n ^ 2 * Heron.H x) ↔
+    ∃ s q, n = s ^ 2 ∧ ∀ (i j : Fin 3), M i j = ↑(if q i = j then s else 0)
+'EP634.Heron.identity_iff_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.identity_iff_signed {n : ℕ} (M : Fin 3 → Fin 3 → ℤ) (hn : 0 < n) :
+  (∀ (x : Fin 3 → ℝ), Heron.H (Heron.act M x) = ↑n ^ 2 * Heron.H x) ↔
+    ∃ s q,
+      n = s ^ 2 ∧
+        ∀ (i : Fin 3),
+          (∀ (x : Fin 3 → ℝ), Heron.act M x i = ↑s * x (q i)) ∨ ∀ (x : Fin 3 → ℝ), Heron.act M x i = -↑s * x (q i)
+'EP634.Heron.identity_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.defect_homogeneous (n : ℕ) (M : Fin 3 → Fin 3 → ℤ) (x : Fin 3 → ℝ) (c : ℝ) :
+  (Heron.defect n M fun i => c * x i) = c ^ 4 * Heron.defect n M x
+'EP634.Heron.defect_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.search_pencil (n : ℕ) (S : Finset (Fin 3 → Fin 3 → ℤ)) (h : ∀ M ∈ S, ∃ x, Heron.defect n M x ≠ 0) :
+  let t := (Heron.direction n S).1;
+  let s := (Heron.direction n S).2;
+  1 ≤ t ∧
+    t ≤ 4 * S.card + 1 ∧
+      1 ≤ s ∧
+        s ≤ 4 * S.card + 1 ∧
+          ∀ M ∈ S, ∀ (u : ℝ), ∃ f, f.card ≤ 4 ∧ ∀ (v : ℝ), Heron.defect n M ![-v, 1 + ↑t * v, u + ↑s * v] = 0 ↔ v ∈ f
+'EP634.Heron.search_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Heron.nontrivialDefect_iff (n : ℕ) (M : Fin 3 → Fin 3 → ℤ) :
+  Heron.nontrivialDefect n M = true ↔ ∃ x, Heron.defect n M x ≠ 0
+'EP634.Heron.nontrivialDefect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Four.q_iff (n : ℕ) (M : Four.Mat) (p : Four.P7) (y : Fin 4 → ℝ) :
+  MvPolynomial.eval₂ (Int.castRingHom ℝ) y (Four.q n M p) = 0 ↔
+    MvPolynomial.eval₂ (Int.castRingHom ℝ) (Four.lift M y) p = 0 ∧
+      2 * y 3 ^ 2 * (∏ i, Four.vals M y i) ^ 2 = 1 ∧
+        Heron.H (Four.sides y) = 16 ∧ Heron.H (Heron.act M (Four.sides y)) = 16 * ↑n ^ 2
+'EP634.Four.q_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Four.exists_q (n : ℕ) (M : Four.Mat) (p : Four.P7) (x : Fin 3 → ℝ) (r : Fin 7 → ℝ) (hx : Heron.H x = 16)
+  (ha : Heron.H (Heron.act M x) = 16 * ↑n ^ 2) (hv : ∀ (i : Fin (3 + 3)), 0 < Fin.append x (Heron.act M x) i)
+  (hr : ∀ (i : Fin 6), r (Fin.castAdd 1 i) * Fin.append x (Heron.act M x) i = 1)
+  (hs : 2 * r 6 ^ 2 = (∏ i, Fin.append x (Heron.act M x) i) ^ 2) (hp : MvPolynomial.eval₂ (Int.castRingHom ℝ) r p = 0) :
+  ∃ y, Four.sides y = x ∧ MvPolynomial.eval₂ (Int.castRingHom ℝ) y (Four.q n M p) = 0
+'EP634.Four.exists_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Four.bounds {n : ℕ} {M : Four.Mat} {p : Four.P7} (hM : ∀ (i j : Fin 3), |M i j| ≤ 3 * ↑n)
+  (hd : MvPolynomial.totalDegree p ≤ Code.degBound n) (hw : Box.weight p ≤ 2 ^ Code.coeffBits n) :
+  MvPolynomial.totalDegree (Four.q n M p) ≤ Four.degBound n ∧ Box.weight (Four.q n M p) ≤ 2 ^ Four.coeffBits n
+'EP634.Four.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Three.q3_iff (n : ℕ) (M : Four.Mat) (p : Four.P7) (x : Fin 3 → ℝ) (hn : 0 < n) :
+  MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Three.q3 n M p) = 0 ↔
+    ∃ y, Four.sides y = x ∧ MvPolynomial.eval₂ (Int.castRingHom ℝ) y (Four.q n M p) = 0
+'EP634.Three.q3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Three.bounds {n : ℕ} {M : Four.Mat} {p : Four.P7} (hM : ∀ (i j : Fin 3), |M i j| ≤ 3 * ↑n)
+  (hd : MvPolynomial.totalDegree p ≤ Code.degBound n) (hw : Box.weight p ≤ 2 ^ Code.coeffBits n) :
+  MvPolynomial.totalDegree (Three.q3 n M p) ≤ Three.degBound n ∧ Box.weight (Three.q3 n M p) ≤ 2 ^ Three.coeffBits n
+'EP634.Three.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.cover_three (x : Fin 3 → ℝ) (hx : ∀ (i : Fin 3), 0 < x i) (h : Heron.H x = 16) :
+  ∃ i b d, Two.K b * d ^ 2 = 1 ∧ (fun j => d * Two.vertex (Equiv.swap 0 i) b j) = x
+'EP634.Two.cover_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.K_pos (b : Fin 2 → ℝ) : 0 < Two.K b
+'EP634.Two.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.H_vertex (σ : Equiv.Perm (Fin 3)) (b : Fin 2 → ℝ) : Heron.H (Two.vertex σ b) = 16 * Two.K b ^ 2
+'EP634.Two.H_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.q2_iff (σ : Equiv.Perm (Fin 3)) (p : Three.P3) (b : Fin 2 → ℝ) :
+  MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Two.q2 σ p) = 0 ↔
+    ∃ d, Two.K b * d ^ 2 = 1 ∧ MvPolynomial.eval₂ (Int.castRingHom ℝ) (fun i => d * Two.vertex σ b i) p = 0
+'EP634.Two.q2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.bounds (σ : Equiv.Perm (Fin 3)) {n : ℕ} {M : Four.Mat} {p : Four.P7} (hM : ∀ (i j : Fin 3), |M i j| ≤ 3 * ↑n)
+  (hd : MvPolynomial.totalDegree p ≤ Code.degBound n) (hw : Box.weight p ≤ 2 ^ Code.coeffBits n) :
+  MvPolynomial.totalDegree (Two.q2 σ (Three.q3 n M p)) ≤ Two.degBound n ∧
+    Box.weight (Two.q2 σ (Three.q3 n M p)) ≤ 2 ^ Two.coeffBits n
+'EP634.Two.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.bounds_sharp (σ : Equiv.Perm (Fin 3)) {n k : ℕ} {M : Four.Mat} {p : Four.P7}
+  (hM : ∀ (i j : Fin 3), |M i j| ≤ 3 * ↑n) (hd : MvPolynomial.totalDegree p ≤ Code.degBound n)
+  (hw : Box.weight p ≤ 2 ^ Code.coeffBits n) (hk : n ≤ 2 ^ k) :
+  MvPolynomial.totalDegree (Two.q2 σ (Three.q3 n M p)) ≤ Two.degBound n ∧
+    Box.weight (Two.q2 σ (Three.q3 n M p)) ≤ 2 ^ ((11476149 + 777624 * k) * (n + 1) ^ 2)
+'EP634.Two.bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.residual_bound (n : ℕ) (M : Four.Mat) (σ : Equiv.Perm (Fin 3)) (p : Four.P7) (b : Fin 2 → ℝ) :
+  Two.K b ^ (2 * (MvPolynomial.totalDegree (Three.q3 n M p) / 2) + 1) * (Two.ev b) (Two.locus n M σ) ^ 4 ≤
+    Two.K b ^ 8 * (Two.ev b) (Two.q2 σ (Three.q3 n M p))
+'EP634.Two.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Two.locus_spec (n : ℕ) (M : Four.Mat) (σ : Equiv.Perm (Fin 3)) (p : Four.P7) (hn : 0 < n) (hs : ¬∃ k, n = k ^ 2) :
+  Two.locus n M σ ≠ 0 ∧
+    MvPolynomial.totalDegree (Two.locus n M σ) ≤ 24 ∧
+      Two.q2 σ (Three.q3 n M p) ≠ 0 ∧
+        ∀ (b : Fin 2 → ℝ),
+          0 ≤ (Two.ev b) (Two.q2 σ (Three.q3 n M p)) ∧
+            ((Two.ev b) (Two.q2 σ (Three.q3 n M p)) = 0 → (Two.ev b) (Two.locus n M σ) = 0)
+'EP634.Two.locus_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Box.shortGrid_iff {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (hm : 2 ≤ Fintype.card ι) {A : ℕ}
+  (ha : Box.shortCap (Box.system q) ≤ A) : Box.oneGrid q A = true ↔ ∃ x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x q = 0
+'EP634.Box.shortGrid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Box.radix_bits_two {ι : Type} [Fintype ι] [DecidableEq ι] (q : MvPolynomial ι ℤ) (hdim : Fintype.card ι ≤ 2)
+  {d k : ℕ} (hd : q.totalDegree ≤ d) (hw : Box.weight q ≤ 2 ^ k) :
+  Box.radix q (Box.shortCap (Box.system q)) ≤ 2 ^ Box.bitTwo d k
+'EP634.Box.radix_bits_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Box.bitTwo_growth {n d k D K : ℕ} (hd₀ : d ≤ D * (n + 1) ^ 2) (hk₀ : k ≤ K * (n + 1) ^ 3) :
+  Box.bitTwo d k ≤ Box.bitTwo D K * (n + 1) ^ 15
+'EP634.Box.bitTwo_growth' depends on axioms: [propext]
+EP634.Structure.card_bound (n : ℕ) : (Structure.matrices n).card ≤ (n + 11).choose 9
+'EP634.Structure.card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.constraint {n : ℕ} {x b : Structure.Shape} (h : Code.ValidShape n x b) :
+  Heron.H x = 16 ∧ Heron.H b = 16 * ↑n ^ 2 ∧ ∃ M ∈ Structure.matrices n, b = Heron.act M x ∧ Heron.defect n M x = 0
+'EP634.Structure.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.dichotomy {n : ℕ} {x b : Structure.Shape} (h : Code.ValidShape n x b) :
+  Structure.standard n x b ∨ ∃ M ∈ Structure.curves n, b = Heron.act M x ∧ Heron.defect n M x = 0
+'EP634.Structure.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.all_proper {n : ℕ} (hn : 0 < n) (hns : ¬∃ k, n = k ^ 2) : Structure.curves n = Structure.matrices n
+'EP634.Structure.all_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.pencil_spec (n : ℕ) :
+  1 ≤ (Structure.dir n).1 ∧
+    (Structure.dir n).1 ≤ Structure.budget n + 1 ∧
+      1 ≤ (Structure.dir n).2 ∧
+        (Structure.dir n).2 ≤ Structure.budget n + 1 ∧
+          ∀ M ∈ Structure.curves n,
+            ∀ (u : ℝ), ∃ f, f.card ≤ 4 ∧ ∀ (v : ℝ), Heron.defect n M (Structure.linePoint n u v) = 0 ↔ v ∈ f
+'EP634.Structure.pencil_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.chart {n : ℕ} {x : Structure.Shape} (hx : ∀ (i : Fin 3), 0 < x i) (hh : Heron.H x = 16) {M : Four.Mat}
+  (hz : Heron.defect n M x = 0) :
+  0 < Structure.proj n x ∧
+    Structure.proj n x < 1 ∧
+      ∃ v,
+        -1 < v ∧
+          v < 0 ∧
+            Heron.defect n M (Structure.linePoint n (Structure.proj n x) v) = 0 ∧
+              Structure.point n M (Structure.proj n x) v = (x, Heron.act M x)
+'EP634.Structure.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.slice_iff (n : ℕ) (u : ℝ) (x b : Structure.Shape) :
+  Structure.slice n u (x, b) ↔ Code.ValidShape n x b ∧ ¬Structure.standard n x b ∧ Structure.proj n x = u
+'EP634.Structure.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.slice_card (n : ℕ) (u : ℝ) :
+  ∃ f, f.card ≤ Structure.budget n ∧ ∀ (z : Structure.Shape × Structure.Shape), z ∈ f ↔ Structure.slice n u z
+'EP634.Structure.slice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.interval_iff (n : ℕ) :
+  OrdinaryTiling n ↔ (∃ k, 0 < k ∧ n = k ^ 2) ∨ ∃ u, 0 < u ∧ u < 1 ∧ ∃ z, Structure.slice n u z
+'EP634.Structure.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.shape_iff (n : ℕ) (x b : Structure.Shape) :
+  Code.ValidShape n x b ↔
+    0 < n ∧ (∀ (i : Fin 3), 0 < x i) ∧ Heron.H x = 16 ∧ Structure.standard n x b ∨
+      ∃ u, 0 < u ∧ u < 1 ∧ Structure.slice n u (x, b)
+'EP634.Structure.shape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.universal_iff (n : ℕ) :
+  (∀ (x : Structure.Shape), (∀ (i : Fin 3), 0 < x i) → Heron.H x = 16 → ∃ b, Code.ValidShape n x b) ↔
+    0 < n ∧ ∃ k, n = k ^ 2
+'EP634.Structure.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.nonstandard_relation {n : ℕ} {x b : Structure.Shape} (h : Code.ValidShape n x b)
+  (hn : ¬Structure.standard n x b) :
+  ∃ p,
+    p ≠ 0 ∧
+      p.totalDegree ≤ 4 ∧ Box.weight p ≤ (n + 2) ^ 4 + 81 * n ^ 2 ∧ (MvPolynomial.aeval (Structure.ratios x)) p = 0
+'EP634.Structure.nonstandard_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.generic_counts {x : Structure.Shape} (hx : ∀ (i : Fin 3), 0 < x i) (hH : Heron.H x = 16)
+  (hf : Structure.quarticFree x) (n : ℕ) : (∃ b, Code.ValidShape n x b) ↔ 0 < n ∧ ∃ k, n = k ^ 2
+'EP634.Structure.generic_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.generic_standard {n : ℕ} {x b : Structure.Shape} (hf : Structure.quarticFree x)
+  (h : Code.ValidShape n x b) : Structure.standard n x b
+'EP634.Structure.generic_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.powerTile_spec {m : ℕ} (hm : 21 ≤ m) :
+  (∀ (i : Fin 3), 0 < Structure.powerTile m i) ∧
+    Heron.H (Structure.powerTile m) = 16 ∧
+      Structure.ratios (Structure.powerTile m) = ![Structure.radical m, Structure.radical m ^ 5] ∧
+        Structure.quarticFree (Structure.powerTile m)
+'EP634.Structure.powerTile_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.power_counts {m : ℕ} (hm : 21 ≤ m) (n : ℕ) :
+  (∃ b, Code.ValidShape n (Structure.powerTile m) b) ↔ 0 < n ∧ ∃ k, n = k ^ 2
+'EP634.Structure.power_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.rational_denominator {n a d : ℕ} {x b : Structure.Shape} (hc : d.Coprime a) (hd : 0 < d)
+  (hr : Structure.ratios x = ![↑a / ↑d, (↑a / ↑d) ^ 5]) (h : Code.ValidShape n x b) (hn : ¬Structure.standard n x b) :
+  d ≤ (n + 2) ^ 4 + 81 * n ^ 2
+'EP634.Structure.rational_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.rat_counts {B n : ℕ} (hB : 10 ≤ B) (hs : (n + 2) ^ 4 + 81 * n ^ 2 ≤ B) :
+  (∃ b, Code.ValidShape n (Structure.ratTile B) b) ↔ 0 < n ∧ ∃ k, n = k ^ 2
+'EP634.Structure.rat_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isosceles_quartic {n : ℕ} {x b : Structure.Shape} (h : Code.ValidShape n x b) (hx : x 0 = x 1) :
+  Structure.standard n x b ∨ ∃ p, p ≠ 0 ∧ p.natDegree ≤ 4 ∧ (Polynomial.aeval (x 2 / x 0)) p = 0
+'EP634.Structure.isosceles_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isosceles_list (n : ℕ) :
+  ∃ S,
+    S.card ≤ 4 * (n + 8).choose 6 ∧
+      ∀ (x b : Structure.Shape), (x, b) ∈ S ↔ Code.ValidShape n x b ∧ x 0 = x 1 ∧ ¬Structure.standard n x b
+'EP634.Structure.isosceles_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isosceles_iff (n : ℕ) (x b : Structure.Shape) (he : x 0 = x 1) :
+  Code.ValidShape n x b ↔
+    0 < n ∧ (∀ (i : Fin 3), 0 < x i) ∧ Heron.H x = 16 ∧ Structure.standard n x b ∨ (x, b) ∈ Structure.isoList n
+'EP634.Structure.isosceles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isoRatios_square {k : ℕ} (hk : 0 < k) : Structure.isoRatios (k ^ 2) = Set.Ioo 0 2
+'EP634.Structure.isoRatios_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isoRatios_other {n : ℕ} (hn : ¬(0 < n ∧ ∃ k, n = k ^ 2)) :
+  Structure.isoRatios n = ↑(Structure.isoFinite n)
+'EP634.Structure.isoRatios_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isoFinite_bound (n : ℕ) : (Structure.isoFinite n).card ≤ 4 * (n + 8).choose 6
+'EP634.Structure.isoFinite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.isosceles_infinite_iff (n : ℕ) : (Structure.isoRatios n).Infinite ↔ 0 < n ∧ ∃ k, n = k ^ 2
+'EP634.Structure.isosceles_infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.three_iff (n : ℕ) :
+  OrdinaryTiling n ↔
+    0 < n ∧ ∃ M ∈ Structure.matrices n, ∃ i x, MvPolynomial.eval₂ (Int.castRingHom ℝ) x (Structure.ternary n M i) = 0
+'EP634.Structure.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.two_iff (n : ℕ) :
+  OrdinaryTiling n ↔
+    0 < n ∧ ∃ M ∈ Structure.matrices n, ∃ i y, MvPolynomial.eval₂ (Int.castRingHom ℝ) y (Structure.equation n M i) = 0
+'EP634.Structure.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.eq_sharp {n : ℕ} {M : Four.Mat} (h : M ∈ Structure.matrices n) (i : Ordered.Index n) {k : ℕ}
+  (hk : n ≤ 2 ^ k) :
+  MvPolynomial.totalDegree (Structure.equation n M i) ≤ Two.degBound n ∧
+    Box.weight (Structure.equation n M i) ≤ 2 ^ ((11476149 + 777624 * k) * (n + 1) ^ 2)
+'EP634.Structure.eq_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.terms {n : ℕ} {M : Four.Mat} (h : M ∈ Structure.matrices n) (i : Ordered.Index n) :
+  (MvPolynomial.support (Structure.equation n M i)).card ≤ (2 + Two.degBound n).choose 2
+'EP634.Structure.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.number (n : ℕ) : (Structure.matrices n).card * Code.count n ≤ 4 * (n + 11).choose 9 * 81 ^ n
+'EP634.Structure.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.obstruction_spec {n : ℕ} (hn : 0 < n) (hs : ¬∃ k, n = k ^ 2) (M : Four.Mat) (i : Ordered.Index n) :
+  Structure.obstruction n M ≠ 0 ∧
+    MvPolynomial.totalDegree (Structure.obstruction n M) ≤ 24 ∧
+      Structure.equation n M i ≠ 0 ∧
+        ∀ (b : Fin 2 → ℝ),
+          0 ≤ MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.equation n M i) ∧
+            (MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.equation n M i) = 0 →
+              MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.obstruction n M) = 0)
+'EP634.Structure.obstruction_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.small_grid (p : Two.P2) :
+  (∃ y, MvPolynomial.eval₂ (Int.castRingHom ℝ) y p = 0) ↔ ∃ a, passes p (Box.shortCap (Box.system p)) a = true
+'EP634.Structure.small_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.grid_iff (n : ℕ) :
+  OrdinaryTiling n ↔ 0 < n ∧ ∃ M ∈ Structure.matrices n, ∃ i a, Structure.accepts n M i a = true
+'EP634.Structure.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.sum_iff (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ 0 < Structure.total n
+'EP634.Structure.sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.check_iff (n : ℕ) : Structure.check n = true ↔ OrdinaryTiling n
+'EP634.Structure.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.certificate (n : ℕ) : OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Structure.limit n, Structure.verify n j = true
+'EP634.Structure.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.limit_le (n : ℕ) : Structure.limit n ≤ 2 ^ Structure.width n
+'EP634.Structure.limit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.width_le (n : ℕ) : Structure.width n ≤ Structure.constant * (n + 1) ^ 15
+'EP634.Structure.width_le' depends on axioms: [propext, Quot.sound]
+EP634.Structure.width_gain {n : ℕ} (hn : 0 < n) : 10 ^ 17 * (n + 1) ^ 19 * Structure.width n ≤ Code.witnessBits n
+'EP634.Structure.width_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.classification (n : ℕ) :
+  (OrdinaryTiling n ↔ 0 < n ∧ 0 < Structure.total n) ∧
+    (Structure.check n = true ↔ OrdinaryTiling n) ∧
+      (OrdinaryTiling n ↔ 0 < n ∧ ∃ j < Structure.limit n, Structure.verify n j = true) ∧
+        Structure.limit n ≤ 2 ^ Structure.width n ∧
+          Structure.width n ≤ Structure.constant * (n + 1) ^ 15 ∧
+            (0 < n → 10 ^ 17 * (n + 1) ^ 19 * Structure.width n ≤ Code.witnessBits n) ∧
+              (OrdinaryTiling n ↔
+                  0 < n ∧
+                    ∃ M ∈ Structure.matrices n,
+                      ∃ i y, MvPolynomial.eval₂ (Int.castRingHom ℝ) y (Structure.equation n M i) = 0) ∧
+                (Structure.matrices n).card * Code.count n ≤ 4 * (n + 11).choose 9 * 81 ^ n ∧
+                  (∀ M ∈ Structure.matrices n,
+                      ∀ (i : Ordered.Index n),
+                        MvPolynomial.totalDegree (Structure.equation n M i) ≤ Two.degBound n ∧
+                          Box.weight (Structure.equation n M i) ≤ 2 ^ Two.coeffBits n ∧
+                            (MvPolynomial.support (Structure.equation n M i)).card ≤ (2 + Two.degBound n).choose 2) ∧
+                    (0 < n →
+                        (¬∃ k, n = k ^ 2) →
+                          ∀ (M : Four.Mat) (i : Ordered.Index n),
+                            Structure.obstruction n M ≠ 0 ∧
+                              MvPolynomial.totalDegree (Structure.obstruction n M) ≤ 24 ∧
+                                Structure.equation n M i ≠ 0 ∧
+                                  ∀ (b : Fin 2 → ℝ),
+                                    0 ≤ MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.equation n M i) ∧
+                                      (MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.equation n M i) = 0 →
+                                        MvPolynomial.eval₂ (Int.castRingHom ℝ) b (Structure.obstruction n M) = 0)) ∧
+                      (OrdinaryTiling n ↔ (∃ k, 0 < k ∧ n = k ^ 2) ∨ ∃ u, 0 < u ∧ u < 1 ∧ ∃ z, Structure.slice n u z) ∧
+                        (∀ (x b : Fin 3 → ℝ),
+                            Code.ValidShape n x b ↔
+                              0 < n ∧ (∀ (i : Fin 3), 0 < x i) ∧ Heron.H x = 16 ∧ Structure.standard n x b ∨
+                                ∃ u, 0 < u ∧ u < 1 ∧ Structure.slice n u (x, b)) ∧
+                          (∀ (u : ℝ),
+                              ∃ f,
+                                f.card ≤ 4 * (n + 11).choose 9 ∧
+                                  ∀ (z : Structure.Shape × Structure.Shape), z ∈ f ↔ Structure.slice n u z) ∧
+                            ((∀ (x : Structure.Shape),
+                                  (∀ (i : Fin 3), 0 < x i) → Heron.H x = 16 → ∃ b, Code.ValidShape n x b) ↔
+                                0 < n ∧ ∃ k, n = k ^ 2) ∧
+                              ((Structure.isoRatios n).Infinite ↔ 0 < n ∧ ∃ k, n = k ^ 2) ∧
+                                (∃ S,
+                                    S.card ≤ 4 * (n + 8).choose 6 ∧
+                                      ∀ (x b : Structure.Shape),
+                                        (x, b) ∈ S ↔ Code.ValidShape n x b ∧ x 0 = x 1 ∧ ¬Structure.standard n x b) ∧
+                                  (∀ (x : Fin 3 → ℝ),
+                                      {b | Code.ValidShape n x b}.Finite ∧
+                                        {b | Code.ValidShape n x b}.ncard ≤ 2 * (n + 7).choose 6) ∧
+                                    (∀ (x : Fin 3 → ℝ),
+                                        (⋃ b, Code.layouts n x b).Finite ∧
+                                          (⋃ b, Code.layouts n x b).ncard ≤ 4 * (n + 7).choose 6 * Code.count n) ∧
+                                      (∀ (m : ℕ),
+                                          21 ≤ m →
+                                            ((∃ b, Code.ValidShape n (Structure.powerTile m) b) ↔
+                                              0 < n ∧ ∃ k, n = k ^ 2)) ∧
+                                        ∀ (B : ℕ),
+                                          10 ≤ B →
+                                            (n + 2) ^ 4 + 81 * n ^ 2 ≤ B →
+                                              ((∃ b, Code.ValidShape n (Structure.ratTile B) b) ↔
+                                                0 < n ∧ ∃ k, n = k ^ 2)
+'EP634.Structure.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+0
+3456
+(1, 2)
+true
+false
+830468902635262962307590166330755015857385260227563671500960735
+155606540443767794366158350244321308478211663780057186541713999099496572618251482374355171354633578383277009593
+30264706359370503490579007174299501773099988501688526960735
+1297503870236535795901884746107736
+2554951406244548342581405324201152773644839824230760385768765770857889328436023805208268
+2749374439164724045234451640369718537834958592887917901440958405202209942890471612073187180237503301604135123599441778364327858054442781921088847794904877683755567257897631896295879088566973216612716
+640509010483703922286167516656922897226016189332438829736201701296015647157688729030631406337324635847309680

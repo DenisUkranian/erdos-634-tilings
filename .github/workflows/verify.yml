@@ -1,82 +1,47 @@
-name: Full research verification
+name: Verify Erdős 634
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  verify:
+  example:
+    name: Check the 280 tiles and the polynomial examples
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          # The legacy verifier reads historical blobs after a tracked document changes.
-          fetch-depth: 0
           persist-credentials: false
-      - name: Record source commit
-        run: |
-          mkdir -p audit-output
-          git rev-parse HEAD > audit-output/verified-commit.txt
-          git archive --format=zip HEAD > audit-output/verified-source.zip
-      - name: Check the global reduction and the census
-        working-directory: research/2026-12-13/global
-        run: |
-          set -euo pipefail
-          python3 -B theta_frame.py
-          python3 -B alpha_counts.py
-          python3 -B spectrum_check.py
-          python3 -B w_notch_check.py
-          python3 -B gap_check.py
-          python3 -B divisor_check.py | diff -u divisor_check.txt -
-          python3 -B criterion.py --check
-          python3 -B group1_check.py
-          python3 -B f2_check.py
-          python3 -B cycles.py
-          python3 -B banks.py
-          python3 -B forms.py
-          python3 -B angle_catalog.py
-          python3 -B census.py | diff -u census.txt -
-          python3 -B winding_check.py | diff -u winding.txt -
-          python3 -B check_potential.py
-          python3 -B check_five_band.py
-          python3 -B check_five_cut.py
-      - name: Check scale-two beta geometry and the count comparison
-        working-directory: research/2026-12-13/beta2
-        run: |
-          set -euo pipefail
-          python3 -B d_one.py
-          python3 -B height_check.py
-          python3 -B descent_check.py
-          python3 -B one_run_check.py
-          python3 -B split_check.py
-          python3 -B two_thirds_check.py
-          python3 -B quartic_check.py | diff -u quartic_check.txt -
-          python3 -B four_prime.py
-          python3 -B corners.py
-          python3 -B row_cut.py
-          python3 -B components.py
-          python3 -B impact.py | diff -u impact.txt -
-          python3 -B band.py | diff -u band.txt -
-      - name: Verify Oct 9-10 source snapshots
-        run: |
-          python3 scripts/verify_oct10_archive.py
-      - name: Verify preserved September 30 historical snapshot
-        run: |
-          python3 scripts/verify_legacy_recovery_delta.py
-      - name: Verify original N=154 search checkpoints
-        run: |
-          python3 scripts/verify_checkpoint_archive.py
-      - name: Replay every published finite suite
-        run: |
-          set -o pipefail
-          python3 scripts/verify_all.py --jobs 2 2>&1 | tee audit-output/full-replay.log
-      - name: Preserve exact verification evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - run: |
+          python3 -B paper/checks/verify.py
+          python3 -B paper/checks/verify_slices.py
+          python3 -B paper/checks/sextic.py
+          cmp lean/angles/EP634/Ordinary.lean lean/bivariate/EP634/Ordinary.lean
+
+  lean:
+    name: Replay Lean proofs (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [angles, bivariate]
+    env:
+      EP634_JOBS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          name: full-research-verification-${{ github.sha }}
-          path: audit-output/
-          retention-days: 30
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/${{ matrix.project }}/lean-toolchain)"
+      - name: Build in a clean directory and compare the kernel replay
+        run: bash lean/check.sh ${{ matrix.project }}

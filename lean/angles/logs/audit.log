@@ -1,0 +1,389 @@
+def EP634.FilledTriangle : Set EP634.Plane.EPlane → Prop :=
+fun S => (interior S).Nonempty ∧ ∃ a b c, S = (convexHull ℝ) {a, b, c}
+def EP634.OrdinaryTiling : ℕ → Prop :=
+fun n =>
+  ∃ T P,
+    EP634.FilledTriangle T ∧
+      (∀ (i : Fin n), EP634.FilledTriangle (P i)) ∧
+        (∀ (i j : Fin n), ∃ e, ⇑e '' P i = P j) ∧
+          T = ⋃ i, P i ∧ Pairwise fun i j => Disjoint (interior (P i)) (interior (P j))
+def EP634.Code.ValidShape : ℕ → (Fin 3 → ℝ) → (Fin 3 → ℝ) → Prop :=
+fun n x b =>
+  0 < n ∧
+    (∀ (i : Fin 3), 0 < x i) ∧
+      (∀ (i : Fin 3), 0 < b i) ∧
+        ∃ T ts F,
+          T.a = (0, 0) ∧
+            T.b.2 = 0 ∧
+              EP634.Plane.det T.a T.b T.c = ↑n ∧
+                (∀ (i : Fin n), EP634.Plane.det (ts i).a (ts i).b (ts i).c = 1) ∧
+                  EP634.Plane.Covers T ts ∧
+                    (∀ (i : Fin n), EP634.Code.Canon (ts i) (EP634.Code.sqSides x) (F i)) ∧
+                      ∀ (i : Fin 3), b i ^ 2 = 2 * EP634.Code.six T (EP634.Code.sqSides x) (Fin.natAdd 3 i)
+def EP634.Structure.admissible : ℕ → EP634.Structure.Shape × EP634.Structure.Shape → Prop :=
+fun n z => ∃ p s, EP634.Code.DecodedShape n z.1 z.2 p (EP634.Code.shapeR z.1 z.2 s)
+def EP634.Code.DecodedShape : (n : ℕ) → (Fin 3 → ℝ) → (Fin 3 → ℝ) → EP634.Code.Plan n → (Fin 7 → ℝ) → Prop :=
+fun n x b p r =>
+  0 < n ∧
+    (∀ (i : Fin 3), 0 < x i) ∧
+      (∀ (i : Fin 3), 0 < b i) ∧
+        let w := EP634.Code.shapeRaw p r;
+        EP634.Slim.form w = 0 ∧
+          (∀ (i : Fin n),
+              ∃ f, EP634.Code.Canon (EP634.Plane.Poly.tile (EP634.Slim.unpack w) i) (EP634.Code.sqSides x) f) ∧
+            ∀ (i : Fin 3),
+              b i ^ 2 =
+                2 *
+                  EP634.Code.six (EP634.Plane.Poly.target (EP634.Slim.unpack w)) (EP634.Code.sqSides x) (Fin.natAdd 3 i)
+def EP634.Fan.exceptional : ℕ → Prop :=
+fun n => ∃ k, 0 < k ∧ (n = k ^ 2 ∨ n = 2 * k ^ 2)
+def EP634.Fan.Dilated : ℕ → EP634.Structure.Shape → EP634.Structure.Shape → Prop :=
+fun n x b => 0 < n ∧ (∀ (i : Fin 3), 0 < x i) ∧ EP634.Heron.H x = 16 ∧ EP634.Structure.standard n x b
+def EP634.Fan.Folded : ℕ → EP634.Structure.Shape → EP634.Structure.Shape → Prop :=
+fun n x b =>
+  ∃ l t e f,
+    0 < l ∧
+      0 < t ∧
+        n = 2 * l ^ 2 ∧
+          (∀ (i : Fin 3), x (e i) = EP634.Fan.foldTile t i) ∧ ∀ (i : Fin 3), b (f i) = ↑l * EP634.Fan.foldTarget t i
+def EP634.Fan.candidates : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => if ∃ k, n = k ^ 2 then EP634.Fan.anglePool n else EP634.Structure.Rep.pool n ∪ EP634.Fan.anglePool n
+def EP634.Fan.pairBudget : ℕ → ℕ :=
+fun n => 1674992 + 36900 * (n + 1) ^ 2
+def EP634.Fan.anglePool : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => EP634.Fan.ratPool n ∪ EP634.Fan.shortPool n
+def EP634.Fan.shortPool : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => Finset.image (EP634.Fan.RootList.make n) ((EP634.Fan.RootList.shortSeeds n ×ˢ Finset.univ) ×ˢ Finset.univ)
+def EP634.Fan.RootList.shortSeeds : ℕ → Finset EP634.Fan.RootList.Seed :=
+fun n =>
+  Finset.univ.biUnion fun i =>
+    Finset.image (EP634.Fan.RootList.seed i.1) ((EP634.Fan.gate n i.1 fun j => ↑(↑i.2 j)).aroots ℝ).toFinset
+def EP634.Fan.RootList.smallRows : (n : ℕ) → Finset (Fin 3 → Fin (n + 1)) :=
+fun n => {m ∈ EP634.Fan.RootList.rows n | ∀ (i j : Fin 3), i ≠ j → ↑(m i) ≤ (3 * n).sqrt ∨ ↑(m j) ≤ (3 * n).sqrt}
+def EP634.Fan.gate : ℕ → EP634.Fan.Kind → (Fin 3 → ℕ) → Polynomial ℤ :=
+fun n k m =>
+  let v := EP634.Fan.model (EP634.Fan.family k) Polynomial.X;
+  let z := EP634.Fan.gh k Polynomial.X;
+  z.2 * (∑ j, ↑(m j) * v j) ^ 2 - ↑n * z.1
+def EP634.Fan.ratPool : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => (Finset.range EP634.Fan.countDenoms✝).biUnion fun k => EP634.Fan.RationalList.pairs n (k + 3)
+def EP634.Structure.Rep.pool : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => Finset.image EP634.Structure.Rep.Short.pair Finset.univ
+def EP634.Fan.remainder : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => {z ∈ EP634.Fan.finiteList n | ¬EP634.Fan.Dilated n z.1 z.2 ∧ ¬EP634.Fan.Folded n z.1 z.2}
+def EP634.Fan.representatives : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n =>
+  let A := EP634.Fan.plainRat n ∪ EP634.Fan.plainShort n;
+  if ∃ k, n = k ^ 2 then A else EP634.Structure.Rep.plainPool n ∪ A
+def EP634.Fan.plainRat : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => (Finset.range 31).biUnion fun k => EP634.Fan.RationalList.sortedPairs n (k + 3)
+def EP634.Fan.plainShort : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n =>
+  Finset.image (fun s => EP634.Fan.RootList.make n ((s, Equiv.refl (Fin 3)), Equiv.refl (Fin 3)))
+    (EP634.Fan.RootList.shortSeeds n)
+def EP634.Fan.labelling : EP634.Structure.Shape →
+  EP634.Structure.Shape → EP634.Structure.Shape × EP634.Structure.Shape → Prop :=
+fun x b z => ∃ e f, x = z.1 ∘ ⇑e ∧ b = z.2 ∘ ⇑f
+def EP634.Structure.Rep.plainPool : ℕ → Finset (EP634.Structure.Shape × EP634.Structure.Shape) :=
+fun n => Finset.image EP634.Structure.Rep.plain Finset.univ
+EP634.Fan.result (n : ℕ) :
+  (EP634.OrdinaryTiling n ↔
+      EP634.Fan.exceptional n ∨ ∃ z ∈ EP634.Fan.representatives n, EP634.Structure.admissible n z) ∧
+    (∀ (x b : Fin 3 → ℝ),
+        EP634.Code.ValidShape n x b ↔
+          EP634.Fan.Dilated n x b ∨
+            EP634.Fan.Folded n x b ∨
+              ∃ z ∈ EP634.Fan.representatives n, EP634.Structure.admissible n z ∧ EP634.Fan.labelling x b z) ∧
+      (EP634.Fan.representatives n).card ≤ 58387 + 1025 * (n + 1) ^ 2 ∧
+        ((EP634.Fan.tiles n).Infinite ↔ EP634.Fan.exceptional n) ∧
+          ((EP634.Fan.targets n).Infinite ↔ EP634.Fan.exceptional n) ∧
+            ({z | EP634.Code.ValidShape n z.1 z.2}.Infinite ↔ EP634.Fan.exceptional n) ∧
+              Fintype.card (EP634.Fan.Kind × { x // x ∈ EP634.Fan.RootList.smallRows n }) ≤ 168 * (n + 1) ^ 2 ∧
+                (∀ (k : EP634.Fan.Kind) (m : Fin 3 → ℕ), (EP634.Fan.gate n k m).natDegree ≤ 6) ∧
+                  (∀ (k : EP634.Fan.Kind) (m : Fin 3 → ℕ),
+                      ∑ j, m j ≤ n → ∀ (i : ℕ), ((EP634.Fan.gate n k m).coeff i).natAbs ≤ 54 * n ^ 2 + 81 * n) ∧
+                    Fintype.card (EP634.Code.Plan n) = (3 * (n + 1)).choose n * 12 ^ n
+'EP634.Fan.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.erdos634 (n : ℕ) :
+  EP634.OrdinaryTiling n ↔ EP634.Fan.exceptional n ∨ ∃ z ∈ EP634.Fan.representatives n, EP634.Structure.admissible n z
+'EP634.Fan.erdos634' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.representative_bound (n : ℕ) : (EP634.Fan.representatives n).card ≤ 58387 + 1025 * (n + 1) ^ 2
+'EP634.Fan.representative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.all_pairs (n : ℕ) (x b : EP634.Structure.Shape) :
+  EP634.Code.ValidShape n x b ↔
+    EP634.Fan.Dilated n x b ∨
+      EP634.Fan.Folded n x b ∨
+        ∃ z ∈ EP634.Fan.representatives n, EP634.Structure.admissible n z ∧ EP634.Fan.labelling x b z
+'EP634.Fan.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.represented (n : ℕ) (x b : EP634.Structure.Shape) (h : (x, b) ∈ EP634.Fan.candidates n) :
+  ∃ z ∈ EP634.Fan.representatives n, EP634.Fan.labelling x b z
+'EP634.Fan.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.restore {n : ℕ} {x b : EP634.Structure.Shape} {z : EP634.Structure.Shape × EP634.Structure.Shape}
+  (hl : EP634.Fan.labelling x b z) : EP634.Code.ValidShape n x b ↔ EP634.Structure.admissible n z
+'EP634.Fan.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.plainShort_le (n : ℕ) : (EP634.Fan.plainShort n).card ≤ 1008 * (n + 1) ^ 2
+'EP634.Fan.plainShort_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.plainRat_le (n : ℕ) : (EP634.Fan.plainRat n).card ≤ 58387
+'EP634.Fan.plainRat_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.plainShort_sub (n : ℕ) (x b : EP634.Structure.Shape) (h : (x, b) ∈ EP634.Fan.shortPool n) :
+  ∃ z ∈ EP634.Fan.plainShort n, ∃ e f, x = z.1 ∘ ⇑e ∧ b = z.2 ∘ ⇑f
+'EP634.Fan.plainShort_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.plainRat_sub (n : ℕ) (x b : EP634.Structure.Shape) (h : (x, b) ∈ EP634.Fan.ratPool n) :
+  ∃ z ∈ EP634.Fan.plainRat n, ∃ e f, x = z.1 ∘ ⇑e ∧ b = z.2 ∘ ⇑f
+'EP634.Fan.plainRat_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.plain_le (n : ℕ) : (EP634.Structure.Rep.plainPool n).card ≤ 17 * (n + 1) ^ 2
+'EP634.Structure.Rep.plain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.plain_sub (n : ℕ) (x b : EP634.Structure.Shape) (h : (x, b) ∈ EP634.Structure.Rep.pool n) :
+  ∃ z ∈ EP634.Structure.Rep.plainPool n, ∃ e f, x = z.1 ∘ ⇑e ∧ b = z.2 ∘ ⇑f
+'EP634.Structure.Rep.plain_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.classification (n : ℕ) :
+  (EP634.OrdinaryTiling n ↔ EP634.Fan.exceptional n ∨ ∃ z ∈ EP634.Fan.candidates n, EP634.Structure.admissible n z) ∧
+    (∀ (x b : Fin 3 → ℝ),
+        EP634.Code.ValidShape n x b ↔
+          EP634.Fan.Dilated n x b ∨ EP634.Fan.Folded n x b ∨ (x, b) ∈ EP634.Fan.remainder n) ∧
+      (∀ (x b : EP634.Structure.Shape),
+          (x, b) ∈ EP634.Fan.remainder n ↔
+            EP634.Code.ValidShape n x b ∧ ¬EP634.Fan.Dilated n x b ∧ ¬EP634.Fan.Folded n x b) ∧
+        (EP634.Fan.candidates n).card ≤ EP634.Fan.pairBudget n ∧
+          (EP634.Fan.remainder n).card ≤ EP634.Fan.pairBudget n ∧
+            ((EP634.Fan.tiles n).Infinite ↔ EP634.Fan.exceptional n) ∧
+              ((EP634.Fan.targets n).Infinite ↔ EP634.Fan.exceptional n) ∧
+                ({z | EP634.Code.ValidShape n z.1 z.2}.Infinite ↔ EP634.Fan.exceptional n) ∧
+                  Fintype.card (EP634.Fan.Kind × { x // x ∈ EP634.Fan.RootList.smallRows n }) ≤ 168 * (n + 1) ^ 2 ∧
+                    (∀ (k : EP634.Fan.Kind) (m : Fin 3 → ℕ), (EP634.Fan.gate n k m).natDegree ≤ 6) ∧
+                      (∀ (k : EP634.Fan.Kind) (m : Fin 3 → ℕ),
+                          ∑ j, m j ≤ n → ∀ (i : ℕ), ((EP634.Fan.gate n k m).coeff i).natAbs ≤ 54 * n ^ 2 + 81 * n) ∧
+                        Fintype.card (EP634.Code.Plan n) = (3 * (n + 1)).choose n * 12 ^ n
+'EP634.Fan.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.finite_test (n : ℕ) :
+  EP634.OrdinaryTiling n ↔ EP634.Fan.exceptional n ∨ ∃ z ∈ EP634.Fan.candidates n, EP634.Structure.admissible n z
+'EP634.Fan.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.tested_pair (n : ℕ) (x b : EP634.Structure.Shape) :
+  EP634.Code.ValidShape n x b ↔
+    EP634.Fan.Dilated n x b ∨
+      EP634.Fan.Folded n x b ∨ (x, b) ∈ EP634.Fan.candidates n ∧ EP634.Structure.admissible n (x, b)
+'EP634.Fan.tested_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.filtered (n : ℕ) :
+  EP634.Fan.remainder n =
+    {z ∈ EP634.Fan.candidates n |
+      EP634.Structure.admissible n z ∧ ¬EP634.Fan.Dilated n z.1 z.2 ∧ ¬EP634.Fan.Folded n z.1 z.2}
+'EP634.Fan.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.shape_iff (n : ℕ) (x b : EP634.Structure.Shape) :
+  EP634.Code.ValidShape n x b ↔ EP634.Fan.Dilated n x b ∨ EP634.Fan.Folded n x b ∨ (x, b) ∈ EP634.Fan.remainder n
+'EP634.Fan.shape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.remainder_iff (n : ℕ) (x b : EP634.Structure.Shape) :
+  (x, b) ∈ EP634.Fan.remainder n ↔ EP634.Code.ValidShape n x b ∧ ¬EP634.Fan.Dilated n x b ∧ ¬EP634.Fan.Folded n x b
+'EP634.Fan.remainder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.remainder_bound (n : ℕ) : (EP634.Fan.remainder n).card ≤ EP634.Fan.pairBudget n
+'EP634.Fan.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.pool_complete (n : ℕ) : EP634.Fan.finiteList n ⊆ EP634.Fan.candidates n
+'EP634.Fan.pool_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.pool_bound (n : ℕ) : (EP634.Fan.candidates n).card ≤ EP634.Fan.pairBudget n
+'EP634.Fan.pool_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.short_index_bound (n : ℕ) :
+  Fintype.card (EP634.Fan.Kind × { x // x ∈ EP634.Fan.RootList.smallRows n }) ≤ 168 * (n + 1) ^ 2
+'EP634.Fan.short_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.short_seeds_bound (n : ℕ) : (EP634.Fan.RootList.shortSeeds n).card ≤ 1008 * (n + 1) ^ 2
+'EP634.Fan.short_seeds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.shortPool_bound (n : ℕ) : (EP634.Fan.shortPool n).card ≤ 36288 * (n + 1) ^ 2
+'EP634.Fan.shortPool_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.short_sub (n : ℕ) : EP634.Fan.sixPairs n ⊆ EP634.Fan.shortPool n
+'EP634.Fan.short_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.angle_bound (n : ℕ) : (EP634.Fan.anglePool n).card ≤ 1674992 + 36288 * (n + 1) ^ 2
+'EP634.Fan.angle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.size_pair {k : EP634.Fan.Kind} {t : ℝ} (hp : ∀ (i : Fin 3), 0 < EP634.Fan.model (EP634.Fan.family k) t i)
+  (i j : Fin 3) (hij : i ≠ j) :
+  (EP634.Fan.gh k t).1 ≤
+      3 * (EP634.Fan.gh k t).2 *
+        max (EP634.Fan.model (EP634.Fan.family k) t i) (EP634.Fan.model (EP634.Fan.family k) t j) ^ 2 ∧
+    0 < (EP634.Fan.gh k t).2
+'EP634.Fan.size_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.RootList.smallRows_bound (n : ℕ) : (EP634.Fan.RootList.smallRows n).card ≤ 12 * (n + 1) ^ 2
+'EP634.Fan.RootList.smallRows_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.count_iff (n : ℕ) : EP634.OrdinaryTiling n ↔ EP634.Fan.exceptional n ∨ (EP634.Fan.finiteList n).Nonempty
+'EP634.Fan.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.outside {n : ℕ} (hne : ¬EP634.Fan.exceptional n) (x b : EP634.Structure.Shape) :
+  (x, b) ∈ EP634.Fan.finiteList n ↔ EP634.Code.ValidShape n x b
+'EP634.Fan.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.pairs_infinite (n : ℕ) : {z | EP634.Code.ValidShape n z.1 z.2}.Infinite ↔ EP634.Fan.exceptional n
+'EP634.Fan.pairs_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.targets_infinite (n : ℕ) : (EP634.Fan.targets n).Infinite ↔ EP634.Fan.exceptional n
+'EP634.Fan.targets_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.tiles_infinite (n : ℕ) : (EP634.Fan.tiles n).Infinite ↔ EP634.Fan.exceptional n
+'EP634.Fan.tiles_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.reduction {n : ℕ} {x b : EP634.Structure.Shape} (h : EP634.Code.ValidShape n x b) :
+  EP634.Structure.Rep.Similar n x b ∨ EP634.Fan.foldData n x b ∨ (x, b) ∈ EP634.Fan.residual n
+'EP634.Fan.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.evidence {n : ℕ} {x b : Fin 3 → ℝ} (h : EP634.Code.ValidShape n x b) :
+  ∃ a y,
+    (∀ (i : Fin 3), 0 < a i ∧ a i < Real.pi) ∧
+      (∀ (i : Fin 3), 0 < y i ∧ y i < Real.pi) ∧
+        ∑ i, a i = Real.pi ∧
+          ∑ i, y i = Real.pi ∧
+            Nonempty (EP634.Plane.Turn.Inventory a y n) ∧
+              (∃ c, 0 < c ∧ ∀ (i : Fin 3), x i = c * Real.sin (a i)) ∧
+                ∃ d, 0 < d ∧ ∀ (i : Fin 3), b i = d * Real.sin (y i)
+'EP634.Fan.evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.corner_bound {n : ℕ} {x y : Fin 3 → ℝ} (I : EP634.Plane.Turn.Inventory x y n) (hpos : ∀ (i : Fin 3), 0 < x i)
+  (hx : ∑ i, x i = Real.pi) (hy : ∑ i, y i = Real.pi) : (∀ (j : Fin 3), ∑ i, I.e i j ≤ 3) ∨ EP634.Fan.RationalAngles x
+'EP634.Fan.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.partition {n : ℕ} {a y : Fin 3 → ℝ} (I : EP634.Plane.Turn.Inventory a y n) (hpos : ∀ (i : Fin 3), 0 < a i)
+  (hypos : ∀ (i : Fin 3), 0 < y i) (ha : ∑ i, a i = Real.pi) (hy : ∑ i, y i = Real.pi)
+  (h : ∀ (j : Fin 3), ∑ i, I.e i j ≤ 3) :
+  (∃ e, ∀ (i : Fin 3), y i = a (e i)) ∨
+    ∃ k e f,
+      EP634.Fan.relation (EP634.Fan.family k) (a (e 0)) (a (e 1)) (a (e 2)) ∧
+        ∀ (i : Fin 3), y (f i) = EP634.Fan.target k (a (e 0)) (a (e 1)) (a (e 2)) i
+'EP634.Fan.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.parameter {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) {k : EP634.Fan.Family}
+  (h : EP634.Fan.conic k a b c) :
+  ∃ t r, 0 < r ∧ a = r * EP634.Fan.model k t 0 ∧ b = r * EP634.Fan.model k t 1 ∧ c = r * EP634.Fan.model k t 2
+'EP634.Fan.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.fan_factor (k : EP634.Fan.Kind) {a b c t r : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+  (hs : a + b + c = Real.pi) (hre : EP634.Fan.relation (EP634.Fan.family k) a b c) (hr : 0 < r)
+  (hx : EP634.Fan.model (EP634.Fan.family k) t = ![r * Real.sin a, r * Real.sin b, r * Real.sin c]) :
+  let X := EP634.Fan.model (EP634.Fan.family k) t;
+  let Y := fun i => r * Real.sin (EP634.Fan.target k a b c i);
+  (EP634.Fan.gh k t).2 * (X 0 * X 1 * X 2) * Y 0 = (EP634.Fan.gh k t).1 * Y 1 * Y 2
+'EP634.Fan.fan_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.boundary_root {n : ℕ} {x b a y : EP634.Structure.Shape} (h : EP634.Code.ValidShape n x b)
+  (ha : ∀ (i : Fin 3), 0 < a i) (has : ∑ i, a i = Real.pi) (hys : ∑ i, y i = Real.pi)
+  (hxs : ∃ c, 0 < c ∧ ∀ (i : Fin 3), x i = c * Real.sin (a i))
+  (hbs : ∃ d, 0 < d ∧ ∀ (i : Fin 3), b i = d * Real.sin (y i)) (k : EP634.Fan.Kind) (e f : Equiv.Perm (Fin 3))
+  (hre : EP634.Fan.relation (EP634.Fan.family k) (a (e 0)) (a (e 1)) (a (e 2)))
+  (ht : ∀ (i : Fin 3), y (f i) = EP634.Fan.target k (a (e 0)) (a (e 1)) (a (e 2)) i) :
+  ∃ m,
+    ∑ j, m j ≤ n ∧
+      ∃ t s,
+        0 < s ∧
+          (∀ (j : Fin 3), x (e j) = s * EP634.Fan.model (EP634.Fan.family k) t j) ∧
+            (Polynomial.aeval t) (EP634.Fan.gate n k m) = 0
+'EP634.Fan.boundary_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.gate_ne_of {n : ℕ} (hn : 0 < n) (k : EP634.Fan.Kind) (m : Fin 3 → ℕ)
+  (h2 : k = EP634.Fan.Kind.fold → ¬∃ l, n = 2 * l ^ 2) : EP634.Fan.gate n k m ≠ 0
+'EP634.Fan.gate_ne_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.gate_degree (n : ℕ) (k : EP634.Fan.Kind) (m : Fin 3 → ℕ) : (EP634.Fan.gate n k m).natDegree ≤ 6
+'EP634.Fan.gate_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.gate_height {n : ℕ} (k : EP634.Fan.Kind) {m : Fin 3 → ℕ} (hm : ∑ i, m i ≤ n) (j : ℕ) :
+  ((EP634.Fan.gate n k m).coeff j).natAbs ≤ 54 * n ^ 2 + 81 * n
+'EP634.Fan.gate_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.gate_denominator {n b : ℕ} {k : EP634.Fan.Kind} {m : Fin 3 → ℕ} {a : ℤ} (hm : ∑ i, m i ≤ n)
+  (hnz : EP634.Fan.gate n k m ≠ 0) (hc : b.Coprime a.natAbs) (hb : 0 < b)
+  (hz : (Polynomial.aeval (↑a / ↑b)) (EP634.Fan.gate n k m) = 0) : b ≤ 54 * n ^ 2 + 81 * n
+'EP634.Fan.gate_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.gate_numerator {n b : ℕ} {k : EP634.Fan.Kind} {m : Fin 3 → ℕ} {a : ℤ} (hm : ∑ i, m i ≤ n)
+  (hnz : EP634.Fan.gate n k m ≠ 0) (hc : b.Coprime a.natAbs) (hb : 0 < b)
+  (hz : (Polynomial.aeval (↑a / ↑b)) (EP634.Fan.gate n k m) = 0) : a.natAbs ≤ 54 * n ^ 2 + 81 * n
+'EP634.Fan.gate_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.six_mem {n : ℕ} {x b : EP634.Structure.Shape} (h : EP634.Code.ValidShape n x b) (k : EP634.Fan.Kind)
+  (h2 : k = EP634.Fan.Kind.fold → ¬∃ l, n = 2 * l ^ 2) (m : Fin 3 → ℕ) (hm : ∑ j, m j ≤ n) (e : Equiv.Perm (Fin 3))
+  (t r : ℝ) (hr : 0 < r) (hx : ∀ (j : Fin 3), x (e j) = r * EP634.Fan.model (EP634.Fan.family k) t j)
+  (hz : (Polynomial.aeval t) (EP634.Fan.gate n k m) = 0) (f : Equiv.Perm (Fin 3)) (a y : EP634.Structure.Shape)
+  (ha : ∀ (i : Fin 3), 0 < a i) (has : ∑ i, a i = Real.pi)
+  (hxsin : ∃ s, 0 < s ∧ ∀ (i : Fin 3), x i = s * Real.sin (a i))
+  (hbsin : ∃ s, 0 < s ∧ ∀ (i : Fin 3), b i = s * Real.sin (y i))
+  (ht : ∀ (i : Fin 3), y (f i) = EP634.Fan.target k (a (e 0)) (a (e 1)) (a (e 2)) i) : (x, b) ∈ EP634.Fan.sixPairs n
+'EP634.Fan.six_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.rat_mem {n : ℕ} {x b a y : Fin 3 → ℝ} (h : EP634.Code.ValidShape n x b) (I : EP634.Plane.Turn.Inventory a y n)
+  (hy : ∑ i, y i = Real.pi) (ha : EP634.Fan.RationalAngles a)
+  (hx : ∃ c, 0 < c ∧ ∀ (i : Fin 3), x i = c * Real.sin (a i))
+  (hb : ∃ d, 0 < d ∧ ∀ (i : Fin 3), b i = d * Real.sin (y i)) : (x, b) ∈ EP634.Fan.ratPairs n
+'EP634.Fan.rat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.ratPool_bound (n : ℕ) : (EP634.Fan.ratPool n).card ≤ 1674992
+'EP634.Fan.ratPool_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.folded_of_match {n : ℕ} {x b a y : EP634.Structure.Shape} (h : EP634.Code.ValidShape n x b)
+  (h2 : ∃ l, n = 2 * l ^ 2) (e f : Equiv.Perm (Fin 3)) (ha : ∀ (i : Fin 3), 0 < a i) (has : ∑ i, a i = Real.pi)
+  (hxsin : ∃ s, 0 < s ∧ ∀ (i : Fin 3), x i = s * Real.sin (a i))
+  (hbsin : ∃ s, 0 < s ∧ ∀ (i : Fin 3), b i = s * Real.sin (y i))
+  (hre : EP634.Fan.relation (EP634.Fan.family EP634.Fan.Kind.fold) (a (e 0)) (a (e 1)) (a (e 2)))
+  (ht : ∀ (i : Fin 3), y (f i) = EP634.Fan.target EP634.Fan.Kind.fold (a (e 0)) (a (e 1)) (a (e 2)) i) :
+  EP634.Fan.Folded n x b
+'EP634.Fan.folded_of_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.folded_valid {n : ℕ} {x b : EP634.Structure.Shape} (h : EP634.Fan.Folded n x b) : EP634.Code.ValidShape n x b
+'EP634.Fan.folded_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.twice_shapes {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 < t) :
+  EP634.Code.ValidShape (2 * k ^ 2) (EP634.Fan.foldTile t) fun i => ↑k * EP634.Fan.foldTarget t i
+'EP634.Fan.twice_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Fan.square_infinite {k : ℕ} (hk : 0 < k) : {x | ∃ b, EP634.Code.ValidShape (k ^ 2) x b}.Infinite
+'EP634.Fan.square_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.ordinary_iff (n : ℕ) : EP634.OrdinaryTiling n ↔ EP634.Plane.Tileable n
+'EP634.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.ordinary_shapes (n : ℕ) : EP634.OrdinaryTiling n ↔ ∃ x b, EP634.Code.ValidShape n x b
+'EP634.Code.ordinary_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.fixed_shapes (n : ℕ) (x b : Fin 3 → ℝ) :
+  EP634.Code.ValidShape n x b ↔ ∃ p s, EP634.Code.DecodedShape n x b p (EP634.Code.shapeR x b s)
+'EP634.Code.fixed_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.card_plan (n : ℕ) : Fintype.card (EP634.Code.Plan n) = (3 * (n + 1)).choose n * 12 ^ n
+'EP634.Code.card_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Code.boundary_sharp {n : ℕ} (T : EP634.Plane.Triangle) (ts : Fin n → EP634.Plane.Triangle) (z : Fin 3 → ℝ)
+  (F : Fin n → Bool) (hc : ∀ (i : Fin n), EP634.Code.Canon (ts i) z (F i)) (ht : T.Pos) (ho : ∀ (i : Fin n), (ts i).Pos)
+  (hm : EP634.Plane.Matched T ts) :
+  ∃ M,
+    (∀ (i : Fin 3), ∑ j, M i j ≤ n) ∧
+      (∀ (j : Fin 3), ∑ i, M i j ≤ n) ∧
+        ∑ i, ∑ j, M i j ≤ n + 2 ∧
+          (∀ (i : Fin 3), 0 < ∑ j, M i j) ∧
+            ∀ (i : Fin 3), ∑ j, ↑(M i j) * √(z j) = √(EP634.Code.six T z (Fin.natAdd 3 i))
+'EP634.Code.boundary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.covers_iff_matched {n : ℕ} {T : EP634.Plane.Triangle} {tiles : Fin n → EP634.Plane.Triangle} (ht : T.Pos)
+  (ho : ∀ (i : Fin n), (tiles i).Pos) : EP634.Plane.Covers T tiles ↔ EP634.Plane.Matched T tiles
+'EP634.Plane.covers_iff_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.no_closed_pack {n : ℕ} {T : EP634.Plane.Triangle} {ts : Fin n → EP634.Plane.Triangle}
+  (ho : ∀ (i : Fin n), (ts i).Pos) (σ : Equiv.Perm (EP634.Plane.Slot n))
+  (hσ :
+    ∀ (i : EP634.Plane.Slot n),
+      EP634.Plane.src T ts i = EP634.Plane.dst T ts (σ i) ∧
+        EP634.Plane.line (EP634.Plane.src T ts i) (EP634.Plane.dst T ts i) =
+          EP634.Plane.line (EP634.Plane.src T ts (σ i)) (EP634.Plane.dst T ts (σ i)))
+  (S : Finset (Option (Fin n))) (h0 : none ∈ S) (hc : ∀ (i : EP634.Plane.Slot n), i.1 ∈ S → (σ i).1 ∈ S) :
+  S = Finset.univ
+'EP634.Plane.no_closed_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.Turn.balance {n : ℕ} {T : EP634.Plane.Triangle} {ts : Fin n → EP634.Plane.Triangle}
+  (θ : EP634.Plane.Point → EP634.Plane.Point → EP634.Plane.Point → ℝ) (A : EP634.Plane.Point → ℝ)
+  (hA : ∀ {x y : EP634.Plane.Point}, EP634.Plane.cross x y = 0 → x ≠ 0 → y ≠ 0 → A x = A y)
+  (hform :
+    ∀ {t : EP634.Plane.Triangle},
+      t.Pos →
+        θ t.a t.b t.c =
+          A (t.c - t.a) - A (t.b - t.a) +
+            Real.pi * ↑(EP634.Plane.val t t.a (1, 0) (0, 1) + EP634.Plane.val t t.a (-1, 0) (0, -1)))
+  (hb : ∀ {t : EP634.Plane.Triangle}, t.Pos → 0 < θ t.a t.b t.c ∧ θ t.a t.b t.c < Real.pi) (ht : T.Pos)
+  (ho : ∀ (i : Fin n), (ts i).Pos) (cov : EP634.Plane.Covers T ts) (p : EP634.Plane.Point) :
+  ∃ k ≤ 2,
+    (T.a = p ∨ T.b = p ∨ T.c = p → k = 0) ∧
+      ∑ i, EP634.Plane.Turn.atPoint θ (ts i) p = EP634.Plane.Turn.atPoint θ T p + ↑k * Real.pi
+'EP634.Plane.Turn.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Plane.Turn.inventory {n : ℕ} (θ : EP634.Plane.Point → EP634.Plane.Point → EP634.Plane.Point → ℝ)
+  {T : EP634.Plane.Triangle} {ts : Fin n → EP634.Plane.Triangle} (hT : T.Pos) (x : Fin 3 → ℝ) (hx : ∑ i, x i = Real.pi)
+  (hy : ∑ i, EP634.Plane.Turn.angles θ T i = Real.pi)
+  (hθ : ∀ (i : Fin n), ∃ σ, ∀ (j : Fin 3), EP634.Plane.Turn.angles θ (ts i) j = x (σ j))
+  (hbal :
+    ∀ (p : EP634.Plane.Point),
+      ∃ k ≤ 2,
+        (T.a = p ∨ T.b = p ∨ T.c = p → k = 0) ∧
+          ∑ i, EP634.Plane.Turn.atPoint θ (ts i) p = EP634.Plane.Turn.atPoint θ T p + ↑k * Real.pi) :
+  Nonempty (EP634.Plane.Turn.Inventory x (EP634.Plane.Turn.angles θ T) n)
+'EP634.Plane.Turn.inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.list_iff {n : ℕ} (hns : ¬∃ k, n = k ^ 2) (x b : EP634.Structure.Shape) :
+  (x, b) ∈ EP634.Structure.Rep.list n ↔ EP634.Code.ValidShape n x b ∧ EP634.Structure.Rep.Similar n x b
+'EP634.Structure.Rep.list_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.Short.split_rows {n : ℕ} {x : EP634.Structure.Shape} {M : EP634.Structure.Table n}
+  (hns : ¬∃ k, n = k ^ 2) (hx : ∀ (i : Fin 3), 0 < x i)
+  (he : ∀ (i : Fin 3), EP634.Structure.Rep.action M x i = √↑n * x i) :
+  ∃ e a b, √↑n * x (e 0) = ↑↑a * x (e 1) ∧ (√↑n * x (e 2) = ↑↑b * x (e 1) ∨ √↑n * x (e 1) = ↑↑b * x (e 0) ∧ ↑b ≤ ↑a)
+'EP634.Structure.Rep.Short.split_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.Short.offset_bound {n a p q d : ℕ} {u v w : ℝ} (hn : 0 < n) (hv : 0 < v) (ha : √↑n ≤ ↑a)
+  (he : √↑n * u = ↑a * v) (ht : w < u + v) (ht' : u < v + w) (hd : ↑d < √↑n)
+  (hrow : ↑p * u + ↑q * v + ↑d * w = √↑n * w) :
+  p < 2 * (n.sqrt + 1) ∧ d < n.sqrt + 1 ∧ ∃ l, q = EP634.Structure.Rep.Short.offset n a p d + ↑l
+'EP634.Structure.Rep.Short.offset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.pool_sub (n : ℕ) (hns : ¬∃ k, n = k ^ 2) : EP634.Structure.Rep.list n ⊆ EP634.Structure.Rep.pool n
+'EP634.Structure.Rep.pool_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.pool_le (n : ℕ) : (EP634.Structure.Rep.pool n).card ≤ 612 * (n + 1) ^ 2
+'EP634.Structure.Rep.pool_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.Rep.quadratic_bound (n : ℕ) (hns : ¬∃ k, n = k ^ 2) :
+  (EP634.Structure.Rep.list n).card ≤ 612 * (n + 1) ^ 2
+'EP634.Structure.Rep.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EP634.Structure.standard_valid {n : ℕ} {x b : EP634.Structure.Shape} (hn : 0 < n) (hx : ∀ (i : Fin 3), 0 < x i)
+  (hh : EP634.Heron.H x = 16) (hs : EP634.Structure.standard n x b) : EP634.Code.ValidShape n x b
+'EP634.Structure.standard_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
