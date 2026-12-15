@@ -2,10 +2,10 @@
 
 | Paper | Main result | Sources |
 | --- | --- | --- |
-| [Angle inventories and a quadratic list for congruent triangle dissections](EP634_Angle_Classification.pdf) | Two continuous families and a finite list of at most $58\,387+1\,025(N+1)^2$ pairs before the placement test | [TeX](EP634_Angle_Classification.tex) · [Lean](../lean/angles/EP634/FanFinal.lean) |
+| [Deciding congruent triangle dissections with a quadratic list of shape pairs](EP634_Angle_Classification.pdf) | A decision procedure with two continuous families and a finite list of at most $58\,387+1\,025(N+1)^2$ pairs before the placement test | [TeX](EP634_Angle_Classification.tex) · [Lean](../lean/angles/EP634/FanFinal.lean) |
 | [Congruent triangle dissections via bivariate polynomials](EP634_Bivariate.pdf) | A criterion for each count using integer polynomials in two variables, with a bounded integer test | [TeX](EP634_Bivariate.tex) · [Lean](../lean/bivariate/EP634/Spectrum.lean) |
 
-The papers share the geometric definition and a test for a prescribed pair. The first derives a short list from angles and exterior sides. The second constructs a family of polynomials and tests for the existence of a real zero. The two formulations have separate [Lean projects](../lean/).
+The papers share the geometric definition and a test for a prescribed pair. The first derives its list from angles and exterior sides. Version 6 uses the standard tile angles $\alpha,\beta,\gamma$ opposite $a,b,c$ and the Group 1 and Group 2 angle relations from the paper on problem 633. The second constructs a family of polynomials and tests for the existence of a real zero. The two formulations have separate [Lean projects](../lean/).
 
 The [citation index](../STATUS.md) also links the historical manuscripts on the two-piece construction and prime counts.
 

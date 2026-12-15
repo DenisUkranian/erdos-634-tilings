@@ -4,7 +4,7 @@
 
 ## Context
 
-- Michael Beeson, [Tilings of an Isosceles Triangle](https://arxiv.org/abs/1206.1974), §14, p. 62, discusses a finite search in principle and the cost of trying placements.
+- Michael Beeson, [Tilings of an Isosceles Triangle](https://arxiv.org/abs/1206.1974), §14, p. 62, observes that a finite search should suffice in principle and discusses the cost of placements. That passage gives no specification of a general placement algorithm. Section 10 of the angle paper also explains the direct implication of real quantifier elimination.
 - Michael Beeson, Miklós Laczkovich and Yan X. Zhang, [Solution of Erdős Problem 633](https://arxiv.org/abs/2604.03609), address the related question of which fixed triangles allow only square counts.
 - The [280-tile example](paper/checks/tiling_280.csv) concerns [Beeson's §14.3](https://arxiv.org/html/1206.2229v6#S14.SS3). Denis Paliy's [original construction notes](https://github.com/DenisUkranian/erdos-634-tilings/blob/a837eb58e837132734342a53b889aade5cad723b/research/2026-11-19/positive280/README.md) describe the search and credit Vico Bonfioli's work on the related square class. Both verification programs and the coordinates are preserved here.
 

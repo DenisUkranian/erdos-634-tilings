@@ -1,8 +1,10 @@
 # Erdős Problem 634
 
-[Angle classification (PDF)](paper/EP634_Angle_Classification.pdf) · [Integer criterion (PDF)](paper/EP634_Bivariate.pdf) · [Lean proofs](lean/) · [280-tile example](#a-dissection-into-280-tiles) · [Cited results](STATUS.md)
+[Decision procedure and quadratic bound (PDF)](paper/EP634_Angle_Classification.pdf) · [Integer criterion (PDF)](paper/EP634_Bivariate.pdf) · [Lean proofs](lean/) · [280-tile example](#a-dissection-into-280-tiles) · [Cited results](STATUS.md)
 
 For which positive integers $N$ can a triangle be cut into exactly $N$ congruent triangles? Both shapes may vary. Reflections and T-junctions are allowed.
+
+**Deciding whether a count occurs.** The [first paper](paper/EP634_Angle_Classification.pdf) gives a decision procedure from $N$ alone. Its main quantitative result bounds the number of pairs of shapes to test before any placement search. A vertex count gives a common angle denominator at most $33$ when a single angle label appears at least four times at the three outer corners. The [earlier observation about finite search](PRIORITY.md) and decidability by real quantifier elimination are discussed in Section 10.
 
 **When are there infinitely many shapes?** The [classification theorem](lean/angles/EP634/FanFinal.lean) gives the same answer for tile shapes, outer triangles and pairs of shapes, up to similarity.
 
@@ -16,7 +18,7 @@ $$
 58\,387+1\,025(N+1)^2.
 $$
 
-**Which counts occur?** The [angle criterion](lean/angles/EP634/FanFinal.lean) checks the remaining pairs by a finite placement test. The [second proof](lean/bivariate/EP634/TwoGrid.lean) gives an equivalent Boolean test using integer arithmetic. The quadratic bound counts shapes before placement. The search can still be exponential, and these papers give no verdict for $N=2875$.
+**Testing a pair.** The [angle criterion](lean/angles/EP634/FanFinal.lean) uses a finite placement test that allows split edges. The [second proof](lean/bivariate/EP634/TwoGrid.lean) gives an equivalent Boolean test using integer arithmetic. The quadratic bound counts shapes before placement. The search can still be exponential, and these papers give no verdict for $N=2875$.
 
 ## A dissection into 280 tiles
 
