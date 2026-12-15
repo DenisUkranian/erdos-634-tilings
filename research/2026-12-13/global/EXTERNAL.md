@@ -67,11 +67,11 @@ When $e<f<2e$, Bonfioli's [Theorem F][F] excludes $(t-1)d<e$ for $\Omega_t$, inc
 
 **A second upper bound.** The [optimized band construction](THETA_FRAME.md) gives $h_\Theta\le\min\{U,B(e,f)\}$. Its arithmetic criterion is exact for that construction.
 
-**Further manuscript bounds.** The [scale-three obstruction](DOUBLE_THREE.md), [scale-four refinement](DOUBLE_FOUR_FINISH.md) and [scale-five estimate](DOUBLE_FIVE_BAND.md) raise the lower bound for the union when $e<f<2e$ to
+**Further manuscript bounds.** The [scale-three obstruction](DOUBLE_THREE.md), [scale-four refinement](DOUBLE_FOUR_FINISH.md) and [refined scale-five estimate](DOUBLE_FIVE_CUT.md) raise the lower bound for the union when $e<f<2e$ to
 $$
-h\ge\max\{k,5+\mathbf1_{5f<7e}\}.
+h\ge\max\{k,5+\mathbf1_{2f<3e}\}.
 $$
-Indeed $k\ge3$ and the theta inequality $tu\ge vk$ with $(u,v)=(e,f)$ rules out $t\le4$ throughout this interval. Otherwise $f/e\le4/3$ would imply $k\ge4$, again impossible. When $5f<7e$ one has $k\ge4$. A theta tiling at five would require $f/e\le5/4$, hence $k\ge5$, which again contradicts $5e\ge fk$.
+Indeed $k\ge3$ and the theta inequality $tu\ge vk$ with $(u,v)=(e,f)$ rules out $t\le4$ throughout this interval. Otherwise $f/e\le4/3$ would imply $k\ge4$, again impossible. When $2f<3e$ one has $k\ge4$. A theta tiling at five would require $f/e\le5/4$, hence $k\ge5$, which again contradicts $5e\ge fk$.
 
 **Eliminating the choice of parameters.** For a fixed coefficient $b$, enumerate the finitely many factorizations $b=dr$ with $0<d<r$, $d\equiv r\pmod2$. Keep those with $e=(r-d)/2$, $f=(r+d)/2$ coprime. If the list is nonempty, the minimum of the corresponding $h$ values gives a single threshold for this coefficient. One can test the disjunction of all listed realizations by binary search between the least lower and least upper bounds, given exact fixed-instance decisions. This eliminates the need for any existence test at unbounded double-angle scales. It gives no closed formula for the unknown first scale. When deciding $N$, all representations $N=bt^2$ and all other families still matter.
 

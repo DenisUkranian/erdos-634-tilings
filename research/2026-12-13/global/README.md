@@ -69,7 +69,7 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 
 ## Measuring the remaining cases
 
-[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md), followed by the double-angle tests and successive refinements of the beta walk. The last step applies the [optimized theta construction](THETA_FRAME.md). It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
+[The census](census.txt) takes every integer from 1 to 1,000,000 once. It uses the [November constructive tests](../../2026-11-19/nov19/global/decision.py), necessary boundary conditions, earlier unit constructions, the F2/F3 extensions, Bonfioli's beta band and the [apex bound](../beta2/BAND.md), followed by the double-angle tests and successive refinements of the beta walk. The [optimized theta construction](THETA_FRAME.md) leaves 36,159 counts. The [beta split](../beta2/SPLIT.md), [two-thirds bound](../beta2/TWO_THIRDS.md) and [quartic bound](../beta2/QUARTIC.md) reduce this to 35,895. The final [refined scale-five test](DOUBLE_FIVE_CUT.md) removes 408 more, leaving 35,487. It deliberately leaves out individual decisions and other specialized tests. The reference tables are used only to check for conflicts.
 
 | End of cumulative test | Constructed | Excluded | Undecided by this test |
 | --- | ---: | ---: | ---: |
@@ -95,7 +95,7 @@ Thus $238$ fails and $238\cdot7^2=11662$ works. The original counts $3431$ and $
 
 The beta split eliminates the last representation at 188828, 197256, 445772, 471756, 525932, 846332, 900104, 955532 and 993404. Each of 205868, 498476 and 881996 loses one representation and retains another. The two-thirds stage removes another 55 representations. Of their counts, 47 lose their last option and eight still have a different pair. The quartic step removes 263 parameter records at 263 distinct integers. Of these, 208 lose their last option and 55 retain an alternative.
 
-The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. Even 15 remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
+The apex bound excludes all remaining representations at [5,736 counts](../beta2/band.txt), including 3,833 from scale two alone. The F2/F3 steps give 105 additional positives **relative to this baseline**. Some are already known by other means. The residual includes fifteen [individual decisions through 279](../../2026-11-19/next/global/CENSUS_279.md), comprising 14 negative counts and the positive example 240. The [later construction at 280](../../2026-11-19/README.md) also remains in this deliberately restricted test. These numbers measure coverage of the chosen rules and cannot estimate progress toward a proof for every integer.
 
 From the beta apex stage to the final row, the unresolved list falls by 12,922 out of 48,409. This change is relative to the rules in the table.
 
