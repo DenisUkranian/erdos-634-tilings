@@ -7,6 +7,8 @@
 
 The papers share the geometric definition and a test for a prescribed pair. The first derives a short list from angles and exterior sides. The second constructs a family of polynomials and tests for the existence of a real zero. The two formulations have separate [Lean projects](../lean/).
 
+The [citation index](../STATUS.md) also links the historical manuscripts on the two-piece construction and prime counts.
+
 ## The 280-tile example
 
 [![A dissection of the triangle with sides 90, 90, 140](tiling_280.svg)](checks/tiling_280.csv)

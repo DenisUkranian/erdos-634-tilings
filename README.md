@@ -1,6 +1,6 @@
 # Erdős Problem 634
 
-[Angle classification (PDF)](paper/EP634_Angle_Classification.pdf) · [Integer criterion (PDF)](paper/EP634_Bivariate.pdf) · [Lean proofs](lean/) · [280-tile example](#a-dissection-into-280-tiles)
+[Angle classification (PDF)](paper/EP634_Angle_Classification.pdf) · [Integer criterion (PDF)](paper/EP634_Bivariate.pdf) · [Lean proofs](lean/) · [280-tile example](#a-dissection-into-280-tiles) · [Cited results](STATUS.md)
 
 For which positive integers $N$ can a triangle be cut into exactly $N$ congruent triangles? Both shapes may vary. Reflections and T-junctions are allowed.
 

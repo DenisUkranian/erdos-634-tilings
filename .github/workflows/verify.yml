@@ -10,13 +10,19 @@ permissions:
 
 jobs:
   example:
-    name: Check the 280 tiles and the polynomial examples
+    name: Check cited files, tilings and polynomial examples
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check published paths and the 322-tile certificate
+        run: |
+          sha256sum --quiet --check .github/cited.sha256
+          test -s STATUS.md
+          test -s research/2026-11-19/README.md
+          python3 -B scripts/verify_322.py
       - run: |
           python3 -B paper/checks/verify.py
           python3 -B paper/checks/verify_slices.py
